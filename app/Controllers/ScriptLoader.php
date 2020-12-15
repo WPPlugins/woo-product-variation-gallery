@@ -45,6 +45,7 @@ class ScriptLoader
             'reset_on_variation_change' => rtwpvg()->get_option('reset_on_variation_change'),
             'enable_zoom'               => rtwpvg()->get_option('zoom'),
             'enable_lightbox'           => rtwpvg()->get_option('lightbox'),
+            'lightbox_image_click'      => rtwpvg()->get_option('lightbox_image_click'),
             'thumbnails_columns'        => $gallery_thumbnails_columns,
             'is_mobile'                 => function_exists('wp_is_mobile') && wp_is_mobile(),
             'gallery_width'             => $gallery_width,

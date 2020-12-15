@@ -80,7 +80,7 @@ $wrapper_classes = apply_filters('rtwpvg_image_classes', array(
 
                 <?php if (has_post_thumbnail() && rtwpvg()->get_option('lightbox')): ?>
                     <a href="#"
-                       class="rtwpvg-trigger rtwpvg-trigger-position-<?php echo rtwpvg()->get_option('zoom_position'); ?>">
+                       class="rtwpvg-trigger rtwpvg-trigger-position-<?php echo rtwpvg()->get_option('zoom_position'); ?><?php echo rtwpvg()->get_option('lightbox_image_click') ? ' rtwpvg-image-trigger' : '' ?>">
                         <span class="dashicons dashicons-search"></span>
                     </a>
                 <?php endif; ?>

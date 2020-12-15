@@ -202,6 +202,10 @@
   grid-template-columns: repeat(8, 1fr);
 }
 
+a.rtwpvg-image-trigger + .rtwpvg-slider .rtwpvg-gallery-image {
+  cursor: pointer;
+}
+
 .rtwpvg-has-product-thumbnail .rtwpvg-thumbnail-position-bottom .rtwpvg-slider-wrapper {
   margin-bottom: var(--rtwpvg-thumbnail-gap);
 }

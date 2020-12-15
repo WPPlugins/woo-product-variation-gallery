@@ -53,11 +53,11 @@ msgstr ""
 msgid "Please open a support ticket."
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:79
+#: ../app/Controllers/ScriptLoader.php:80
 msgid "Choose Image"
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:80
+#: ../app/Controllers/ScriptLoader.php:81
 msgid "Add Images"
 msgstr ""
 
@@ -65,11 +65,11 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:51
+#: ../app/Controllers/SettingsAPI.php:51, ../app/Helpers/Functions.php:143
 msgid "Demo"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:52
+#: ../app/Controllers/SettingsAPI.php:52, ../app/Helpers/Functions.php:144
 msgid "Documentation"
 msgstr ""
 
@@ -79,6 +79,10 @@ msgstr ""
 
 #: ../app/Controllers/SettingsAPI.php:60
 msgid "Variation Gallery"
+msgstr ""
+
+#: ../app/Helpers/Functions.php:142
+msgid "Buy"
 msgstr ""
 
 #: ../app/Helpers/Options.php:12
@@ -193,7 +197,7 @@ msgstr ""
 msgid "Zoom Gallery image"
 msgstr ""
 
-#: ../app/Helpers/Options.php:116, ../app/Helpers/Options.php:123
+#: ../app/Helpers/Options.php:116, ../app/Helpers/Options.php:123, ../app/Helpers/Options.php:129
 msgid "Enable"
 msgstr ""
 
@@ -201,68 +205,72 @@ msgstr ""
 msgid "LightBox"
 msgstr ""
 
-#: ../app/Helpers/Options.php:131
+#: ../app/Helpers/Options.php:127
+msgid "LightBox on image click"
+msgstr ""
+
+#: ../app/Helpers/Options.php:137
 msgid "Thumbnail pro feature"
 msgstr ""
 
-#: ../app/Helpers/Options.php:135
+#: ../app/Helpers/Options.php:141
 msgid "Preload Style"
 msgstr ""
 
-#: ../app/Helpers/Options.php:140
+#: ../app/Helpers/Options.php:146
 msgid "Blur"
 msgstr ""
 
-#: ../app/Helpers/Options.php:141
+#: ../app/Helpers/Options.php:147
 msgid "Fade"
 msgstr ""
 
-#: ../app/Helpers/Options.php:142
+#: ../app/Helpers/Options.php:148
 msgid "Gray"
 msgstr ""
 
-#: ../app/Helpers/Options.php:146
+#: ../app/Helpers/Options.php:152
 msgid "Zoom Button Position"
 msgstr ""
 
-#: ../app/Helpers/Options.php:151
+#: ../app/Helpers/Options.php:157
 msgid "Top right"
 msgstr ""
 
-#: ../app/Helpers/Options.php:152
+#: ../app/Helpers/Options.php:158
 msgid "Top left"
 msgstr ""
 
-#: ../app/Helpers/Options.php:153
+#: ../app/Helpers/Options.php:159
 msgid "Bottom right"
 msgstr ""
 
-#: ../app/Helpers/Options.php:154
+#: ../app/Helpers/Options.php:160
 msgid "Bottom left"
 msgstr ""
 
-#: ../app/Helpers/Options.php:161
+#: ../app/Helpers/Options.php:167
 msgid "Tools"
 msgstr ""
 
-#: ../app/Helpers/Options.php:162
+#: ../app/Helpers/Options.php:168
 msgid "Tools define some system tasks"
 msgstr ""
 
-#: ../app/Helpers/Options.php:168
+#: ../app/Helpers/Options.php:174
 msgid ""
 "\n"
 "Enable to delete all data"
 msgstr ""
 
-#: ../app/Helpers/Options.php:170
+#: ../app/Helpers/Options.php:176
 msgid "Enable / Disable Allow to delete all data for WooCommerce Product variation Gallery plugin during delete this plugin"
 msgstr ""
 
-#: ../app/Helpers/Options.php:176
+#: ../app/Helpers/Options.php:182
 msgid "Premium Plugins"
 msgstr ""
 
-#: ../app/Helpers/Options.php:177
+#: ../app/Helpers/Options.php:183
 msgid "You can try our premium plugins"
 msgstr ""

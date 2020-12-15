@@ -142,6 +142,14 @@
       this._item.on('click', '.rtwpvg-trigger', function (event) {
         that.openPhotoSwipe(event);
       });
+
+      if (rtwpvg.lightbox_image_click) {
+        this._item.off('click', '.rtwpvg-gallery-image');
+
+        this._item.on('click', '.rtwpvg-gallery-image', function (event) {
+          that.openPhotoSwipe(event);
+        });
+      }
     };
 
     this.openPhotoSwipe = function (event) {
@@ -359,6 +367,10 @@
   }); // Support for Jetpack's Infinite Scroll,
 
   $(document.body).on('post-load', function () {
+    $('.rtwpvg-wrapper').rtWpVGallery();
+  }); // Support for WooCommerce Quick View
+
+  $(document.body).on('quick-view-displayed', function () {
     $('.rtwpvg-wrapper').rtWpVGallery();
   }); // YITH Quickview
 

@@ -124,6 +124,12 @@ class Options
                         'id'      => 'lightbox'
                     ),
                     array(
+                        'title' => esc_html__('LightBox on image click', 'woo-product-variation-gallery'),
+                        'type'  => 'checkbox',
+                        'desc'  => esc_html__('Enable', 'woo-product-variation-gallery'),
+                        'id'    => 'lightbox_image_click'
+                    ),
+                    array(
                         'id'   => 'pro_feature',
                         'type' => 'feature',
                         'html' => sprintf('<img src="%s" alt="%s">',
@@ -201,7 +207,7 @@ Enable to delete all data', 'woo-product-variation-gallery'),
                                 'buy_url'   => 'https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/',
                                 'doc_url'   => 'https://www.radiustheme.com/how-to-use-woocommerce-variation-images-gallery-pro/'
                             ),
-                            'metro'     => array(
+                            'metro'      => array(
                                 'title'     => "Metro – Minimal WooCommerce WordPress Theme",
                                 'image_url' => rtwpvg()->get_images_uri('metro.jpg'),
                                 'url'       => 'https://www.radiustheme.com/downloads/metro-minimal-woocommerce-wordpress-theme/',
