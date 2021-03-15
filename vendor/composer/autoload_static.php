@@ -22,14 +22,6 @@ class ComposerStaticInitb502db0f24f171c143e9c21fd5b166bb
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
-        'Rtwpvg\\Controllers\\Hooks' => __DIR__ . '/../..' . '/app/Controllers/Hooks.php',
-        'Rtwpvg\\Controllers\\Install' => __DIR__ . '/../..' . '/app/Controllers/Install.php',
-        'Rtwpvg\\Controllers\\Notifications' => __DIR__ . '/../..' . '/app/Controllers/Notifications.php',
-        'Rtwpvg\\Controllers\\ScriptLoader' => __DIR__ . '/../..' . '/app/Controllers/ScriptLoader.php',
-        'Rtwpvg\\Controllers\\SettingsAPI' => __DIR__ . '/../..' . '/app/Controllers/SettingsAPI.php',
-        'Rtwpvg\\Controllers\\ThemeSupport' => __DIR__ . '/../..' . '/app/Controllers/ThemeSupport.php',
-        'Rtwpvg\\Helpers\\Functions' => __DIR__ . '/../..' . '/app/Helpers/Functions.php',
-        'Rtwpvg\\Helpers\\Options' => __DIR__ . '/../..' . '/app/Helpers/Options.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

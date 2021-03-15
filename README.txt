@@ -2,9 +2,9 @@
 Contributors: techlabpro1
 Tags: product variation gallery, woocommerce variations, additional images, product variations, image gallery, variation images
 Requires at least: 4.8
-Tested up to: 5.6
+Tested up to: 5.7
 Requires PHP: 5.6
-Stable tag: 1.1.23.1
+Stable tag: 1.1.23.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -78,6 +78,9 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+
+= 1.1.23.2 =
+* Add WordPress 5.7 Support
 
 = 1.1.23.1 =
 * Add WordPress 5.6 Support
