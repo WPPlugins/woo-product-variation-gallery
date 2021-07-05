@@ -1,15 +1,35 @@
 <?php
 /**
  * Slider js Template
- *
  * This template can be overridden by copying it to yourtheme/woo-product-variation-gallery/template-slider.php
- *
  */
 
 defined('ABSPATH') || exit;
 ?>
 <script type="text/html" id="tmpl-rtwpvg-slider-template">
-    <div class="rtwpvg-gallery-image">
+    <# hasVideo = (  data.rtwpvg_video_link ) ? 'rtwpvg-gallery-video' : '' #>
+    <# thumbnailSrc = (  data.rtwpvg_video_link ) ? data.video_thumbnail_src : data.gallery_thumbnail_src #>
+    <# videoHeight = ( data.rtwpvg_video_width ) ? data.rtwpvg_video_width : 'auto' #>
+    <# videoWidth = ( data.rtwpvg_video_height ) ? data.rtwpvg_video_height : '100%' #>
+
+    <div class="rtwpvg-gallery-image {{hasVideo}}">
+        <# if(data.rtwpvg_video_link) { #>
+        <# if(data.rtwpvg_video_embed_type == 'video') { #>
+        <div class="rtwpvg-single-video-container">
+            <video disablePictureInPicture preload="auto" controls controlsList="nodownload"
+                   src="{{ data.rtwpvg_video_link }}"
+                   poster="{{data.src}}"
+                   style="width: {{videoWidth}}; height: {{videoHeight}}; margin: 0;padding: 0; background-color: #000"></video>
+        </div>
+        <# } #>
+        <# if(data.rtwpvg_video_embed_type == 'iframe') { #>
+        <div class="rtwpvg-single-video-container">
+            <iframe class="rtwpvg-lightbox-iframe" src="{{ data.rtwpvg_video_embed_url }}"
+                    style="width: {{ videoWidth }}; height: {{videoHeight}}; margin: 0;padding: 0; background-color: #000"
+                    frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>
+        </div>
+        <# } #>
+        <# }else{ #>
         <div>
             <div class="rtwpvg-single-image-container">
                 <# if( data.srcset ){ #>
@@ -25,5 +45,6 @@ defined('ABSPATH') || exit;
                 <# } #>
             </div>
         </div>
+        <# } #>
     </div>
 </script>

@@ -13,76 +13,140 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../app/Controllers/Hooks.php:126
+#: ../app/Controllers/Hooks.php:167
 msgid "Variation Image Gallery"
 msgstr ""
 
-#: ../app/Controllers/Hooks.php:148
+#: ../app/Controllers/Hooks.php:190
 msgid "Add Gallery Images"
 msgstr ""
 
-#: ../app/Controllers/Notifications.php:17
+#: ../app/Controllers/Notifications.php:18
 msgid "Please check PHP version requirement."
 msgstr ""
 
-#: ../app/Controllers/Notifications.php:19
+#: ../app/Controllers/Notifications.php:20
 msgid "It's required to use latest version of PHP to use <strong>Variation Images Gallery for WooCommerce</strong>."
 msgstr ""
 
-#: ../app/Controllers/Notifications.php:30
+#: ../app/Controllers/Notifications.php:31
 msgid "WooCommerce"
 msgstr ""
 
-#: ../app/Controllers/Notifications.php:38
+#: ../app/Controllers/Notifications.php:39
 msgid "<strong>Variation Images Gallery for WooCommerce</strong> is an add-on of "
 msgstr ""
 
-#: ../app/Controllers/Notifications.php:47
+#: ../app/Controllers/Notifications.php:48
 msgid "Currently, you are using older version of WooCommerce. It's recommended to use latest version of WooCommerce to work with %s."
 msgstr ""
 
-#: ../app/Controllers/Notifications.php:47, ../app/Controllers/SettingsAPI.php:76
-msgid "Variation Images Gallery for WooCommerce"
+#: ../app/Controllers/Notifications.php:48
+msgid "WooCommerce Product Variation Gallery"
 msgstr ""
 
-#: ../app/Controllers/Notifications.php:55
-msgid "Facing issue?"
-msgstr ""
-
-#: ../app/Controllers/Notifications.php:55
+#: ../app/Controllers/Notifications.php:57
 msgid "Please open a support ticket."
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:80
+#: ../app/Controllers/ScriptLoader.php:82
+msgid "Clear"
+msgstr ""
+
+#: ../app/Controllers/ScriptLoader.php:83
+msgid "Default"
+msgstr ""
+
+#: ../app/Controllers/ScriptLoader.php:84
+msgid "Select Color"
+msgstr ""
+
+#: ../app/Controllers/ScriptLoader.php:85
+msgid "Clear color"
+msgstr ""
+
+#: ../app/Controllers/ScriptLoader.php:86
+msgid "Select default color"
+msgstr ""
+
+#: ../app/Controllers/ScriptLoader.php:87
+msgid "Color value"
+msgstr ""
+
+#: ../app/Controllers/ScriptLoader.php:101
 msgid "Choose Image"
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:81
+#: ../app/Controllers/ScriptLoader.php:102
+msgid "Choose Video"
+msgstr ""
+
+#: ../app/Controllers/ScriptLoader.php:103
 msgid "Add Images"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:50
+#: ../app/Controllers/ScriptLoader.php:104
+msgid "Add Video"
+msgstr ""
+
+#: ../app/Controllers/SettingsAPI.php:54
 msgid "Settings"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:51, ../app/Helpers/Functions.php:143
+#: ../app/Controllers/SettingsAPI.php:55
 msgid "Demo"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:52, ../app/Helpers/Functions.php:144
+#: ../app/Controllers/SettingsAPI.php:56
 msgid "Documentation"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:53
-msgid "Get Pro"
-msgstr ""
-
-#: ../app/Controllers/SettingsAPI.php:60
+#: ../app/Controllers/SettingsAPI.php:63
 msgid "Variation Gallery"
 msgstr ""
 
-#: ../app/Helpers/Functions.php:142
-msgid "Buy"
+#: ../app/Controllers/SettingsAPI.php:101
+msgid "Your license key expired on %s."
+msgstr ""
+
+#: ../app/Controllers/SettingsAPI.php:107
+msgid "Your license key has been disabled."
+msgstr ""
+
+#: ../app/Controllers/SettingsAPI.php:110
+msgid "Invalid license."
+msgstr ""
+
+#: ../app/Controllers/SettingsAPI.php:114
+msgid "Your license is not active for this URL."
+msgstr ""
+
+#: ../app/Controllers/SettingsAPI.php:117
+msgid "This appears to be an invalid license key for Classified Listing Pro."
+msgstr ""
+
+#: ../app/Controllers/SettingsAPI.php:120
+msgid "Your license key has reached its activation limit."
+msgstr ""
+
+#: ../app/Controllers/SettingsAPI.php:123, ../app/Controllers/SettingsAPI.php:94
+msgid "An error occurred, please try again."
+msgstr ""
+
+#: ../app/Controllers/SettingsAPI.php:266
+msgid "[Pro]"
+msgstr ""
+
+#: ../app/Controllers/SettingsAPI.php:266
+msgid "This is premium field"
+msgstr ""
+
+#: ../app/Controllers/SettingsAPI.php:400
+msgid "Deactivate License"
+msgstr ""
+
+#: ../app/Controllers/SettingsAPI.php:400
+msgid "Activate License"
 msgstr ""
 
 #: ../app/Helpers/Options.php:12
@@ -94,7 +158,7 @@ msgid "Simple change some visual styles"
 msgstr ""
 
 #: ../app/Helpers/Options.php:16
-msgid "Thumbnails Items per row"
+msgid "Thumbnails Items per row / slider view"
 msgstr ""
 
 #: ../app/Helpers/Options.php:19
@@ -197,7 +261,7 @@ msgstr ""
 msgid "Zoom Gallery image"
 msgstr ""
 
-#: ../app/Helpers/Options.php:116, ../app/Helpers/Options.php:123, ../app/Helpers/Options.php:129
+#: ../app/Helpers/Options.php:116, ../app/Helpers/Options.php:123, ../app/Helpers/Options.php:129, ../app/Helpers/Options.php:136, ../app/Helpers/Options.php:144, ../app/Helpers/Options.php:152
 msgid "Enable"
 msgstr ""
 
@@ -209,68 +273,114 @@ msgstr ""
 msgid "LightBox on image click"
 msgstr ""
 
-#: ../app/Helpers/Options.php:137
-msgid "Thumbnail pro feature"
+#: ../app/Helpers/Options.php:133
+msgid "Slider Navigation (Arrow)"
 msgstr ""
 
 #: ../app/Helpers/Options.php:141
-msgid "Preload Style"
+msgid "Slider adaptiveHeight"
 msgstr ""
 
-#: ../app/Helpers/Options.php:146
-msgid "Blur"
-msgstr ""
-
-#: ../app/Helpers/Options.php:147
-msgid "Fade"
-msgstr ""
-
-#: ../app/Helpers/Options.php:148
-msgid "Gray"
-msgstr ""
-
-#: ../app/Helpers/Options.php:152
-msgid "Zoom Button Position"
+#: ../app/Helpers/Options.php:149
+msgid "Thumbnail Slider"
 msgstr ""
 
 #: ../app/Helpers/Options.php:157
-msgid "Top right"
+msgid "Thumbnail Position"
 msgstr ""
 
-#: ../app/Helpers/Options.php:158
-msgid "Top left"
+#: ../app/Helpers/Options.php:163
+msgid "Bottom"
 msgstr ""
 
-#: ../app/Helpers/Options.php:159
-msgid "Bottom right"
+#: ../app/Helpers/Options.php:164
+msgid "Left"
 msgstr ""
 
-#: ../app/Helpers/Options.php:160
-msgid "Bottom left"
+#: ../app/Helpers/Options.php:165
+msgid "Right"
 msgstr ""
 
-#: ../app/Helpers/Options.php:167
-msgid "Tools"
-msgstr ""
-
-#: ../app/Helpers/Options.php:168
-msgid "Tools define some system tasks"
+#: ../app/Helpers/Options.php:169
+msgid "Preload Style"
 msgstr ""
 
 #: ../app/Helpers/Options.php:174
-msgid ""
-"\n"
-"Enable to delete all data"
+msgid "Blur"
+msgstr ""
+
+#: ../app/Helpers/Options.php:175
+msgid "Fade"
 msgstr ""
 
 #: ../app/Helpers/Options.php:176
+msgid "Gray"
+msgstr ""
+
+#: ../app/Helpers/Options.php:180
+msgid "Zoom Button Position"
+msgstr ""
+
+#: ../app/Helpers/Options.php:185
+msgid "Top right"
+msgstr ""
+
+#: ../app/Helpers/Options.php:186
+msgid "Top left"
+msgstr ""
+
+#: ../app/Helpers/Options.php:187
+msgid "Bottom right"
+msgstr ""
+
+#: ../app/Helpers/Options.php:188
+msgid "Bottom left"
+msgstr ""
+
+#: ../app/Helpers/Options.php:195
+msgid "Style"
+msgstr ""
+
+#: ../app/Helpers/Options.php:196
+msgid "Style change some visual styles"
+msgstr ""
+
+#: ../app/Helpers/Options.php:203
+msgid "Arrow background"
+msgstr ""
+
+#: ../app/Helpers/Options.php:211
+msgid "Arrow background hover"
+msgstr ""
+
+#: ../app/Helpers/Options.php:219
+msgid "Arrow text color"
+msgstr ""
+
+#: ../app/Helpers/Options.php:225
+msgid "Arrow text hover color"
+msgstr ""
+
+#: ../app/Helpers/Options.php:232
+msgid "Tools"
+msgstr ""
+
+#: ../app/Helpers/Options.php:233
+msgid "Tools define some system tasks"
+msgstr ""
+
+#: ../app/Helpers/Options.php:239
+msgid "Enable to delete all data"
+msgstr ""
+
+#: ../app/Helpers/Options.php:240
 msgid "Enable / Disable Allow to delete all data for WooCommerce Product variation Gallery plugin during delete this plugin"
 msgstr ""
 
-#: ../app/Helpers/Options.php:182
-msgid "Premium Plugins"
+#: ../app/Helpers/Options.php:246
+msgid "Related Plugins"
 msgstr ""
 
-#: ../app/Helpers/Options.php:183
+#: ../app/Helpers/Options.php:247
 msgid "You can try our premium plugins"
 msgstr ""

@@ -3,7 +3,7 @@
 namespace Rtwpvg\Controllers;
 
 use Rtwpvg\Helpers\Options;
-
+use Rtwpvgp\Controllers\Licensing;
 
 class SettingsAPI {
 
@@ -22,6 +22,10 @@ class SettingsAPI {
 		add_action( 'woocommerce_settings_tabs_' . $this->setting_id, array( $this, 'settings_tab' ) );
 		add_action( 'woocommerce_update_options_' . $this->setting_id, array( $this, 'update_settings' ) );
 		add_action( 'woocommerce_admin_field_' . $this->setting_id, array( $this, 'global_settings' ) );
+
+		if ( ( isset( $_GET['page'] ) && $_GET['page'] == 'wc-settings' ) && ( isset( $_GET['tab'] ) && $_GET['tab'] == 'rtwpvg' ) ) {
+            add_action('admin_footer', array($this, 'pro_alert_html'));
+        }
 	}
 
 	public function set_defaults() {
@@ -48,9 +52,8 @@ class SettingsAPI {
 	public function plugin_action_links( $links ) {
 		$new_links = array(
 			'<a href="' . admin_url( '/admin.php?page=wc-settings&tab=' . $this->setting_id ) . '">' . __( "Settings", 'woo-product-variation-gallery' ) . '</a>',
-			'<a target="_blank" href="' . esc_url( 'https://radiustheme.com/demo/wordpress/wooplugins/product/woocommerce-variation-images-gallery/' ) . '">' . esc_html__( "Demo", 'woo-product-variation-gallery' ) . '</a>',
-			'<a target="_blank" href="' . esc_url( 'https://www.radiustheme.com/how-to-use-woocommerce-variation-images-gallery/' ) . '">' . esc_html__( "Documentation", 'woo-product-variation-gallery' ) . '</a>',
-			'<a style="color: #39b54a;font-weight: 700;" target="_blank" href="' . esc_url( 'https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/' ) . '">' . esc_html__( "Get Pro", 'woo-product-variation-gallery' ) . '</a>'
+			'<a target="_blank" href="' . esc_url( 'https://radiustheme.com/demo/wordpress/woopluginspro/product/woocommerce-variation-images-gallery/' ) . '">' . esc_html__( "Demo", 'woo-product-variation-gallery' ) . '</a>',
+			'<a target="_blank" href="' . esc_url( 'https://www.radiustheme.com/docs/variation-gallery/' ) . '">' . esc_html__( "Documentation", 'woo-product-variation-gallery' ) . '</a>'
 		);
 
 		return array_merge( $links, $new_links );
@@ -68,12 +71,76 @@ class SettingsAPI {
 
 	public function update_settings() {
 		woocommerce_update_options( $this->get_settings() );
+		$this->update_licencing_status();
+	}
+
+
+	private function update_licencing_status() {
+
+		$license_key    = trim( $this->get_option( 'license_key' ) );
+		$license_status = $this->get_option( 'license_status' );
+		$status         = ( ! empty( $license_status ) && $license_status === 'valid' ) ? true : false;
+		if ( $license_key && ! $status ) {
+			$api_params = array(
+				'edd_action' => 'activate_license',
+				'license'    => $license_key,
+				'item_id'    => Licensing::$product_id,
+				'url'        => home_url()
+			);
+			$response   = wp_remote_post( Licensing::$store_url,
+				array( 'timeout' => 15, 'sslverify' => false, 'body' => $api_params ) );
+			if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
+				$err     = $response->get_error_message();
+				$message = ( is_wp_error( $response ) && ! empty( $err ) ) ? $err : __( 'An error occurred, please try again.', 'woo-product-variation-gallery' );
+			} else {
+				$license_data = json_decode( wp_remote_retrieve_body( $response ) );
+				if ( false === $license_data->success ) {
+					switch ( $license_data->error ) {
+						case 'expired' :
+							$message = sprintf(
+								__( 'Your license key expired on %s.', 'woo-product-variation-gallery' ),
+								date_i18n( get_option( 'date_format' ),
+									strtotime( $license_data->expires, current_time( 'timestamp' ) ) )
+							);
+							break;
+						case 'revoked' :
+							$message = __( 'Your license key has been disabled.', 'woo-product-variation-gallery' );
+							break;
+						case 'missing' :
+							$message = __( 'Invalid license.', 'woo-product-variation-gallery' );
+							break;
+						case 'invalid' :
+						case 'site_inactive' :
+							$message = __( 'Your license is not active for this URL.', 'woo-product-variation-gallery' );
+							break;
+						case 'item_name_mismatch' :
+							$message = __( 'This appears to be an invalid license key for Classified Listing Pro.', 'woo-product-variation-gallery' );
+							break;
+						case 'no_activations_left':
+							$message = __( 'Your license key has reached its activation limit.', 'woo-product-variation-gallery' );
+							break;
+						default :
+							$message = __( 'An error occurred, please try again.', 'woo-product-variation-gallery' );
+							break;
+					}
+				}
+				// Check if anything passed on a message constituting a failure
+				if ( empty( $message ) && $license_data->license === 'valid' ) {
+					$this->update_option( 'license_status', $license_data->license );
+				} else {
+					$this->update_option( 'license_status', '' );
+				}
+			}
+
+		} else if ( ! $license_key && ! $status ) {
+			$this->update_option( 'license_status', '' );
+		}
 	}
 
 	public function get_settings() {
 		$settings = array(
 			array(
-				'name' => __( 'Variation Images Gallery for WooCommerce', 'woo-product-variation-gallery' ),
+				'name' => 'Variation Images Gallery for WooCommerce Settings',
 				'type' => 'title',
 				'desc' => '',
 				'id'   => 'rtwpvg_settings_section'
@@ -91,12 +158,22 @@ class SettingsAPI {
 		return apply_filters( 'rtwpvg_get_settings', $settings );
 	}
 
+	public function get_setting_id() {
+
+		return $this->setting_id;
+	}
+
 	public function options_tabs() {
 		?>
         <nav class="nav-tab-wrapper wp-clearfix">
-			<?php foreach ( $this->sections as $tabs ): ?>
+			<?php foreach ( $this->sections as $tabs ):  
+				$active_class = $this->get_options_tab_css_classes( $tabs );
+				if ( $this->get_last_active_tab() == 'license' && !function_exists('rtwpvgp') && $tabs['id'] == 'general' ) { 
+					$active_class = 'nav-tab-active'; 
+				}  
+				?>
                 <a data-target="<?php echo $tabs['id'] ?>"
-                   class="rtwpvg-setting-nav-tab nav-tab <?php echo $this->get_options_tab_css_classes( $tabs ) ?> "
+                   class="rtwpvg-setting-nav-tab nav-tab <?php echo esc_attr( $active_class ); ?> "
                    href="#<?php echo $tabs['id'] ?>"><?php echo $tabs['title'] ?></a>
 			<?php endforeach; ?>
         </nav>
@@ -113,7 +190,15 @@ class SettingsAPI {
 						if ( ! isset( $section['active'] ) ) {
 							$section['active'] = false;
 						}
-						$is_active = ( $this->get_last_active_tab() == $section['id'] );
+
+						$last_active_tab = $this->get_last_active_tab();
+
+						if ( $last_active_tab == 'license' && !function_exists('rtwpvgp') && $section['id'] == 'general' ) { 
+							$last_active_tab = 'general'; 
+						} 
+
+						$is_active = ( $last_active_tab == $section['id'] );
+						
 						?>
                         <div id="<?php echo $section['id'] ?>"
                              class="settings-tab rtwpvg-setting-tab"
@@ -129,9 +214,6 @@ class SettingsAPI {
 				<?php $this->last_tab_input(); ?>
             </div>
             <div class="rtwpvg-doc-wrapper rt-doc-wrapper">
-	            <div class="rt-pro-btn-wrap rt-doc-box">
-		            <a target="_blank" href="https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/" class="rt-pro-btn rt-btn">Update Pro To Get More Advantage Features</a>
-	            </div>
                 <div class="rt-doc-box">
                     <div class="item-header">
                         <div class="item-icon"><span class="dashicons dashicons-media-document"></span></div>
@@ -140,7 +222,7 @@ class SettingsAPI {
                     <div class="item-content">
                         <p>Get started by spending some time with the documentation.</p>
                         <a target="_blank"
-                           href="https://www.radiustheme.com/how-to-use-woocommerce-variation-images-gallery/"
+                           href="https://www.radiustheme.com/docs/variation-gallery/"
                            class="rt-admin-btn">Documentation</a>
                     </div>
                 </div>
@@ -179,14 +261,21 @@ class SettingsAPI {
 					$this->get_field_description( $field ),
 					$this->field_callback( $field )
 				);
-			} else {
-				$html .= sprintf( '<div class="rtwpvg-field-label">%s</div>',
-					isset( $field['label_for'] ) && ! empty( $field['label_for'] ) ?
-						sprintf( '<label for="%s">%s</label>', esc_attr( $field['label_for'] ), $field['title'] ) :
-						$field['title']
-				);
+			} else { 
 
-				$html .= sprintf( '<div class="rtwpvg-field">%s</div>', $this->field_callback( $field ) );
+				$pro_label = ( isset( $field['is_pro'] ) && $field['is_pro'] ) && !function_exists('rtwpvgp') ? '<span class="rtvg-pro rtvg-tooltip">' . esc_html__( '[Pro]', 'woo-product-variation-gallery' ) . '<span class="rtvg-tooltiptext">'.esc_html__( 'This is premium field', 'woo-product-variation-gallery' ).'</span></span>' : '';
+                $pro_label = apply_filters('rtvg_pro_label', $pro_label);
+
+                $html .= sprintf('<div class="rtwpvg-field-label">%s %s</div>',
+                    isset($field['label_for']) && !empty($field['label_for']) ?
+                        sprintf('<label for="%s">%s</label>', esc_attr($field['label_for']), $field['title']) :
+                        $field['title'],
+                    wp_kses($pro_label, array( 'div' => array( 'class' => array() ), 'span' => array( 'class' => array() ) ) )
+                );
+
+                $pro_class = ( isset( $field['is_pro'] ) && $field['is_pro'] ) && !function_exists('rtwpvgp') ? 'pro-field' : ''; 
+				$pro_overlay_div = ( isset( $field['is_pro'] ) && $field['is_pro'] ) && !function_exists('rtwpvgp') ? '<div class="pro-field-overlay"></div>' : '';
+                $html .= sprintf('<div class="rtwpvg-field %s">%s %s</div>', $pro_class, $pro_overlay_div, $this->field_callback($field));
 			}
 			echo sprintf( '<div id="%s" class="rtwpvg-setting-field" %s %s>%s</div>', $wrapper_id, $custom_attributes, $dependency, $html );
 		}
@@ -240,13 +329,18 @@ class SettingsAPI {
 		do_action( 'rtwpvg_settings_field_callback', $field );
 
 		return ob_get_clean();
+
 	}
 
 	public function checkbox_field_callback( $args ) {
 
-		$value = (bool) $this->get_option( $args['id'] );
+		$value = (bool) $this->get_option( $args['id'] ); 
 
 		$attrs = isset( $args['attrs'] ) ? $this->make_implode_html_attributes( $args['attrs'] ) : '';
+
+		if ( ( isset( $args['is_pro'] ) && $args['is_pro'] ) && !function_exists('rtwpvgp') ) {
+            $attrs .= 'readonly';
+        }
 
 		return sprintf( '<fieldset><label><input %1$s type="checkbox" id="%2$s-field" name="%4$s[%2$s]" value="%3$s" %5$s/> %6$s</label></fieldset>',
 			$attrs,
@@ -286,6 +380,10 @@ class SettingsAPI {
 
 		$attrs = isset( $args['attrs'] ) ? $this->make_implode_html_attributes( $args['attrs'] ) : '';
 
+		if ( ( isset( $args['is_pro'] ) && $args['is_pro'] ) && !function_exists('rtwpvgp') ) {
+            $attrs .= 'disabled';
+        }
+
 		$html = sprintf( '<select %5$s class="%1$s-text" id="%2$s-field" name="%4$s[%2$s]">%3$s</select>', $size, $args['id'], implode( '', $options ), $this->setting_id, $attrs );
 		$html .= $this->get_field_description( $args );
 
@@ -294,7 +392,16 @@ class SettingsAPI {
 
 	public function get_field_description( $args ) {
 		if ( isset( $args['desc'] ) && ! empty( $args['desc'] ) ) {
-			$desc = sprintf( '<p class="description">%s</p>', $args['desc'] );
+			$desc = sprintf( '<p class="description">%s%s</p>',
+				$args['id'] == 'license_key' ? sprintf( '<span class="license-status">%s</span>',
+					trim( $this->get_option( $args['id'] ) ) ? sprintf(
+						'<span class="rt-licensing-btn button-secondary %s">%s</span>',
+						$this->get_option( 'license_status' ) == "valid" ? "danger license_deactivate" : "button-primary license_activate",
+						$this->get_option( 'license_status' ) == "valid" ? esc_html__( "Deactivate License", "woo-product-variation-gallery" ) : esc_html__( "Activate License", "woo-product-variation-gallery" )
+					) : null
+				) : null,
+				$args['desc']
+			);
 		} else {
 			$desc = '';
 		}
@@ -375,9 +482,8 @@ class SettingsAPI {
 
 
 	/**
-	 * @param      $option
-	 *
-	 * @param null $givenDefault
+	 * @param $option
+	 * @param $givenDefault
 	 *
 	 * @return mixed|void
 	 */
@@ -386,7 +492,7 @@ class SettingsAPI {
 		$options = get_option( $this->setting_id );
 		$is_new  = ( ! is_array( $options ) && is_bool( $options ) );
 		if ( $is_new ) {
-			$value = $default['value'];
+			$value = isset($default['value']) ? $default['value'] : $givenDefault;
 		} else {
 			$value = isset( $options[ $option ] ) ? $options[ $option ] : '';
 			if ( $givenDefault && ! $value ) {
@@ -423,7 +529,7 @@ class SettingsAPI {
 	public function update_option( $key, $value ) {
 		$options         = get_option( $this->setting_id );
 		$options[ $key ] = $value;
-		update_option( $this->setting_id, $options );
+		update_option( $this->setting_id, apply_filters( 'rtwpvg_update_option', $options ) );
 	}
 
 	public function sanitize_callback( $options ) {
@@ -476,6 +582,21 @@ class SettingsAPI {
 
 		return implode( ' ', $attributes_array );
 	}
+
+	function pro_alert_html() { 
+        if ( function_exists('rtwpvgp') ) return;
+        $html = '';
+        $html .= '<div class="rtvg-document-box rtvg-alert rtvg-pro-alert">
+                <div class="rtvg-box-icon"><i class="dashicons dashicons-lock"></i></div>
+                <div class="rtvg-box-content">
+                    <h3 class="rtvg-box-title">' . esc_html__( 'Pro field alert!', 'review-schema' ) . '</h3>
+                    <p><span></span>' . esc_html__( 'Sorry! this is a pro field. To use this field, you need to use pro plugin.', 'review-schema' ) . '</p>
+                    <a href="https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery" target="_blank" class="rt-admin-btn">' . esc_html__("Upgrade to pro", "review-schema") . '</a>
+                    <a href="#" target="_blank" class="rtvg-alert-close rtvg-pro-alert-close">x</a>
+                </div>
+            </div>';  
+        echo $html;
+    }
 
 }
 

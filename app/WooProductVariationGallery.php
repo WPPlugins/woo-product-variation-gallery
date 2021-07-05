@@ -1,8 +1,9 @@
 <?php
 
 use Rtwpvg\Controllers\Hooks;
-use Rtwpvg\Controllers\Install;
+use Rtwpvg\Controllers\Install; 
 use Rtwpvg\Controllers\Notifications;
+use Rtwpvg\Controllers\ProHooks;
 use Rtwpvg\Controllers\ScriptLoader;
 use Rtwpvg\Controllers\SettingsAPI;
 use Rtwpvg\Controllers\ThemeSupport;
@@ -33,28 +34,22 @@ if (!class_exists('WooProductVariationGallery')):
             do_action('rtwpvg_loaded', $this);
         }
 
-        /**
-         * Declared all plugin constants
-         *
-         */
         public function define_constants() {
-            // Get information from plugin files and assign them to individual constant
             $this->define('RTWPVG_PLUGIN_PATH', plugin_dir_path(RTWPVG_PLUGIN_FILE));
             $this->define('RTWPVG_PLUGIN_URI', plugin_dir_url(RTWPVG_PLUGIN_FILE));
             $this->define('RTWPVG_PLUGIN_DIRNAME', dirname(plugin_basename(RTWPVG_PLUGIN_FILE))); // plugin-slug
             $this->define('RTWPVG_PLUGIN_BASENAME', plugin_basename(RTWPVG_PLUGIN_FILE)); // plugin-slug/plugin-slug.php
         }
 
-
         public function hooks() {
             $this->load_plugin_textdomain();
             new Notifications();
             if ($this->is_valid_php_version() && $this->is_wc_active()) {
                 add_action('init', array($this, 'settings_api'), 6);
-
                 new ScriptLoader();
                 new Hooks();
-                new ThemeSupport();
+                new ProHooks();
+                new ThemeSupport(); 
             }
         }
 
@@ -70,22 +65,40 @@ if (!class_exists('WooProductVariationGallery')):
         }
 
 
-        public function get_option($id, $default = null) {
+        /**
+         * @param $id
+         * @param null $givenDefault
+         * @return mixed
+         */
+        public function get_option($id, $givenDefault = null) {
             if (!$this->_settings_api) {
                 $this->settings_api();
             }
 
-            return $this->_settings_api->get_option($id, $default);
+            return $this->_settings_api->get_option($id, $givenDefault);
+        }
+
+
+        /**
+         * @param $id
+         * @param $value
+         * @return mixed
+         */
+        public function update_option($id, $value) {
+            if (!$this->_settings_api) {
+                $this->settings_api();
+            }
+
+            return $this->_settings_api->update_option($id, $value);
         }
 
         /**
          * @param      $name
          * @param      $value
-         * @param bool $case_insensitive
          */
-        public function define($name, $value, $case_insensitive = false) {
+        public function define($name, $value) {
             if (!defined($name)) {
-                define($name, $value, $case_insensitive);
+                define($name, $value);
             }
         }
 
@@ -100,6 +113,10 @@ if (!class_exists('WooProductVariationGallery')):
 
         public function version() {
             return RTWPVG_VERSION;
+        }
+
+        public function author() {
+            return RTWPVG_AUTHOR;
         }
 
         /**
@@ -125,9 +142,7 @@ if (!class_exists('WooProductVariationGallery')):
 
         /**
          * Load Localisation files.
-         *
          * Note: the first-loaded translation file overrides any following ones if the same translation is present.
-         *
          * Locales found in:
          *      - WP_LANG_DIR/woo-product-variation-gallery/woo-product-variation-gallery-LOCALE.mo
          *      - WP_LANG_DIR/plugins/woo-product-variation-gallery-LOCALE.mo
@@ -136,7 +151,7 @@ if (!class_exists('WooProductVariationGallery')):
             $locale = is_admin() && function_exists('get_user_locale') ? get_user_locale() : get_locale();
             $locale = apply_filters('plugin_locale', $locale, 'woo-product-variation-gallery');
             unload_textdomain('woo-product-variation-gallery');
-            load_textdomain('woo-product-variation-gallery', WP_LANG_DIR . '/woo-product-variation-gallery/woo-product-variation-gallery-' . $locale . '.mo');
+            load_textdomain('woo-product-variation-gallery', WP_LANG_DIR . '/woo-product-variation-gallery-pro/woo-product-variation-gallery-' . $locale . '.mo');
             load_plugin_textdomain('woo-product-variation-gallery', false, trailingslashit($this->dirname()) . 'languages');
         }
 
@@ -162,7 +177,8 @@ if (!class_exists('WooProductVariationGallery')):
         public function locate_template($name) {
             // Look within passed path within the theme - this is priority.
             $template = array(
-                "woo-product-variation-gallery/$name.php"
+                "woo-product-variation-gallery/$name.php",
+                "woo-product-variation-gallery-pro/$name.php"
             );
 
             if (!$template_file = locate_template($template)) {

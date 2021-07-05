@@ -14,6 +14,7 @@
 use Rtwpvg\Helpers\Functions;
 
 defined('ABSPATH') || exit;
+
 $columns = absint(apply_filters('rtwpvg_thumbnails_columns', rtwpvg()->get_option('thumbnails_columns')));
 
 global $product;
@@ -51,33 +52,70 @@ if ($post_thumbnail_id) {
 }
 
 $gallery_slider_js_options = apply_filters('rtwpvg_slider_js_options', array(
-    'slidesToShow'   => 1,
+    'slidesToShow' => 1,
     'slidesToScroll' => 1,
-    'arrows'         => false,
-    'adaptiveHeight' => true,
-    "rows"           => 0
+    'arrows' => false,
+    'adaptiveHeight' => false,
+    'rtl' => is_rtl(),
+    'asNavFor' => '.rtwpvg-thumbnail-slider',
+    "prevArrow" => '<i class="rtwpvg-slider-prev-arrow dashicons dashicons-arrow-left-alt2"></i>',
+    "nextArrow" => '<i class="rtwpvg-slider-next-arrow dashicons dashicons-arrow-right-alt2"></i>',
+    // 'lazyLoad'       => 'progressive',
+    "rows" => 0
 ));
+$thumbnail_position = apply_filters('rtwpvg_thumbnail_position', 'bottom');
+$thumbnail_slider_js_options = apply_filters('rtwpvg_thumbnail_slider_js_options', array(
+    'slidesToShow' => $columns,
+    'slidesToScroll' => $columns,
+    'focusOnSelect' => true,
+    'arrows' => true,
+    'vertical' => in_array($thumbnail_position, array('left', 'right')) ? true : false,
+    'asNavFor' => '.rtwpvg-slider',
+    'centerMode' => ($columns % 2 !== 0 ? true : false),
+    'infinite' => true,
+    'rtl' => is_rtl(),
+    "prevArrow" => '<i class="rtwpvg-thumbnail-prev-arrow dashicons dashicons-arrow-left-alt2"></i>',
+    "nextArrow" => '<i class="rtwpvg-thumbnail-next-arrow dashicons dashicons-arrow-right-alt2"></i>',
+    "responsive" => array(
+        array(
+            "breakpoint" => 768,
+            "settings" => array(
+                "vertical" => false
+            )
+        ),
+        array(
+            "breakpoint" => 480,
+            "settings" => array(
+                "vertical" => false
+            )
+        )
+    ),
+    'centerPadding' => '0px',
+    "rows" => 0
+)); 
+
 
 $gallery_width = absint(apply_filters('rtwpvg_width', rtwpvg()->get_option('gallery_width')));
 
-$inline_style = apply_filters('rtwpvg_product_inline_style', array('max-width' => esc_attr($gallery_width) . '%'));
-
+$inline_style = apply_filters('rtwpvg_product_inline_style', array());
 
 $wrapper_classes = apply_filters('rtwpvg_image_classes', array(
     'rtwpvg-images',
     'rtwpvg-images-thumbnail-columns-' . absint($columns),
     $has_gallery_thumbnail ? 'rtwpvg-has-product-thumbnail' : ''
 ));
+$post_thumbnail_id = (int)apply_filters('rtwpvg_post_thumbnail_id', $post_thumbnail_id, $attachment_ids, $product);
+$attachment_ids = (array)apply_filters('rtwpvg_attachment_ids', $attachment_ids, $post_thumbnail_id, $product);
 ?>
 
 <div style="<?php echo esc_attr(Functions::generate_inline_style($inline_style)) ?>"
      class="<?php echo esc_attr(implode(' ', array_map('sanitize_html_class', array_unique($wrapper_classes)))); ?>">
-    <div class="loading-rtwpvg rtwpvg-wrapper rtwpvg-thumbnail-position-bottom rtwpvg-product-type-<?php echo esc_attr($product_type) ?>">
+    <div class="loading-rtwpvg rtwpvg-wrapper rtwpvg-thumbnail-position-<?php echo esc_attr($thumbnail_position) ?> rtwpvg-product-type-<?php echo esc_attr($product_type) ?>">
 
         <div class="rtwpvg-container rtwpvg-preload-style-<?php echo trim(rtwpvg()->get_option('preload_style')) ?>">
 
             <div class="rtwpvg-slider-wrapper">
-
+                <?php do_action('rtwpvg_product_badge', $product); ?>
                 <?php if (has_post_thumbnail() && rtwpvg()->get_option('lightbox')): ?>
                     <a href="#"
                        class="rtwpvg-trigger rtwpvg-trigger-position-<?php echo rtwpvg()->get_option('zoom_position'); ?><?php echo rtwpvg()->get_option('lightbox_image_click') ? ' rtwpvg-image-trigger' : '' ?>">
@@ -86,11 +124,12 @@ $wrapper_classes = apply_filters('rtwpvg_image_classes', array(
                 <?php endif; ?>
 
                 <div class="rtwpvg-slider"
-                     data-slick='<?php echo htmlspecialchars(wp_json_encode($gallery_slider_js_options)); // WPCS: XSS ok. ?>'>
+                     data-slick='<?php echo htmlspecialchars(wp_json_encode($gallery_slider_js_options), ENT_QUOTES, 'UTF-8'); // WPCS: XSS ok. ?>'>
                     <?php
+                    // Main  Image
                     if ($has_post_thumbnail) :
                         echo Functions::get_gallery_image_html($post_thumbnail_id, array(
-                            'is_main_thumbnail'  => true,
+                            'is_main_thumbnail' => true,
                             'has_only_thumbnail' => $only_has_post_thumbnail
                         ));
                     else:
@@ -103,17 +142,18 @@ $wrapper_classes = apply_filters('rtwpvg_image_classes', array(
                     if ($has_gallery_thumbnail) :
                         foreach ($attachment_ids as $attachment_id) :
                             echo Functions::get_gallery_image_html($attachment_id, array(
-                                'is_main_thumbnail'  => true,
+                                'is_main_thumbnail' => true,
                                 'has_only_thumbnail' => $only_has_post_thumbnail
                             ));
                         endforeach;
                     endif;
                     ?>
                 </div>
-            </div> <!-- .rtwpvg-slider-wrapper -->
+            </div> <!-- .Slider-wrapper -->
 
             <div class="rtwpvg-thumbnail-wrapper">
-                <div class="rtwpvg-thumbnail-slider rtwpvg-thumbnail-columns-<?php echo esc_attr($columns) ?>">
+                <div class="rtwpvg-thumbnail-slider rtwpvg-thumbnail-columns-<?php echo esc_attr($columns) ?>"
+                     data-slick='<?php echo htmlspecialchars(wp_json_encode($thumbnail_slider_js_options)); // WPCS: XSS ok. ?>'>
                     <?php
                     if ($has_gallery_thumbnail):
                         echo Functions::get_gallery_image_html($post_thumbnail_id, array('is_main_thumbnail' => false));
@@ -123,8 +163,8 @@ $wrapper_classes = apply_filters('rtwpvg_image_classes', array(
                     endif;
                     ?>
                 </div>
-            </div> <!-- .rtwpvg-thumbnail-wrapper -->
-        </div> <!-- .rtwpvg-container -->
+            </div> <!-- .Thumb-wrapper -->
+        </div> <!-- .container -->
     </div> <!-- .rtwpvg-wrapper -->
 </div>
 

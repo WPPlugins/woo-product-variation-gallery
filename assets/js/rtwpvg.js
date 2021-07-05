@@ -5,13 +5,15 @@
     this._item = $(this);
     this._target = this._item.parent();
     this._product = this._item.closest('.product');
-    this._default_gallery_images = [];
+    this._default_gallery_images = this.data('default-images') || [];
     this._variation_form = this._product.find('.variations_form');
     this._product_id = this._variation_form.data('product_id');
     this._is_variation_product = !!this._variation_form.length;
+    this._is_bundle_product = this._item.hasClass('rtwpvg-product-type-bundle');
     this._slider = $('.rtwpvg-slider', this._item);
     this._thumbnail = $('.rtwpvg-thumbnail-slider', this._item);
     this.initial_load = true;
+    this.is_vertical = !!rtwpvg.is_vertical;
 
     this.removeLoading = function () {
       this._item.removeClass('loading-rtwpvg');
@@ -22,7 +24,7 @@
     };
 
     this.loadDefaultGalleryImages = function () {
-      if (this._is_variation_product) {
+      if (this._is_variation_product && !this._default_gallery_images.length) {
         var that = this;
         wp.ajax.send('rtwpvg_get_default_gallery_images', {
           data: {
@@ -66,13 +68,14 @@
       }).on('beforeChange', function (event, slick, currentSlide, nextSlide) {
         that._thumbnail.find('.rtwpvg-thumbnail-image').not('.slick-slide').removeClass('current-thumbnail').eq(nextSlide).addClass('current-thumbnail');
       }).on('afterChange', function (event, slick, currentSlide) {
+        that.stopVideo(that._slider);
         that.loadZoom(currentSlide);
       }).slick();
 
       this._thumbnail.find('.rtwpvg-thumbnail-image').not('.slick-slide').first().addClass('current-thumbnail');
 
-      this._thumbnail.find('.rtwpvg-thumbnail-image').not('.slick-slide').each(function (i, element) {
-        $(element).find('div, img').on('click touchstart', function (event) {
+      this._thumbnail.find('.rtwpvg-thumbnail-image').not('.slick-slide').each(function (i, item) {
+        $(item).find('div, img').on('click', function (event) {
           event.preventDefault();
           event.stopPropagation();
 
@@ -80,11 +83,117 @@
         });
       });
 
+      if (rtwpvg.is_vertical && rtwpvg.enable_thumbnail_slide) {
+        $(window).on('resize', that.setThumbnailPositionOnResize());
+
+        this._slider.on('setPosition', that.setThumbnailHeightOnSetPosition());
+
+        this._slider.on('afterChange', function () {
+          that.setThumbnailHeight();
+        });
+      }
+
+      var thumbnails = this._thumbnail.find('.rtwpvg-thumbnail-image');
+
+      if (parseInt(rtwpvg.thumbnails_columns) < thumbnails.length && rtwpvg.enable_thumbnail_slide) {
+        thumbnails.removeClass('current-thumbnail');
+        this.loadThumbnailSlider();
+      } else {
+        this._slider.slick('slickSetOption', 'asNavFor', null, false);
+      }
+
       setTimeout(function () {
         that._item.trigger('rtwpvg_slider_init');
       }, 1);
       setTimeout(function () {
         that.removeLoading();
+      }, 1);
+    };
+
+    this.stopVideo = function (item) {
+      $(item).find('iframe, video').each(function () {
+        var tag = $(this).prop("tagName").toLowerCase();
+
+        if (tag === 'iframe') {
+          var src = $(this).attr('src');
+          $(this).attr('src', src);
+        }
+
+        if (tag === 'video') {
+          $(this)[0].pause();
+        }
+      });
+    };
+
+    this.setThumbnailHeight = function () {
+      if (this.is_vertical) {
+        if (this._slider.slick('getSlick').$slides.length > 1) {
+          this._thumbnail.height(this._slider.height());
+        } else {
+          this._thumbnail.height(0);
+        }
+      } else {
+        this._thumbnail.height('auto');
+      }
+
+      if (this._thumbnail.hasClass('slick-initialized')) {
+        this._thumbnail.slick('setPosition');
+      }
+    };
+
+    this.setThumbnailHeightOnSetPosition = function () {
+      var that = this;
+      this.setThumbnailHeight();
+      return _.debounce(function () {
+        that.setThumbnailHeight();
+      }, 401);
+    };
+
+    this.setThumbnailPositionOnResize = function () {
+      var that = this;
+      that.setThumbnailPosition();
+      return _.debounce(function () {
+        that.setThumbnailPosition();
+      }, 400);
+    };
+
+    this.setThumbnailPosition = function () {
+      if (rtwpvg.is_vertical) {
+        if (window.matchMedia("(max-width: 768px)").matches || window.matchMedia("(max-width: 480px)").matches) {
+          this.is_vertical = false;
+
+          this._item.removeClass('rtwpvg-thumbnail-position-left rtwpvg-thumbnail-position-right rtwpvg-thumbnail-position-bottom');
+
+          this._item.addClass('rtwpvg-thumbnail-position-bottom');
+
+          this._slider.slick('setPosition');
+        } else {
+          this.is_vertical = true;
+
+          this._item.removeClass('rtwpvg-thumbnail-position-left rtwpvg-thumbnail-position-right rtwpvg-thumbnail-position-bottom');
+
+          this._item.addClass('rtwpvg-thumbnail-position-' + rtwpvg.thumbnail_position);
+
+          this._slider.slick('setPosition');
+        }
+      }
+    };
+
+    this.loadThumbnailSlider = function () {
+      var that = this;
+
+      try {
+        if (this._thumbnail.hasClass('slick-initialized')) {
+          this._thumbnail.slick('unslick');
+        }
+      } catch (e) {}
+
+      this._thumbnail.off('init');
+
+      this._thumbnail.on('init', function () {}).slick();
+
+      setTimeout(function () {
+        that._item.trigger('rtwpvg_thumbnail_slider_init');
       }, 1);
     };
 
@@ -159,13 +268,20 @@
         return false;
       }
 
+      var that = this;
       var pswpElement = $('.pswp')[0],
           items = this.getGalleryItems();
       var options = $.extend({
         index: this._slider.slick('slickCurrentSlide')
       }, wc_single_product_params.photoswipe_options);
-      var photoswipe = new PhotoSwipe(pswpElement, PhotoSwipeUI_Default, items, options);
-      photoswipe.init();
+      var photoSwipe = new PhotoSwipe(pswpElement, PhotoSwipeUI_Default, items, options);
+      photoSwipe.listen('close', function () {
+        that.stopVideo(pswpElement);
+      });
+      photoSwipe.listen('afterChange', function () {
+        that.stopVideo(pswpElement);
+      });
+      photoSwipe.init();
     };
 
     this.getGalleryItems = function () {
@@ -222,6 +338,10 @@
       try {
         if (this._slider.hasClass('slick-initialized')) {
           this._slider.slick('unslick');
+        }
+
+        if (this._thumbnail.hasClass('slick-initialized')) {
+          this._thumbnail.slick('unslick');
         }
       } catch (e) {}
 
@@ -332,6 +452,10 @@
     };
 
     this.start = function () {
+      if (this._is_bundle_product) {
+        this._product_id = this._variation_form.data('bundle_id');
+      }
+
       this.loadDefaultGalleryImages();
       this.loadEvents();
 
@@ -341,11 +465,13 @@
         this.loadPhotoSwipe();
       }
 
-      if (!this.is_variation_product) {
+      if (!this.is_variation_product || this._is_bundle_product) {
         this.imagesLoaded();
       }
 
-      this.loadVariationGallery();
+      if (!this._is_bundle_product) {
+        this.loadVariationGallery();
+      }
 
       this._variation_form.trigger('reload_product_variations');
 
@@ -361,12 +487,12 @@
   });
   $(document).on('wc_variation_form', '.variations_form', function () {
     $('.rtwpvg-wrapper').rtWpVGallery();
-  });
-  $(document.body).on('jckqv_open', function () {
-    $('.rtwpvg-wrapper').rtWpVGallery();
   }); // Support for Jetpack's Infinite Scroll,
 
   $(document.body).on('post-load', function () {
+    $('.rtwpvg-wrapper').rtWpVGallery();
+  });
+  $(document.body).on('jckqv_open', function () {
     $('.rtwpvg-wrapper').rtWpVGallery();
   }); // Support for WooCommerce Quick View
 

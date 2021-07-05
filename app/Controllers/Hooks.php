@@ -9,7 +9,8 @@ class Hooks
 
     public function __construct() {
         add_action('admin_init', array($this, 'after_plugin_active'));
-        add_action('init', array($this, 'remove_wc_default_template'), 200); // Remove wocommerce default template
+
+        add_action('init', array($this, 'remove_wc_default_template'), 200);
 
         add_filter('body_class', array($this, 'body_class'));
         add_filter('post_class', array($this, 'product_loop_post_class'), 25, 3);
@@ -28,24 +29,64 @@ class Hooks
 
         add_action('wp_ajax_rtwpvg_get_default_gallery_images', array($this, 'get_default_gallery_images'));
         add_action('wp_ajax_nopriv_rtwpvg_get_default_gallery_images', array($this, 'get_default_gallery_images'));
-        add_filter('rtwpvg_inline_style', array($this, 'rtwpvg_add_inline_style'), 9);
+
+        add_filter('rtwpvg_inline_style', array($this, 'rtwpvg_add_inline_style'), 9);  
+
+        add_action('wp_ajax_save-attachment-compat', array($this, 'save_compat_video_field_via_ajax'), 0, 1);
+        add_action('edit_attachment', array($this, 'save_compat_video_field'), 1);
         add_action('woocommerce_update_product', [$this, 'delete_cache_data'], 10, 1);
+
+        add_action('rtwpvg_product_badge', [__CLASS__, 'add_yith_badge']);
+    }
+
+    /**
+     * @param \WC_Product $product
+     */
+    public static function add_yith_badge($product) {
+        if((defined('YITH_WCBM_VERSION') && YITH_WCBM_VERSION) || (defined('YITH_WCBM_PREMIUM') && YITH_WCBM_PREMIUM)) {
+            echo apply_filters('woocommerce_single_product_image_thumbnail_html', '<div class="rtwpvg-yith-badge"></div>', $product->get_image_id());
+        }
+    }
+
+
+    public function after_plugin_active() {
+        if (get_option('rtwpvg_pro_active') === 'yes') {
+            delete_option('rtwpvg_pro_active');
+            wp_safe_redirect(add_query_arg(array(
+                'page' => 'wc-settings',
+                'tab' => rtwpvg()->settings_api()->get_setting_id(),
+            ), admin_url('admin.php')));
+        }
     }
 
     function delete_cache_data($product_id) {
         Functions::delete_transients($product_id);
     }
 
-    function after_plugin_active() {
-        if (get_option('rtwpvg_activate') === 'yes') {
-            delete_option('rtwpvg_activate');
-            wp_safe_redirect(add_query_arg(array(
-                'page' => 'wc-settings',
-                'tab'  => 'rtwpvg',
-            ), admin_url('admin.php')));
+    function save_compat_video_field_via_ajax() {
+        $post_id = $_POST['id'];
+        if (isset($_POST['attachments'][$post_id]['rtwpvg_video_link'])) {
+            $link = $_POST['attachments'][$post_id]['rtwpvg_video_link'];
+            update_post_meta($post_id, 'rtwpvg_video_link', $link);
+
+            clean_post_cache($post_id);
         }
     }
 
+    /**
+     * Update media custom field from edit media page (non ajax).
+     *
+     * @param $post_id
+     */
+
+    function save_compat_video_field($post_id) {
+        if (isset($_POST['attachments'][$post_id]['rtwpvg_video_link'])) {
+            $video = $_POST['attachments'][$post_id]['rtwpvg_video_link'];
+            update_post_meta($post_id, 'rtwpvg_video_link', $video);
+        }
+
+        return;
+    }   
 
     public function body_class($classes) {
         array_push($classes, 'rtwpvg');
@@ -130,11 +171,12 @@ class Hooks
                     if (is_array($gallery_images) && !empty($gallery_images)) {
                         foreach ($gallery_images as $image_id):
                             $image = wp_get_attachment_image_src($image_id);
+                            $video = get_post_meta($image_id, 'rtwpvg_video_link', true);
                             ?>
-                            <li class="image">
+                            <li class="image<?php echo $video ? ' video' : null; ?>">
                                 <input type="hidden" name="rtwpvg[<?php echo esc_attr($variation_id) ?>][]"
                                        value="<?php echo $image_id ?>">
-                                <img src="<?php echo esc_url($image[0]) ?>"/>
+                                <img src="<?php echo esc_url($image[0]) ?>">
                                 <a href="#" class="delete rtwpvg-remove-image"><span
                                             class="dashicons dashicons-dismiss"></span></a>
                             </li>
@@ -191,7 +233,6 @@ class Hooks
 
         return apply_filters('rtwpvg_available_variation_gallery', $available_variation, $variation, $product_id);
     }
-
 
     public function get_default_gallery_images() {
         $product_id = isset($_POST['product_id']) ? absint($_POST['product_id']) : 0;

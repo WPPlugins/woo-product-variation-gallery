@@ -12,7 +12,7 @@ if ( ! empty( $options ) && isset( $options['remove_all_data'] ) && $options['re
 
 	delete_option( 'rtwpvg' );
 	// Remove Option
-	delete_option( 'rtwpvg_activate' );
+	delete_option( 'rtwpvg_pro_activate' );
 	// Site options in Multisite
-	delete_site_option( 'rtwpvg_activate' );
+	delete_site_option( 'rtwpvg_pro_activate' );
 }

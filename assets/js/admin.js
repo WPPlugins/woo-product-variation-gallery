@@ -1,6 +1,10 @@
 (function ($) {
   'use strict';
 
+  if ($.fn.wpColorPicker) {
+    $('input.rtwpvg-color-picker').wpColorPicker();
+  }
+
   $('#rtwpvg-settings-wrapper').on('click', '.nav-tab', function (event) {
     event.preventDefault();
     var self = $(this),
@@ -15,6 +19,55 @@
         path: newurl
       }, '', newurl);
     }
+  });
+  /* Licence */
+
+  $(".rtwpvg-setting-tab #license_key-wrapper").on('click', '.rt-licensing-btn', function (e) {
+    e.preventDefault();
+    console.log('clicked');
+    var self = $(this),
+        type = self.hasClass('license_activate') ? 'license_activate' : 'license_deactivate';
+    $.ajax({
+      type: "POST",
+      url: rtwpvg_admin.ajaxurl,
+      data: {
+        action: 'rtwpvg_manage_licensing',
+        type: type
+      },
+      beforeSend: function beforeSend() {
+        self.addClass('loading');
+        self.parents('.description').find(".rt-licence-msg").remove();
+        $('<span class="rt-icon-spinner animate-spin"></span>').insertAfter(self);
+      },
+      success: function success(response) {
+        self.next('.rt-icon-spinner').remove();
+        self.removeClass('loading');
+
+        if (!response.error) {
+          self.text(response.value);
+          self.removeClass(type);
+          self.addClass(response.type);
+
+          if (response.type == 'license_deactivate') {
+            self.removeClass('button-primary');
+            self.addClass('danger');
+          } else if (response.type == 'license_activate') {
+            self.removeClass('danger');
+            self.addClass('button-primary');
+          }
+        }
+
+        if (response.msg) {
+          $("<span class='rt-licence-msg'>" + response.msg + "</span>").insertAfter(self);
+        }
+
+        self.blur();
+      },
+      error: function error(jqXHR, exception) {
+        self.removeClass('loading');
+        self.next('.rt-icon-spinner').remove();
+      }
+    });
   });
 
   function setGetParameter(paramName, paramValue) {
@@ -44,6 +97,7 @@
     $(document).off('click', '.rtwpvg-add-image');
     $(document).on('click', '.rtwpvg-add-image', addImage);
     $(document).on('click', '.rtwpvg-remove-image', removeImage);
+    $(document).on('click', '.rtwpvg-media-video-popup', addMediaVideo);
     $('.woocommerce_variation').each(function () {
       var optionsWrapper = $(this).find('.options');
       var galleryWrapper = $(this).find('.rtwpvg-gallery-wrapper');
@@ -55,7 +109,7 @@
     event.preventDefault();
     event.stopPropagation();
     var that = this;
-    var file_frame = void 0;
+    var file_frame = 0;
     var product_variation_id = $(this).data('product_variation_id');
     var loop = $(this).data('product_variation_loop');
 
@@ -79,18 +133,21 @@
         var images = file_frame.state().get('selection').toJSON();
         var html = images.map(function (image) {
           if (image.type === 'image') {
+            console.log(image);
             var id = image.id,
-                _image$sizes = image.sizes;
-            _image$sizes = _image$sizes === undefined ? {} : _image$sizes;
-            var thumbnail = _image$sizes.thumbnail,
-                full = _image$sizes.full;
+                rtwpvg_video_link = image.rtwpvg_video_link,
+                image_sizes = image.sizes;
+            image_sizes = image_sizes === undefined ? {} : image_sizes;
+            var thumbnail = image_sizes.thumbnail,
+                full = image_sizes.full;
             var url = thumbnail ? thumbnail.url : full.url;
             var template = wp.template('rtwpvg-image');
             return template({
               id: id,
               url: url,
               product_variation_id: product_variation_id,
-              loop: loop
+              loop: loop,
+              rtwpvg_video_link: rtwpvg_video_link
             });
           }
         }).join('');
@@ -99,6 +156,43 @@
         variationChanged(that);
       });
       file_frame.open();
+    }
+  }
+
+  function addMediaVideo(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    var that = this;
+    var video_frame = 0;
+
+    if (typeof wp !== 'undefined' && wp.media && wp.media.editor) {
+      // If the media frame already exists, reopen it.
+      if (video_frame) {
+        video_frame.open();
+        return;
+      } // Create the media frame.
+
+
+      video_frame = wp.media.frames.select_image = wp.media({
+        title: rtwpvg_admin.choose_video,
+        button: {
+          text: rtwpvg_admin.add_video
+        },
+        library: {
+          type: ['video']
+        },
+        multiple: false
+      }); // When a file is selected, run a callback.
+
+      video_frame.on('select', function () {
+        var video = video_frame.state().get('selection').first().toJSON();
+
+        if (video.type === 'video') {
+          $(that).closest('.compat-attachment-fields').find('.compat-field-rtwpvg_video_link input').val(video.url).change();
+        }
+      }); // Finally, open the modal.
+
+      video_frame.open();
     }
   }
 
@@ -147,5 +241,17 @@
   $('#variable_product_options').on('woocommerce_variations_added', function () {
     imageUploader();
     sortable();
-  });
+  }); //techlabpro23
+
+  $(function () {
+    $("#rtwpvg-settings-wrapper").on('click', '.pro-field', function (e) {
+      e.preventDefault();
+      $('.rtvg-pro-alert').show();
+    }); //pro alert close
+
+    $('.rtvg-pro-alert-close').on('click', function (e) {
+      e.preventDefault();
+      $('.rtvg-pro-alert').hide();
+    });
+  }); //end tachlabpro23
 })(jQuery);
