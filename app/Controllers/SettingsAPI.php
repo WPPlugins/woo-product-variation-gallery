@@ -56,6 +56,10 @@ class SettingsAPI {
 			'<a target="_blank" href="' . esc_url( 'https://www.radiustheme.com/docs/variation-gallery/' ) . '">' . esc_html__( "Documentation", 'woo-product-variation-gallery' ) . '</a>'
 		);
 
+		if ( !function_exists('rtwpvgp') ) {
+            $new_links[] = '<a style="color: #39b54a;font-weight: 700;" target="_blank" href="' . esc_url('https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/?utm_source=WordPress&utm_medium=gallery&utm_campaign=pro_click') . '">' . esc_html__("Get Pro", 'woo-product-variation-gallery') . '</a>';
+        }
+
 		return array_merge( $links, $new_links );
 	}
 

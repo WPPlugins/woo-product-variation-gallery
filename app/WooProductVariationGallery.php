@@ -113,12 +113,8 @@ if (!class_exists('WooProductVariationGallery')):
 
         public function version() {
             return RTWPVG_VERSION;
-        }
-
-        public function author() {
-            return RTWPVG_AUTHOR;
-        }
-
+        } 
+        
         /**
          * @return bool
          */

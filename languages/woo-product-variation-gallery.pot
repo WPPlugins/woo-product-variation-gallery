@@ -101,51 +101,55 @@ msgstr ""
 msgid "Documentation"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:63
+#: ../app/Controllers/SettingsAPI.php:60
+msgid "Get Pro"
+msgstr ""
+
+#: ../app/Controllers/SettingsAPI.php:67
 msgid "Variation Gallery"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:101
+#: ../app/Controllers/SettingsAPI.php:105
 msgid "Your license key expired on %s."
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:107
+#: ../app/Controllers/SettingsAPI.php:111
 msgid "Your license key has been disabled."
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:110
+#: ../app/Controllers/SettingsAPI.php:114
 msgid "Invalid license."
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:114
+#: ../app/Controllers/SettingsAPI.php:118
 msgid "Your license is not active for this URL."
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:117
+#: ../app/Controllers/SettingsAPI.php:121
 msgid "This appears to be an invalid license key for Classified Listing Pro."
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:120
+#: ../app/Controllers/SettingsAPI.php:124
 msgid "Your license key has reached its activation limit."
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:123, ../app/Controllers/SettingsAPI.php:94
+#: ../app/Controllers/SettingsAPI.php:127, ../app/Controllers/SettingsAPI.php:98
 msgid "An error occurred, please try again."
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:266
+#: ../app/Controllers/SettingsAPI.php:270
 msgid "[Pro]"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:266
+#: ../app/Controllers/SettingsAPI.php:270
 msgid "This is premium field"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:400
+#: ../app/Controllers/SettingsAPI.php:404
 msgid "Deactivate License"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:400
+#: ../app/Controllers/SettingsAPI.php:404
 msgid "Activate License"
 msgstr ""
 

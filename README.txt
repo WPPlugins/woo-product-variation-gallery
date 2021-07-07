@@ -4,7 +4,7 @@ Tags: product variation gallery, woocommerce variations, additional images, prod
 Requires at least: 4.8
 Tested up to: 5.7
 Requires PHP: 5.6
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,7 +12,7 @@ Variation Images Gallery for WooCommerce plugin allows to add UNLIMITED addition
 
 == Description ==
 
-[Plugin Demo](https://radiustheme.com/demo/wordpress/wooplugins/product/woocommerce-variation-images-gallery/) | [Documentation](https://www.radiustheme.com/how-to-use-woocommerce-variation-images-gallery/)  | [Get Pro](https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/?utm_source=WordPress&utm_medium=gallery&utm_campaign=pro_click)
+[Plugin Demo](https://radiustheme.com/demo/wordpress/wooplugins/product/woocommerce-variation-images-gallery/) | [Documentation](https://www.radiustheme.com/how-to-use-woocommerce-variation-images-gallery/) | [Get Pro](https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/?utm_source=WordPress&utm_medium=gallery&utm_campaign=pro_click)
 
 Variation Images Gallery for WooCommerce plugin allows to add UNLIMITED additional images for each variation of product.
 
@@ -78,6 +78,8 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+= 2.0.1 =
+* Fixed: Licensing tab error
 
 = 2.0.0 =
 * Add modular system

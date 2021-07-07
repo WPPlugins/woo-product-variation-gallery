@@ -22,6 +22,10 @@
   });
   /* Licence */
 
+  $(".rtwpvg-setting-tab #license_key-wrapper").on('keyup', '#license_key-field', function (e) {
+    e.preventDefault();
+    $('.license-status').html('When add license key first click on Save changes');
+  });
   $(".rtwpvg-setting-tab #license_key-wrapper").on('click', '.rt-licensing-btn', function (e) {
     e.preventDefault();
     console.log('clicked');
