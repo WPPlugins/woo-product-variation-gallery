@@ -4,7 +4,7 @@ Tags: product variation gallery, woocommerce variations, additional images, prod
 Requires at least: 4.8
 Tested up to: 5.7
 Requires PHP: 5.6
-Stable tag: 2.0.1
+Stable tag: 2.0.1.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -78,6 +78,9 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+= 2.0.1.1 =
+* Fixed: Minir CSS Issue
+
 = 2.0.1 =
 * Fixed: Licensing tab error
 

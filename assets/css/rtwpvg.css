@@ -316,9 +316,6 @@ a.rtwpvg-image-trigger + .rtwpvg-slider .rtwpvg-gallery-image {
 .rtwpvg-has-product-thumbnail .rtwpvg-thumbnail-position-bottom .rtwpvg-slider-wrapper {
   margin-bottom: var(--rtwpvg-thumbnail-gap);
 }
-.rtwpvg-has-product-thumbnail .rtwpvg-thumbnail-position-bottom .rtwpvg-thumbnail-slider.slick-initialized {
-  margin: 0 calc(var(--rtwpvg-thumbnail-gap) * -1);
-}
 .rtwpvg-has-product-thumbnail .rtwpvg-thumbnail-position-bottom .rtwpvg-thumbnail-slider.slick-initialized .rtwpvg-thumbnail-image {
   margin-left: calc(var(--rtwpvg-thumbnail-gap) / 2);
   margin-right: calc(var(--rtwpvg-thumbnail-gap) / 2);
