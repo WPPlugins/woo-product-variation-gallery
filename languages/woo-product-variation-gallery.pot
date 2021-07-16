@@ -265,7 +265,7 @@ msgstr ""
 msgid "Zoom Gallery image"
 msgstr ""
 
-#: ../app/Helpers/Options.php:116, ../app/Helpers/Options.php:123, ../app/Helpers/Options.php:129, ../app/Helpers/Options.php:136, ../app/Helpers/Options.php:144, ../app/Helpers/Options.php:152
+#: ../app/Helpers/Options.php:116, ../app/Helpers/Options.php:123, ../app/Helpers/Options.php:129, ../app/Helpers/Options.php:136, ../app/Helpers/Options.php:144, ../app/Helpers/Options.php:151
 msgid "Enable"
 msgstr ""
 
@@ -285,106 +285,106 @@ msgstr ""
 msgid "Slider adaptiveHeight"
 msgstr ""
 
-#: ../app/Helpers/Options.php:149
+#: ../app/Helpers/Options.php:148
 msgid "Thumbnail Slider"
 msgstr ""
 
-#: ../app/Helpers/Options.php:157
+#: ../app/Helpers/Options.php:156
 msgid "Thumbnail Position"
 msgstr ""
 
-#: ../app/Helpers/Options.php:163
+#: ../app/Helpers/Options.php:162
 msgid "Bottom"
 msgstr ""
 
-#: ../app/Helpers/Options.php:164
+#: ../app/Helpers/Options.php:163
 msgid "Left"
 msgstr ""
 
-#: ../app/Helpers/Options.php:165
+#: ../app/Helpers/Options.php:164
 msgid "Right"
 msgstr ""
 
-#: ../app/Helpers/Options.php:169
+#: ../app/Helpers/Options.php:168
 msgid "Preload Style"
 msgstr ""
 
-#: ../app/Helpers/Options.php:174
+#: ../app/Helpers/Options.php:173
 msgid "Blur"
 msgstr ""
 
-#: ../app/Helpers/Options.php:175
+#: ../app/Helpers/Options.php:174
 msgid "Fade"
 msgstr ""
 
-#: ../app/Helpers/Options.php:176
+#: ../app/Helpers/Options.php:175
 msgid "Gray"
 msgstr ""
 
-#: ../app/Helpers/Options.php:180
+#: ../app/Helpers/Options.php:179
 msgid "Zoom Button Position"
 msgstr ""
 
-#: ../app/Helpers/Options.php:185
+#: ../app/Helpers/Options.php:184
 msgid "Top right"
 msgstr ""
 
-#: ../app/Helpers/Options.php:186
+#: ../app/Helpers/Options.php:185
 msgid "Top left"
 msgstr ""
 
-#: ../app/Helpers/Options.php:187
+#: ../app/Helpers/Options.php:186
 msgid "Bottom right"
 msgstr ""
 
-#: ../app/Helpers/Options.php:188
+#: ../app/Helpers/Options.php:187
 msgid "Bottom left"
 msgstr ""
 
-#: ../app/Helpers/Options.php:195
+#: ../app/Helpers/Options.php:194
 msgid "Style"
 msgstr ""
 
-#: ../app/Helpers/Options.php:196
+#: ../app/Helpers/Options.php:195
 msgid "Style change some visual styles"
 msgstr ""
 
-#: ../app/Helpers/Options.php:203
+#: ../app/Helpers/Options.php:202
 msgid "Arrow background"
 msgstr ""
 
-#: ../app/Helpers/Options.php:211
+#: ../app/Helpers/Options.php:210
 msgid "Arrow background hover"
 msgstr ""
 
-#: ../app/Helpers/Options.php:219
+#: ../app/Helpers/Options.php:218
 msgid "Arrow text color"
 msgstr ""
 
-#: ../app/Helpers/Options.php:225
+#: ../app/Helpers/Options.php:224
 msgid "Arrow text hover color"
 msgstr ""
 
-#: ../app/Helpers/Options.php:232
+#: ../app/Helpers/Options.php:231
 msgid "Tools"
 msgstr ""
 
-#: ../app/Helpers/Options.php:233
+#: ../app/Helpers/Options.php:232
 msgid "Tools define some system tasks"
 msgstr ""
 
-#: ../app/Helpers/Options.php:239
+#: ../app/Helpers/Options.php:238
 msgid "Enable to delete all data"
 msgstr ""
 
-#: ../app/Helpers/Options.php:240
+#: ../app/Helpers/Options.php:239
 msgid "Enable / Disable Allow to delete all data for WooCommerce Product variation Gallery plugin during delete this plugin"
 msgstr ""
 
-#: ../app/Helpers/Options.php:246
+#: ../app/Helpers/Options.php:245
 msgid "Related Plugins"
 msgstr ""
 
-#: ../app/Helpers/Options.php:247
+#: ../app/Helpers/Options.php:246
 msgid "You can try our premium plugins"
 msgstr ""

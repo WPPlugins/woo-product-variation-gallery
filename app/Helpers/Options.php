@@ -142,8 +142,7 @@ class Options
                         'type' => 'checkbox',
                         'default' => true,
                         'desc' => esc_html__('Enable', 'woo-product-variation-gallery'),
-                        'id' => 'slider_adaptive_height',
-                        'is_pro' => true
+                        'id' => 'slider_adaptive_height'
                     ),
                     array(
                         'title' => esc_html__('Thumbnail Slider', 'woo-product-variation-gallery'),

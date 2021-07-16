@@ -55,7 +55,7 @@ $gallery_slider_js_options = apply_filters('rtwpvg_slider_js_options', array(
     'slidesToShow' => 1,
     'slidesToScroll' => 1,
     'arrows' => false,
-    'adaptiveHeight' => false,
+    'adaptiveHeight' => !rtwpvg()->get_option('slider_adaptive_height') ? false : true,
     'rtl' => is_rtl(),
     'asNavFor' => '.rtwpvg-thumbnail-slider',
     "prevArrow" => '<i class="rtwpvg-slider-prev-arrow dashicons dashicons-arrow-left-alt2"></i>',
