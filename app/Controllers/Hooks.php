@@ -118,19 +118,28 @@ class Hooks
 
     public function woocommerce_show_product_images() {
         Functions::get_template('product-images');
-    }
+    } 
 
-    public function gallery_template_override($located, $template_name) {
-        if ($template_name == 'single-product/product-image.php') {
-            $located = rtwpvg()->locate_template('product-images');
+    function gallery_template_override( $template, $template_name ) {
+        
+        $old_template = $template;
+        
+        // Disable gallery on specific product
+        
+        if ( apply_filters( 'disable_woo_variation_gallery', false ) ) {
+            return $old_template;
         }
-
-        if ($template_name == 'single-product/product-thumbnails.php') {
-            $located = rtwpvg()->locate_template('product-thumbnails');
+        
+        if ( $template_name == 'single-product/product-image.php' ) {
+            $template = rtwpvg()->locate_template('product-images');
         }
-
-        return $located;
-    }
+        
+        if ( $template_name == 'single-product/product-thumbnails.php' ) {
+            $template = rtwpvg()->locate_template('product-thumbnails');
+        }
+        
+        return apply_filters( 'rtwpvg_gallery_template_override_location', $template, $template_name, $old_template );
+    } 
 
     public function enable_theme_support() {
         add_theme_support('wc-product-gallery-zoom');

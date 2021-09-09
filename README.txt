@@ -4,7 +4,7 @@ Tags: product variation gallery, woocommerce variations, additional images, prod
 Requires at least: 4.8
 Tested up to: 5.7
 Requires PHP: 5.6
-Stable tag: 2.0.1.2
+Stable tag: 2.0.1.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -28,16 +28,16 @@ Variation Images Gallery for WooCommerce plugin give you the opportunity to show
 
 This plugin is easy to use and included detail settings there is no limit to use this free version. This plugin will give your WooCoomerce store a new look to your visitors to showcase your variation images.
 
-
 == Features ==
-
 * UNLIMITED additional images for each product variation
 * Drag & Drop custom sorting option.
 * Delete option for Variation images.
 * Zoom option for variation images.
 * Zoom button position control option.
 * Light box for variation images.
-* Comparable with [Variation Swatches for WooCommerce](https://wordpress.org/plugins/woo-product-variation-swatches/) plugin.
+* Compatible with Flatsome Theme Builder Product Gallery Element.
+* Compatible with Elementor Page Builder Product Gallery Addon.
+* Compatible with [Variation Swatches for WooCommerce](https://wordpress.org/plugins/woo-product-variation-swatches/) plugin.
 
 == Pro Features ==
 * Thumbnail Slider.
@@ -78,6 +78,10 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+= Version 2.0.1.3 (Sep 09, 2021) =
+* Added: Support Flatsome Theme Builder Product Gallery Element
+* Added: Support Elementor Page Builder Product Gallery Addon
+
 = 2.0.1.2 =
 * Improve: Slider adaptiveHeight setting move to free version
 
@@ -99,48 +103,5 @@ Yes, it is.
 
 = 1.1.23 =
 * Compatible with Wordpress 5.5
-
-= 1.1.22 =
-* Update Plugin name
-
-= 1.1.21 =
-* Fix loading issue for simple product gallery
-
-= 1.1.20 =
-* Update quick view script
-
-= 1.1.19 =
-* WordPress 5.4 compatible
-
-= 1.1.18 =
-* Fix some php error
-
-= 1.1.16 =
-* Fix some unused HTTP request
-* Update WooCommerce Compatibility
-
-= 1.1.16 =
-* Fix gallery image upload issue
-
-= 1.1.15 =
-* Make compatible with woocommerce 4.0
-
-= 1.1.14 =
-* Update UI design for admin end
-
-= 1.1.13 =
-* Add Electro theme support
-
-= 1.1.12 =
-* Update
-
-= 1.1.10 =
-* Update default value
-
-= 1.0.1 =
-* Image LightBox issue is fixed.
-
-= 1.0.0 =
-* Initial release
 
 == Upgrade Notice ==
