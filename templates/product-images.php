@@ -105,12 +105,13 @@ $wrapper_classes = apply_filters('rtwpvg_image_classes', array(
     $has_gallery_thumbnail ? 'rtwpvg-has-product-thumbnail' : ''
 ));
 $post_thumbnail_id = (int)apply_filters('rtwpvg_post_thumbnail_id', $post_thumbnail_id, $attachment_ids, $product);
-$attachment_ids = (array)apply_filters('rtwpvg_attachment_ids', $attachment_ids, $post_thumbnail_id, $product);
+$attachment_ids = (array)apply_filters('rtwpvg_attachment_ids', $attachment_ids, $post_thumbnail_id, $product); 
 ?>
 
 <div style="<?php echo esc_attr(Functions::generate_inline_style($inline_style)) ?>"
      class="<?php echo esc_attr(implode(' ', array_map('sanitize_html_class', array_unique($wrapper_classes)))); ?>">
-    <div class="loading-rtwpvg rtwpvg-wrapper rtwpvg-thumbnail-position-<?php echo esc_attr($thumbnail_position) ?> rtwpvg-product-type-<?php echo esc_attr($product_type) ?>">
+
+    <div class="<?php echo rtwpvg()->get_option('preloader') ? 'loading-rtwpvg' : ''; ?> rtwpvg-wrapper rtwpvg-thumbnail-position-<?php echo esc_attr($thumbnail_position) ?> rtwpvg-product-type-<?php echo esc_attr($product_type) ?>">
 
         <div class="rtwpvg-container rtwpvg-preload-style-<?php echo trim(rtwpvg()->get_option('preload_style')) ?>">
 

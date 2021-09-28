@@ -252,7 +252,8 @@ class SettingsAPI {
 		foreach ( (array) $fields as $field ) {
 			$custom_attributes = $this->array2html_attr( isset( $field['attributes'] ) ? $field['attributes'] : array() );
 			$wrapper_id        = ! empty( $field['id'] ) ? esc_attr( $field['id'] ) . '-wrapper' : '';
-			$dependency        = ! empty( $field['require'] ) ? $this->build_dependency( $field['require'] ) : '';
+			// $dependency        = ! empty( $field['require'] ) ? $this->build_dependency( $field['require'] ) : '';
+			$dependency        = ! empty( $field['require'] ) ? '' : '';
 			$html              = '';
 			if ( $field['type'] == 'title' ) {
 				$html .= sprintf( '<div class="rtwpvg-item-title">%s%s</div>',
@@ -308,6 +309,10 @@ class SettingsAPI {
 				$field_html = $this->number_field_callback( $field );
 				break;
 
+			case 'image':
+				$field_html = $this->image_field_callback( $field );
+				break;
+
 			case 'color':
 				$field_html = $this->color_field_callback( $field );
 				break;
@@ -318,11 +323,7 @@ class SettingsAPI {
 
 			case 'feature':
 				$field_html = $this->feature_field_callback( $field );
-				break;
-
-			case 'title':
-				$field_html = $this->title_field_callback( $field );
-				break;
+				break; 
 
 			default:
 				$field_html = $this->text_field_callback( $field );
@@ -338,7 +339,7 @@ class SettingsAPI {
 
 	public function checkbox_field_callback( $args ) {
 
-		$value = (bool) $this->get_option( $args['id'] ); 
+		$value = (bool) $this->get_option( $args['id'] );  
 
 		$attrs = isset( $args['attrs'] ) ? $this->make_implode_html_attributes( $args['attrs'] ) : '';
 
@@ -484,6 +485,38 @@ class SettingsAPI {
 		return $html;
 	}
 
+	public function image_field_callback( $args ) {
+		$h = null; 
+        $value = esc_attr( $this->get_option( $args['id'] ) );
+		$name = sprintf( '%1$s[%2$s]', $this->setting_id, $args['id'] );
+        $h .= sprintf("<div class='rtwpvg-image' id='%s'>", esc_attr( $args['id'] ) ); 
+		$h .= sprintf("<div class='rtwpvg-form-group'><div class='rtwpvg-preview-imgs %s'>", esc_attr($args['id']) ); 
+
+        if ( $value ) { 
+            $img_url = '';
+            $img_src = wp_get_attachment_url( $value );
+            if ( $img_src ) { 
+                $img_url = $img_src;
+            }
+
+            $h .= "<div class='rtwpvg-preview-img'><img src='".$img_url."' /><input type='hidden' name='".$name."' value='".$value."'><button class='rtwpvg-file-remove' data-id='".$value."'>x</button></div>"; 
+        } else {
+            $h .= "<div class='rtwpvg-preview-img'><input type='hidden' name='".$name."' value='0'></div>"; 
+        }
+
+        $h .= sprintf("</div>
+                        <button data-name='%s' data-field='image' type='button' class='rtwpvg-upload-box'> 
+                            <span>%s</span>
+                        </button>
+                    </div>", 
+                    $name, 
+                    esc_html__( 'Upload Image', 'woo-product-variation-swatches' ));
+        $h .= "</div>";
+
+		$h .= $this->get_field_description( $args );
+        
+        return $h;
+	}  
 
 	/**
 	 * @param $option
@@ -593,9 +626,9 @@ class SettingsAPI {
         $html .= '<div class="rtvg-document-box rtvg-alert rtvg-pro-alert">
                 <div class="rtvg-box-icon"><i class="dashicons dashicons-lock"></i></div>
                 <div class="rtvg-box-content">
-                    <h3 class="rtvg-box-title">' . esc_html__( 'Pro field alert!', 'review-schema' ) . '</h3>
-                    <p><span></span>' . esc_html__( 'Sorry! this is a pro field. To use this field, you need to use pro plugin.', 'review-schema' ) . '</p>
-                    <a href="https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery" target="_blank" class="rt-admin-btn">' . esc_html__("Upgrade to pro", "review-schema") . '</a>
+                    <h3 class="rtvg-box-title">' . esc_html__( 'Pro field alert!', 'woo-product-variation-swatches' ) . '</h3>
+                    <p><span></span>' . esc_html__( 'Sorry! this is a pro field. To use this field, you need to use pro plugin.', 'woo-product-variation-swatches' ) . '</p>
+                    <a href="https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery" target="_blank" class="rt-admin-btn">' . esc_html__("Upgrade to pro", "woo-product-variation-swatches") . '</a>
                     <a href="#" target="_blank" class="rtvg-alert-close rtvg-pro-alert-close">x</a>
                 </div>
             </div>';  

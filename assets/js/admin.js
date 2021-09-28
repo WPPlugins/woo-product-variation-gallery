@@ -256,6 +256,82 @@
     $('.rtvg-pro-alert-close').on('click', function (e) {
       e.preventDefault();
       $('.rtvg-pro-alert').hide();
+    }); //preloader option 
+
+    function preloader_option() {
+      var preloader = $("#preloader-field").is(':checked');
+
+      if (preloader) {
+        $("#preloader_image-wrapper").show();
+        $("#preload_style-wrapper").show();
+      } else {
+        $("#preloader_image-wrapper").hide();
+        $("#preload_style-wrapper").hide();
+      }
+    }
+
+    preloader_option();
+    $(document).on('change', '#preloader-field', function () {
+      preloader_option();
+    }); //image upload field 
+
+    $(document).on('click', '.rtwpvg-upload-box', function (e) {
+      e.preventDefault();
+      var name = $(this).attr('data-name');
+      var field_type = $(this).attr('data-field');
+      var self = $(this),
+          file_frame,
+          json; // If an instance of file_frame already exists, then we can open it rather than creating a new instance
+
+      if (undefined !== file_frame) {
+        file_frame.open();
+        return;
+      } // Here, use the wp.media library to define the settings of the media uploader
+
+
+      file_frame = wp.media.frames.file_frame = wp.media({
+        frame: 'post',
+        state: 'insert',
+        multiple: field_type == 'image' ? false : true
+      }); // Setup an event handler for what to do when an image has been selected
+
+      file_frame.on('insert', function () {
+        // Read the JSON data returned from the media uploader
+        json = file_frame.state().get('selection').first().toJSON(); // First, make sure that we have the URL of an image to display
+
+        if (0 > $.trim(json.url.length)) {
+          return;
+        }
+
+        var images = file_frame.state().get('selection').toJSON();
+        var img_data = '';
+        var multiple = field_type == 'image' ? '' : '[]';
+        images.forEach(function (element) {
+          img_data += "<div class='rtwpvg-preview-img'><img src='" + element.url + "' /><input type='hidden' name='" + name + multiple + "' value='" + element.id + "'><button class='rtwpvg-file-remove' data-id='" + element.id + "'>x</button></div>";
+        });
+
+        if (field_type == 'image') {
+          self.prev().html(img_data);
+        } else {
+          self.prev().html(img_data);
+        }
+      }); // Now display the actual file_frame
+
+      file_frame.open();
+    }); //delete image  
+
+    $(document).on('click', '.rtwpvg-file-remove', function (e) {
+      e.preventDefault();
+
+      if (confirm(rtwpvg_admin.sure_txt)) {
+        if ($(this).parent().parent().children('.rtwpvg-preview-img').length <= 1) {
+          $(this).parent().children('img').remove();
+          $(this).parent().children('input').val(0);
+          $(this).remove();
+        } else {
+          $(this).parent().remove();
+        }
+      }
     });
   }); //end tachlabpro23
 })(jQuery);

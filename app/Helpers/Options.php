@@ -165,6 +165,19 @@ class Options
                         )
                     ),
                     array(
+                        'title' => esc_html__('Preloader', 'woo-product-variation-gallery'),
+                        'type' => 'checkbox',
+                        'default' => true,
+                        'desc' => esc_html__('Enable', 'woo-product-variation-gallery'),
+                        'id' => 'preloader', 
+                    ),
+                    array(
+                        'id'      => 'preloader_image', 
+                        'type'    => 'image', 
+                        'title'   => esc_html__('Preloader Image', 'woo-product-variation-swatches'),
+                        'desc'    => esc_html__('Here you can change by default preloader image', 'woo-product-variation-gallery') 
+                    ),
+                    array(
                         'title' => esc_html__('Preload Style', 'woo-product-variation-gallery'),
                         'type' => 'select',
                         'default' => 'blur',

@@ -2,9 +2,9 @@
 Contributors: techlabpro1
 Tags: product variation gallery, woocommerce variations, additional images, product variations, image gallery, variation images
 Requires at least: 4.8
-Tested up to: 5.7
+Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 2.0.1.3
+Stable tag: 2.1.1.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -78,6 +78,10 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+= Version 2.1.1.3 (Sep 27, 2021) =
+* Added: Preloader off/on option
+* Added: Preloader image chaning option
+
 = Version 2.0.1.3 (Sep 09, 2021) =
 * Added: Support Flatsome Theme Builder Product Gallery Element
 * Added: Support Elementor Page Builder Product Gallery Addon

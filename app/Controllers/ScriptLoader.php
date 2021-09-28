@@ -88,6 +88,8 @@ class ScriptLoader
                 ];
                 wp_localize_script('wp-color-picker-alpha', 'wpColorPickerL10n', $colorpicker_l10n);
             }
+
+            wp_enqueue_media();
             wp_enqueue_style('rtwpvg-admin', esc_url(rtwpvg()->get_assets_uri("css/admin{$this->suffix}.css")), array(), $this->version);
             wp_enqueue_script('rtwpvg-admin', esc_url(rtwpvg()->get_assets_uri("js/admin{$this->suffix}.js")), array(
                 'jquery',
@@ -101,7 +103,8 @@ class ScriptLoader
                 'choose_image' => esc_html__('Choose Image', 'woo-product-variation-gallery'),
                 'choose_video' => esc_html__('Choose Video', 'woo-product-variation-gallery'),
                 'add_image' => esc_html__('Add Images', 'woo-product-variation-gallery'),
-                'add_video' => esc_html__('Add Video', 'woo-product-variation-gallery')
+                'add_video' => esc_html__('Add Video', 'woo-product-variation-gallery'),
+                'sure_txt' => esc_html__( 'Are you sure to delete?', 'woo-product-variation-gallery' )
             ));
         }
     }
@@ -117,6 +120,8 @@ class ScriptLoader
         $gallery_md_width = absint(apply_filters('rtwpvg_gallery_md_width', rtwpvg()->get_option('gallery_md_width')));
         $gallery_sm_width = absint(apply_filters('rtwpvg_gallery_sm_width', rtwpvg()->get_option('gallery_sm_width')));
         $gallery_xsm_width = absint(apply_filters('rtwpvg_gallery_xsm_width', rtwpvg()->get_option('gallery_xsm_width'))); 
+
+        $preloader_image = absint(apply_filters('rtwpvg_preloader_image', rtwpvg()->get_option('preloader_image'))); 
         ob_start();
         ?>
         <style type="text/css">
@@ -158,9 +163,20 @@ class ScriptLoader
                     width: <?php echo $gallery_xsm_width ?>px;
                     max-width: 100% !important;
                 }
-            }
-
+            } 
             <?php endif; ?>
+
+            <?php if ( $preloader_image ): 
+                $img_url = '';
+                $img_src = wp_get_attachment_url( $preloader_image );
+                if ( $img_src ) { 
+                    $img_url = $img_src;
+                }
+            ?>
+                .rtwpvg-wrapper.loading-rtwpvg::after { 
+                    background: url(<?php echo esc_url($img_url); ?>) no-repeat center center; 
+                } 
+            <?php endif; ?> 
         </style>
         <?php
         $css = ob_get_clean();

@@ -13,11 +13,11 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../app/Controllers/Hooks.php:167
+#: ../app/Controllers/Hooks.php:176
 msgid "Variation Image Gallery"
 msgstr ""
 
-#: ../app/Controllers/Hooks.php:190
+#: ../app/Controllers/Hooks.php:199
 msgid "Add Gallery Images"
 msgstr ""
 
@@ -73,20 +73,24 @@ msgstr ""
 msgid "Color value"
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:101
+#: ../app/Controllers/ScriptLoader.php:103
 msgid "Choose Image"
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:102
+#: ../app/Controllers/ScriptLoader.php:104
 msgid "Choose Video"
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:103
+#: ../app/Controllers/ScriptLoader.php:105
 msgid "Add Images"
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:104
+#: ../app/Controllers/ScriptLoader.php:106
 msgid "Add Video"
+msgstr ""
+
+#: ../app/Controllers/ScriptLoader.php:107
+msgid "Are you sure to delete?"
 msgstr ""
 
 #: ../app/Controllers/SettingsAPI.php:54
@@ -137,19 +141,19 @@ msgstr ""
 msgid "An error occurred, please try again."
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:270
+#: ../app/Controllers/SettingsAPI.php:271
 msgid "[Pro]"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:270
+#: ../app/Controllers/SettingsAPI.php:271
 msgid "This is premium field"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:404
+#: ../app/Controllers/SettingsAPI.php:405
 msgid "Deactivate License"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:404
+#: ../app/Controllers/SettingsAPI.php:405
 msgid "Activate License"
 msgstr ""
 
@@ -265,7 +269,7 @@ msgstr ""
 msgid "Zoom Gallery image"
 msgstr ""
 
-#: ../app/Helpers/Options.php:116, ../app/Helpers/Options.php:123, ../app/Helpers/Options.php:129, ../app/Helpers/Options.php:136, ../app/Helpers/Options.php:144, ../app/Helpers/Options.php:151
+#: ../app/Helpers/Options.php:116, ../app/Helpers/Options.php:123, ../app/Helpers/Options.php:129, ../app/Helpers/Options.php:136, ../app/Helpers/Options.php:144, ../app/Helpers/Options.php:151, ../app/Helpers/Options.php:171
 msgid "Enable"
 msgstr ""
 
@@ -306,85 +310,93 @@ msgid "Right"
 msgstr ""
 
 #: ../app/Helpers/Options.php:168
+msgid "Preloader"
+msgstr ""
+
+#: ../app/Helpers/Options.php:178
+msgid "Here you can change by default preloader image"
+msgstr ""
+
+#: ../app/Helpers/Options.php:181
 msgid "Preload Style"
 msgstr ""
 
-#: ../app/Helpers/Options.php:173
+#: ../app/Helpers/Options.php:186
 msgid "Blur"
 msgstr ""
 
-#: ../app/Helpers/Options.php:174
+#: ../app/Helpers/Options.php:187
 msgid "Fade"
 msgstr ""
 
-#: ../app/Helpers/Options.php:175
+#: ../app/Helpers/Options.php:188
 msgid "Gray"
 msgstr ""
 
-#: ../app/Helpers/Options.php:179
+#: ../app/Helpers/Options.php:192
 msgid "Zoom Button Position"
 msgstr ""
 
-#: ../app/Helpers/Options.php:184
+#: ../app/Helpers/Options.php:197
 msgid "Top right"
 msgstr ""
 
-#: ../app/Helpers/Options.php:185
+#: ../app/Helpers/Options.php:198
 msgid "Top left"
 msgstr ""
 
-#: ../app/Helpers/Options.php:186
+#: ../app/Helpers/Options.php:199
 msgid "Bottom right"
 msgstr ""
 
-#: ../app/Helpers/Options.php:187
+#: ../app/Helpers/Options.php:200
 msgid "Bottom left"
 msgstr ""
 
-#: ../app/Helpers/Options.php:194
+#: ../app/Helpers/Options.php:207
 msgid "Style"
 msgstr ""
 
-#: ../app/Helpers/Options.php:195
+#: ../app/Helpers/Options.php:208
 msgid "Style change some visual styles"
 msgstr ""
 
-#: ../app/Helpers/Options.php:202
+#: ../app/Helpers/Options.php:215
 msgid "Arrow background"
 msgstr ""
 
-#: ../app/Helpers/Options.php:210
+#: ../app/Helpers/Options.php:223
 msgid "Arrow background hover"
 msgstr ""
 
-#: ../app/Helpers/Options.php:218
+#: ../app/Helpers/Options.php:231
 msgid "Arrow text color"
 msgstr ""
 
-#: ../app/Helpers/Options.php:224
+#: ../app/Helpers/Options.php:237
 msgid "Arrow text hover color"
 msgstr ""
 
-#: ../app/Helpers/Options.php:231
+#: ../app/Helpers/Options.php:244
 msgid "Tools"
 msgstr ""
 
-#: ../app/Helpers/Options.php:232
+#: ../app/Helpers/Options.php:245
 msgid "Tools define some system tasks"
 msgstr ""
 
-#: ../app/Helpers/Options.php:238
+#: ../app/Helpers/Options.php:251
 msgid "Enable to delete all data"
 msgstr ""
 
-#: ../app/Helpers/Options.php:239
+#: ../app/Helpers/Options.php:252
 msgid "Enable / Disable Allow to delete all data for WooCommerce Product variation Gallery plugin during delete this plugin"
 msgstr ""
 
-#: ../app/Helpers/Options.php:245
+#: ../app/Helpers/Options.php:258
 msgid "Related Plugins"
 msgstr ""
 
-#: ../app/Helpers/Options.php:246
+#: ../app/Helpers/Options.php:259
 msgid "You can try our premium plugins"
 msgstr ""
