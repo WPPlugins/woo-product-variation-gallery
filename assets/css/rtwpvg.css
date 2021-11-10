@@ -335,3 +335,19 @@ a.rtwpvg-image-trigger + .rtwpvg-slider .rtwpvg-gallery-image {
 .rtwpvg-thumbnail-position-left .rtwpvg-thumbnail-next-arrow::before, .rtwpvg-thumbnail-position-right .rtwpvg-thumbnail-next-arrow::before {
   transform: rotateZ(90deg);
 }
+
+@media only screen and (max-width: 480px) {
+  .rtwpvg-wrapper .rtwpvg-slider-wrapper .rtwpvg-slider-next-arrow {
+    right: 0;
+  }
+
+  .rtwpvg-wrapper .rtwpvg-slider-wrapper .rtwpvg-slider-prev-arrow {
+    left: 0;
+  }
+
+  .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider .rtwpvg-thumbnail-prev-arrow,
+.rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider .rtwpvg-thumbnail-next-arrow {
+    opacity: 1;
+    visibility: visible;
+  }
+}

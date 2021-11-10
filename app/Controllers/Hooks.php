@@ -221,7 +221,9 @@ class Hooks
         } else {
             $gallery_images = $variationProductObject->get_gallery_image_ids();
         }
-        if (apply_filters('rtwpvg_variation_gallery_images_enable_feature_image', true)) {
+
+        $featured_thumbnail = rtwpvg()->get_option('remove_featured_thumbnail') ? false : true ;
+        if ( apply_filters('rtwpvg_variation_gallery_images_enable_feature_image', $featured_thumbnail) ) {
             if ($variation_image_id) {
                 array_unshift($gallery_images, $variation_image_id);
             } else {

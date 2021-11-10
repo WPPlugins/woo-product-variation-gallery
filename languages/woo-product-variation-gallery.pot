@@ -141,19 +141,19 @@ msgstr ""
 msgid "An error occurred, please try again."
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:271
+#: ../app/Controllers/SettingsAPI.php:285
 msgid "[Pro]"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:271
+#: ../app/Controllers/SettingsAPI.php:285
 msgid "This is premium field"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:405
+#: ../app/Controllers/SettingsAPI.php:442
 msgid "Deactivate License"
 msgstr ""
 
-#: ../app/Controllers/SettingsAPI.php:405
+#: ../app/Controllers/SettingsAPI.php:442
 msgid "Activate License"
 msgstr ""
 
@@ -269,47 +269,51 @@ msgstr ""
 msgid "Zoom Gallery image"
 msgstr ""
 
-#: ../app/Helpers/Options.php:116, ../app/Helpers/Options.php:123, ../app/Helpers/Options.php:129, ../app/Helpers/Options.php:136, ../app/Helpers/Options.php:144, ../app/Helpers/Options.php:151, ../app/Helpers/Options.php:171
-msgid "Enable"
-msgstr ""
-
-#: ../app/Helpers/Options.php:120
+#: ../app/Helpers/Options.php:119
 msgid "LightBox"
 msgstr ""
 
-#: ../app/Helpers/Options.php:127
+#: ../app/Helpers/Options.php:125
 msgid "LightBox on image click"
 msgstr ""
 
-#: ../app/Helpers/Options.php:133
+#: ../app/Helpers/Options.php:130
 msgid "Slider Navigation (Arrow)"
 msgstr ""
 
-#: ../app/Helpers/Options.php:141
-msgid "Slider adaptiveHeight"
+#: ../app/Helpers/Options.php:137
+msgid "Slider Adaptive Height"
 msgstr ""
 
-#: ../app/Helpers/Options.php:148
+#: ../app/Helpers/Options.php:143
+msgid "Featured Image Remove"
+msgstr ""
+
+#: ../app/Helpers/Options.php:146
+msgid "Featured image and thumbnail remove from slider when choose swathes"
+msgstr ""
+
+#: ../app/Helpers/Options.php:150
 msgid "Thumbnail Slider"
 msgstr ""
 
-#: ../app/Helpers/Options.php:156
+#: ../app/Helpers/Options.php:157
 msgid "Thumbnail Position"
 msgstr ""
 
-#: ../app/Helpers/Options.php:162
+#: ../app/Helpers/Options.php:163
 msgid "Bottom"
 msgstr ""
 
-#: ../app/Helpers/Options.php:163
+#: ../app/Helpers/Options.php:164
 msgid "Left"
 msgstr ""
 
-#: ../app/Helpers/Options.php:164
+#: ../app/Helpers/Options.php:165
 msgid "Right"
 msgstr ""
 
-#: ../app/Helpers/Options.php:168
+#: ../app/Helpers/Options.php:169
 msgid "Preloader"
 msgstr ""
 

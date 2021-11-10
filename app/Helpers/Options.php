@@ -97,7 +97,7 @@ class Options
                     ),
                     array(
                         'title' => esc_html__('Reset Variation Gallery', 'woo-product-variation-gallery'),
-                        'type' => 'checkbox',
+                        'type' => 'switch',
                         'default' => true,
                         'desc' => esc_html__('Always Reset Gallery After Variation Select', 'woo-product-variation-gallery'),
                         'id' => 'reset_on_variation_change'
@@ -111,44 +111,45 @@ class Options
                 'fields' => apply_filters('rtwpvg_advanced_setting_fields', array(
                     array(
                         'title' => esc_html__('Zoom Gallery image', 'woo-product-variation-gallery'),
-                        'type' => 'checkbox',
+                        'type' => 'switch',
                         'default' => true,
-                        'desc' => esc_html__('Enable', 'woo-product-variation-gallery'),
                         'id' => 'zoom'
                     ),
                     array(
                         'title' => esc_html__('LightBox', 'woo-product-variation-gallery'),
-                        'type' => 'checkbox',
+                        'type' => 'switch',
                         'default' => true,
-                        'desc' => esc_html__('Enable', 'woo-product-variation-gallery'),
                         'id' => 'lightbox'
                     ),
                     array(
                         'title' => esc_html__('LightBox on image click', 'woo-product-variation-gallery'),
-                        'type' => 'checkbox',
-                        'desc' => esc_html__('Enable', 'woo-product-variation-gallery'),
+                        'type' => 'switch',
                         'id' => 'lightbox_image_click'
                     ),
                     array(
                         'title' => esc_html__('Slider Navigation (Arrow)', 'woo-product-variation-gallery'),
-                        'type' => 'checkbox',
+                        'type' => 'switch',
                         'default' => true,
-                        'desc' => esc_html__('Enable', 'woo-product-variation-gallery'),
                         'id' => 'slider_arrow',
                         'is_pro' => true
                     ),
                     array(
-                        'title' => esc_html__('Slider adaptiveHeight', 'woo-product-variation-gallery'),
-                        'type' => 'checkbox',
+                        'title' => esc_html__('Slider Adaptive Height', 'woo-product-variation-gallery'),
+                        'type' => 'switch',
                         'default' => true,
-                        'desc' => esc_html__('Enable', 'woo-product-variation-gallery'),
                         'id' => 'slider_adaptive_height'
                     ),
                     array(
+                        'title' => esc_html__('Featured Image Remove', 'woo-product-variation-gallery'),
+                        'type' => 'switch',
+                        'default' => false,
+                        'desc'    => esc_html__('Featured image and thumbnail remove from slider when choose swathes', 'woo-product-variation-gallery'), 
+                        'id' => 'remove_featured_thumbnail'
+                    ),
+                    array(
                         'title' => esc_html__('Thumbnail Slider', 'woo-product-variation-gallery'),
-                        'type' => 'checkbox',
+                        'type' => 'switch',
                         'default' => true,
-                        'desc' => esc_html__('Enable', 'woo-product-variation-gallery'),
                         'id' => 'thumbnail_slide',
                         'is_pro' => true
                     ),
@@ -166,9 +167,8 @@ class Options
                     ),
                     array(
                         'title' => esc_html__('Preloader', 'woo-product-variation-gallery'),
-                        'type' => 'checkbox',
+                        'type' => 'switch',
                         'default' => true,
-                        'desc' => esc_html__('Enable', 'woo-product-variation-gallery'),
                         'id' => 'preloader', 
                     ),
                     array(
@@ -247,7 +247,7 @@ class Options
                 'fields' => apply_filters('rtwpvg_tools_setting_fields', array(
                     array(
                         'id' => 'remove_all_data',
-                        'type' => 'checkbox',
+                        'type' => 'switch',
                         'title' => esc_html__('Enable to delete all data', 'woo-product-variation-gallery'),
                         'desc' => esc_html__('Enable / Disable Allow to delete all data for WooCommerce Product variation Gallery plugin during delete this plugin', 'woo-product-variation-gallery')
                     )
@@ -269,9 +269,9 @@ class Options
                                 'price'     => '$29.00 – $549.00',
                                 'title'     => "Variation Images Gallery for WooCommerce Pro",
                                 'image_url' => rtwpvg()->get_images_uri('rtwpvg-pro.png'),
-                                'url'       => 'https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/',
+                                'url'       => 'https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/?utm_source=WordPress&utm_medium=gallery&utm_campaign=pro_click',
                                 'demo_url'  => 'https://radiustheme.com/demo/wordpress/woopluginspro/product/woocommerce-variation-images-gallery/',
-                                'buy_url'   => 'https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/',
+                                'buy_url'   => 'https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/?utm_source=WordPress&utm_medium=gallery&utm_campaign=pro_click',
                                 // 'doc_url'   => 'https://www.radiustheme.com/docs/variation-gallery/'
                             ),
                             'rtwpvs-pro' => array(

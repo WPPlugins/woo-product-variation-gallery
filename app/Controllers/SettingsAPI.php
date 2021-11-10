@@ -176,9 +176,9 @@ class SettingsAPI {
 					$active_class = 'nav-tab-active'; 
 				}  
 				?>
-                <a data-target="<?php echo $tabs['id'] ?>"
+                <a data-target="<?php echo esc_attr( $tabs['id'] ); ?>"
                    class="rtwpvg-setting-nav-tab nav-tab <?php echo esc_attr( $active_class ); ?> "
-                   href="#<?php echo $tabs['id'] ?>"><?php echo $tabs['title'] ?></a>
+                   href="#<?php echo esc_attr( $tabs['id'] ); ?>"><?php echo esc_html( $tabs['title'] ); ?></a>
 			<?php endforeach; ?>
         </nav>
 		<?php
@@ -204,11 +204,11 @@ class SettingsAPI {
 						$is_active = ( $last_active_tab == $section['id'] );
 						
 						?>
-                        <div id="<?php echo $section['id'] ?>"
+                        <div id="<?php echo esc_attr( $section['id'] ); ?>"
                              class="settings-tab rtwpvg-setting-tab"
                              style="<?php echo ! $is_active ? 'display: none' : '' ?>">
                             <div class="section-heading">
-                                <h2><?php echo $section['title']; ?></h2>
+                                <h2><?php echo esc_html( $section['title'] ); ?></h2>
 								<?php echo $this->get_field_description( $section ) ?>
                             </div>
                             <div class="rtwpvg-setting-fields-wrapper"><?php $this->do_settings_fields( $section['fields'] ); ?></div>
@@ -230,6 +230,7 @@ class SettingsAPI {
                            class="rt-admin-btn">Documentation</a>
                     </div>
                 </div>
+
                 <div class="rt-doc-box">
                     <div class="item-header">
                         <div class="item-icon"><span class="dashicons dashicons-sos"></span></div>
@@ -241,6 +242,19 @@ class SettingsAPI {
                             For emergency case join our <a target="_blank" href="https://www.radiustheme.com/">live
                                 chat</a>.</p>
                         <a target="_blank" href="https://www.radiustheme.com/contact/" class="rt-admin-btn">Get Support</a>
+                    </div>
+                </div>
+
+				<div class="rt-doc-box">
+                    <div class="item-header">
+                        <div class="item-icon"><span class="dashicons dashicons-smiley"></span></div>
+                        <h3 class="item-title">Happy Our Work?</h3>
+                    </div>
+                    <div class="item-content">
+                        <p>Thank you for choosing Variation Gallery for WooCommerce. If you have found our plugin useful and makes you smile, please consider giving us a 5-star rating on WordPress.org. It will help us to grow.</p>
+                        <a target="_blank"
+                           href="https://wordpress.org/support/plugin/woo-product-variation-gallery/reviews/?filter=5#new-post"
+                           class="rt-admin-btn">Yes, You Deserve It</a>
                     </div>
                 </div>
             </div>
@@ -301,6 +315,10 @@ class SettingsAPI {
 				$field_html = $this->checkbox_field_callback( $field );
 				break;
 
+			case 'switch':
+				$field_html = $this->switch_field_callback( $field );
+				break;
+
 			case 'select':
 				$field_html = $this->select_field_callback( $field );
 				break;
@@ -356,6 +374,25 @@ class SettingsAPI {
 			isset( $args['desc'] ) ? esc_attr( $args['desc'] ) : null
 		);
 
+	}
+
+	public function switch_field_callback( $args ) {
+
+		$value = (bool) $this->get_option( $args['id'] );  
+
+		$attrs = isset( $args['attrs'] ) ? $this->make_implode_html_attributes( $args['attrs'] ) : '';
+
+		if ( ( isset( $args['is_pro'] ) && $args['is_pro'] ) && !function_exists('rtwpvgp') ) {
+            $attrs .= 'readonly';
+        } 
+		return sprintf( '<fieldset><label class="rtwpvg-switch"><input %1$s type="checkbox" id="%2$s-field" name="%4$s[%2$s]" value="%3$s" %5$s/><span class="rtwpvg-switch-slider round"></span></label>%6$s</fieldset>',
+			$attrs,
+			$args['id'],
+			true,
+			$this->setting_id,
+			checked( $value, true, false ),
+			isset( $args['desc'] ) && $args['desc'] ? '<p class="description">' . esc_attr( $args['desc'] ) . '</p>' : null
+		); 
 	}
 
 	public function radio_field_callback( $args ) {
@@ -628,7 +665,7 @@ class SettingsAPI {
                 <div class="rtvg-box-content">
                     <h3 class="rtvg-box-title">' . esc_html__( 'Pro field alert!', 'woo-product-variation-swatches' ) . '</h3>
                     <p><span></span>' . esc_html__( 'Sorry! this is a pro field. To use this field, you need to use pro plugin.', 'woo-product-variation-swatches' ) . '</p>
-                    <a href="https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery" target="_blank" class="rt-admin-btn">' . esc_html__("Upgrade to pro", "woo-product-variation-swatches") . '</a>
+                    <a href="https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/?utm_source=WordPress&utm_medium=gallery&utm_campaign=pro_click" target="_blank" class="rt-admin-btn">' . esc_html__("Upgrade to pro", "woo-product-variation-swatches") . '</a>
                     <a href="#" target="_blank" class="rtvg-alert-close rtvg-pro-alert-close">x</a>
                 </div>
             </div>';  

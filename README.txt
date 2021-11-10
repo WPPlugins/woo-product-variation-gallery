@@ -4,7 +4,7 @@ Tags: product variation gallery, woocommerce variations, additional images, prod
 Requires at least: 4.8
 Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 2.1.1.3
+Stable tag: 2.2.1.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -78,6 +78,10 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+= Version 2.2.1.4 (Nov 10, 2021) =
+* Added: Featured image disable settings for swatches gallery
+* Fixed: Slider arrow visibility in mobile device
+
 = Version 2.1.1.3 (Sep 27, 2021) =
 * Added: Preloader off/on option
 * Added: Preloader image chaning option

@@ -126,19 +126,19 @@ class ScriptLoader
         ?>
         <style type="text/css">
             :root {
-                --rtwpvg-thumbnail-gap: <?php echo $gallery_thumbnails_gap ?>px;
-                --rtwpvg-gallery-margin-bottom: <?php echo $gallery_margin ?>px;
+                --rtwpvg-thumbnail-gap: <?php echo $gallery_thumbnails_gap; ?>px;
+                --rtwpvg-gallery-margin-bottom: <?php echo $gallery_margin; ?>px;
             } 
             /* Large Screen / Default Width */
             .rtwpvg-images {
-                max-width: <?php echo $gallery_width ?>%;
+                max-width: <?php echo $gallery_width; ?>%;
             } 
             
             /* MD, Desktops */
             <?php if( $gallery_md_width > 0 ): ?>
             @media only screen and (max-width: 992px) {
                 .rtwpvg-images {
-                    width: <?php echo $gallery_md_width ?>px;
+                    width: <?php echo $gallery_md_width; ?>px;
                     max-width: 100% !important;
                 }
             }
