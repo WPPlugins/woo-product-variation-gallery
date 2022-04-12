@@ -159,6 +159,7 @@ class Hooks
         if (isset($_POST['rtwpvg'])) {
             if (isset($_POST['rtwpvg'][$variation_id])) {
                 $rtwpvg_ids = (array)array_map('absint', $_POST['rtwpvg'][$variation_id]);
+                $rtwpvg_ids = array_values( array_unique( $rtwpvg_ids ) );
                 update_post_meta($variation_id, 'rtwpvg_images', $rtwpvg_ids);
             } else {
                 delete_post_meta($variation_id, 'rtwpvg_images');
@@ -178,6 +179,7 @@ class Hooks
                 <ul class="rtwpvg-images">
                     <?php
                     if (is_array($gallery_images) && !empty($gallery_images)) {
+                        $gallery_images = array_values( array_unique( $gallery_images ) );
                         foreach ($gallery_images as $image_id):
                             $image = wp_get_attachment_image_src($image_id);
                             $video = get_post_meta($image_id, 'rtwpvg_video_link', true);
@@ -221,7 +223,7 @@ class Hooks
         } else {
             $gallery_images = $variationProductObject->get_gallery_image_ids();
         }
-
+        
         $featured_thumbnail = rtwpvg()->get_option('remove_featured_thumbnail') ? false : true ;
         if ( apply_filters('rtwpvg_variation_gallery_images_enable_feature_image', $featured_thumbnail) ) {
             if ($variation_image_id) {
@@ -237,7 +239,7 @@ class Hooks
         }
 
         $available_variation['variation_gallery_images'] = array();
-
+        $gallery_images = array_values( array_unique($gallery_images) );
         foreach ($gallery_images as $i => $variation_gallery_image_id) {
             $available_variation['variation_gallery_images'][$i] = Functions::get_gallery_image_props($variation_gallery_image_id);
         }

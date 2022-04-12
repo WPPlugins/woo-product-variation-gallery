@@ -387,6 +387,7 @@ class Functions
             'src_h' => '',
             'srcset' => '',
             'sizes' => '',
+            'extra_params' => ''
         );
         $attachment = get_post($attachment_id);
 

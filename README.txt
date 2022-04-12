@@ -4,7 +4,7 @@ Tags: product variation gallery, woocommerce variations, additional images, prod
 Requires at least: 4.8
 Tested up to: 5.9
 Requires PHP: 5.6
-Stable tag: 2.2.1.6
+Stable tag: 2.2.1.7
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -78,6 +78,9 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+
+= 2.2.1.7 (Apr 12, 2022) =
+* Fixed: Duplicate gallery image.
 
 = 2.2.1.6 (Feb 16, 2022) =
 * Add WP 5.9 support

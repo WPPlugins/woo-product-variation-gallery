@@ -158,6 +158,7 @@ $attachment_ids = (array)apply_filters('rtwpvg_attachment_ids', $attachment_ids,
                     <?php
                     if ($has_gallery_thumbnail):
                         echo Functions::get_gallery_image_html($post_thumbnail_id, array('is_main_thumbnail' => false));
+                        // error_log( print_r( $attachment_ids , true ), 3, __DIR__ . '/log.txt' );
                         foreach ($attachment_ids as $key => $attachment_id) :
                             echo Functions::get_gallery_image_html($attachment_id, array('is_main_thumbnail' => false));
                         endforeach;

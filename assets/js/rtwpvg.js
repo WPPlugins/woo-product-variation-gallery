@@ -1,3 +1,5 @@
+function _typeof(obj) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (obj) { return typeof obj; } : function (obj) { return obj && "function" == typeof Symbol && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj; }, _typeof(obj); }
+
 (function ($) {
   'use strict';
 
@@ -355,6 +357,7 @@
       this._item.trigger('before_rtwpvg_load', [images]);
 
       this.destroySlider();
+      console.log(_typeof(images));
       var slider_html = images.map(function (image) {
         var template = wp.template('rtwpvg-slider-template');
         return template(image);

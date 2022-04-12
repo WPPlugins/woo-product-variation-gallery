@@ -115,7 +115,13 @@
     var that = this;
     var file_frame = 0;
     var product_variation_id = $(this).data('product_variation_id');
-    var loop = $(this).data('product_variation_loop');
+    var loop = $(this).data('product_variation_loop'); // console.log( $(this) );
+
+    var _prev_image = $(this).parents('.rtwpvg-gallery-wrapper').find('input').map(function () {
+      return Number($(this).val());
+    }).get();
+
+    console.log(_prev_image);
 
     if (typeof wp !== 'undefined' && wp.media && wp.media.editor) {
       if (file_frame) {
@@ -138,21 +144,26 @@
         var html = images.map(function (image) {
           if (image.type === 'image') {
             console.log(image);
-            var id = image.id,
-                rtwpvg_video_link = image.rtwpvg_video_link,
-                image_sizes = image.sizes;
-            image_sizes = image_sizes === undefined ? {} : image_sizes;
-            var thumbnail = image_sizes.thumbnail,
-                full = image_sizes.full;
-            var url = thumbnail ? thumbnail.url : full.url;
-            var template = wp.template('rtwpvg-image');
-            return template({
-              id: id,
-              url: url,
-              product_variation_id: product_variation_id,
-              loop: loop,
-              rtwpvg_video_link: rtwpvg_video_link
-            });
+
+            if (_prev_image.indexOf(image.id) === -1) {
+              var id = image.id,
+                  rtwpvg_video_link = image.rtwpvg_video_link,
+                  image_sizes = image.sizes;
+              image_sizes = image_sizes === undefined ? {} : image_sizes;
+              var thumbnail = image_sizes.thumbnail,
+                  full = image_sizes.full;
+              var url = thumbnail ? thumbnail.url : full.url;
+              var template = wp.template('rtwpvg-image');
+              return template({
+                id: id,
+                url: url,
+                product_variation_id: product_variation_id,
+                loop: loop,
+                rtwpvg_video_link: rtwpvg_video_link
+              });
+            } else {
+              alert('Cannot add duplicate items.');
+            }
           }
         }).join('');
         $(that).parent().prev().find('.rtwpvg-images').append(html);
