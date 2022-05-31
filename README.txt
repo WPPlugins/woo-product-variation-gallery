@@ -1,8 +1,8 @@
 === Variation Images Gallery for WooCommerce ===
 Contributors: techlabpro1
-Tags: product variation gallery, woocommerce variations, additional images, product variations, image gallery, variation images
+Tags: product variation gallery, woocommerce variation image gallery, additional variation image gallery, product variation image gallery, product variation image, variation images gallery
 Requires at least: 4.8
-Tested up to: 5.9
+Tested up to: 6.0
 Requires PHP: 5.6
 Stable tag: 2.2.1.7
 License: GPLv3
@@ -12,19 +12,19 @@ Variation Images Gallery for WooCommerce plugin allows to add UNLIMITED addition
 
 == Description ==
 
-[Plugin Demo](https://radiustheme.com/demo/wordpress/wooplugins/product/woocommerce-variation-images-gallery/) | [Documentation](https://www.radiustheme.com/how-to-use-woocommerce-variation-images-gallery/) | [Get Pro](https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/?utm_source=WordPress&utm_medium=gallery&utm_campaign=pro_click)
-
-Variation Images Gallery for WooCommerce plugin allows to add UNLIMITED additional images for each variation of product.
-
-> [Click here to get Metro - Minimal WooCommerce WordPress Theme with Variation Swatches PRO & Variation images gallery PRO ](https://www.radiustheme.com/downloads/metro-minimal-woocommerce-wordpress-theme/)
+[Variation Images Gallery for WooCommerce](https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/) plugin allows to add UNLIMITED additional images for each variation of product.
 
 This additional variation images gallery plugin gives your customers an extra feature to showcase your products that gives visitors to multiple view of your products.  This will help to increase your sales.
 
+[Plugin Demo](https://radiustheme.com/demo/wordpress/wooplugins/product/woocommerce-variation-images-gallery/) | [Documentation](https://www.radiustheme.com/how-to-use-woocommerce-variation-images-gallery/) | [Support](https://www.radiustheme.com/ticket-support/) | [Get Pro](https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/?utm_source=WordPress&utm_medium=gallery&utm_campaign=pro_click)
+
 [youtube https://www.youtube.com/watch?v=PS9myy5AYHE]
 
-By default, WooCommerce has only single image to insert as variation there is not gallery or multiple image add option.
+By default, [WooCommerce](https://wordpress.org/plugins/woocommerce/) has only single image to insert as variation there is not gallery or multiple image add option.
 
-Variation Images Gallery for WooCommerce plugin give you the opportunity to showcase additional images as gallery for each product variation. This plugin allows you to upload unlimited additional images for each variation. By using this plugin, you can showcase different set of images when your visitors switch product variation like color, image, style at the same time.
+This additional variation image gallery for WooCommerce plugin give you the opportunity to showcase additional images as gallery for each product variation. This plugin allows you to upload unlimited additional images for each variation. By using this plugin, you can showcase different set of images when your visitors switch product variation like color, image, style at the same time.
+
+> [Click here to get Metro - Minimal WooCommerce WordPress Theme with Variation Swatches PRO & Variation images gallery PRO ](https://www.radiustheme.com/downloads/metro-minimal-woocommerce-wordpress-theme/)
 
 This plugin is easy to use and included detail settings there is no limit to use this free version. This plugin will give your WooCoomerce store a new look to your visitors to showcase your variation images.
 
@@ -46,14 +46,12 @@ This plugin is easy to use and included detail settings there is no limit to use
 
 [Pro Plugin Demo](https://radiustheme.com/demo/wordpress/woopluginspro/product/woocommerce-variation-images-gallery/) | [Pro Documentation](https://www.radiustheme.com/docs/variation-gallery/)  | [Get Pro](https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/?utm_source=WordPress&utm_medium=gallery&utm_campaign=pro_click)
 
-For any bug or suggestion please mail support@radiustheme.com
+For any bug or suggestion please create ticket (https://www.radiustheme.com/ticket-support/)
 
 == Frequently Asked Questions ==
 
 = Need Any Help? =
 
-* Please mail us at `support@radiustheme.com`
-* We provide `15 hours live support`
 
 = How to Use Variation Images Gallery for WooCommerce =
 
@@ -70,6 +68,35 @@ Yes, it supports any kinds of product quick view.
 = Does it work on MultiSite? =
 
 Yes, it is.
+
+== Installation ==
+
+= Using The WordPress Dashboard =
+
+1. Navigate to the 'Add New' in the plugins dashboard
+2. Search for 'Variation Images Gallery by RadiusTheme'
+3. Click 'Install Now'
+4. Activate the plugin on the Plugin dashboard
+
+= Uploading in WordPress Dashboard =
+
+1. Navigate to the 'Add New' in the plugins dashboard
+2. Navigate to the 'Upload' area
+3. Select `woo-product-variation-gallery.zip` from your computer
+4. Click 'Install Now'
+5. Activate the plugin in the Plugin dashboard
+
+= Using FTP =
+
+1. Download `woo-product-variation-gallery.zip`
+2. Extract the `woo-product-variation-gallery` directory to your computer
+3. Upload the `woo-product-variation-gallery` directory to the `/wp-content/plugins/` directory
+4. Activate the plugin in the Plugin dashboard
+
+= Requirements =
+* **WordPress version:** >= 5.5
+* **PHP version:** >= 7.4
+
 
 == Screenshots ==
 1. Variation Gallery
