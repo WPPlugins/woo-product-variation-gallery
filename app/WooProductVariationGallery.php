@@ -48,7 +48,6 @@ if (! class_exists('WooProductVariationGallery')):
 				add_action('init', [$this, 'settings_api'], 6);
 				new ScriptLoader();
 				new Hooks();
-				new ProHooks();
 				new ThemeSupport();
 			}
 		}
@@ -181,6 +180,13 @@ if (! class_exists('WooProductVariationGallery')):
 
 			return apply_filters('rtwpvg_locate_template', $template_file, $name);
 		}
+		public function active_pro() {
+			if ( defined( 'RTWPVGP_VERSION' ) ) { 
+				return true;
+			}
+			return false;
+
+		}
 	}
 
 	/**
@@ -196,3 +202,4 @@ if (! class_exists('WooProductVariationGallery')):
 	add_action('plugins_loaded', 'rtwpvg');
 
 endif;
+

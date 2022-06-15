@@ -13,7 +13,7 @@ defined('ABSPATH') || exit;
     <# videoWidth = ( data.rtwpvg_video_height ) ? data.rtwpvg_video_height : '100%' #>
 
     <div class="rtwpvg-gallery-image {{hasVideo}}">
-        <# if(data.rtwpvg_video_link) { #>
+        <# if(data.rtwpvg_video_link ) { #>
         <# if(data.rtwpvg_video_embed_type == 'video') { #>
         <div class="rtwpvg-single-video-container">
             <video disablePictureInPicture preload="auto" controls controlsList="nodownload"
@@ -30,21 +30,23 @@ defined('ABSPATH') || exit;
         </div>
         <# } #>
         <# }else{ #>
-        <div>
-            <div class="rtwpvg-single-image-container">
-                <# if( data.srcset ){ #>
-                <img class="{{data.class}}" width="{{data.src_w}}" height="{{data.src_h}}" src="{{data.src}}"
-                     alt="{{data.alt}}" title="{{data.title}}" data-caption="{{data.caption}}" data-src="{{data.full_src}}" data-large_image="{{data.full_src}}"
-                     data-large_image_width="{{data.full_src_w}}" data-large_image_height="{{data.full_src_h}}"
-                     srcset="{{data.srcset}}" sizes="{{data.sizes}}" {{data.extra_params}}/>
-                <# }else{ #>
-                <img class="{{data.class}}" width="{{data.src_w}}" height="{{data.src_h}}" src="{{data.src}}"
-                     alt="{{data.alt}}" title="{{data.title}}" data-caption="{{data.caption}}" data-src="{{data.full_src}}" data-large_image="{{data.full_src}}"
-                     data-large_image_width="{{data.full_src_w}}" data-large_image_height="{{data.full_src_h}}"
-                     sizes="{{data.sizes}}" {{data.extra_params}}/>
-                <# } #>
+            <# if( data.src ){ #>
+            <div>
+                <div class="rtwpvg-single-image-container">
+                    <# if( data.srcset ){ #>
+                    <img class="{{data.class}}" width="{{data.src_w}}" height="{{data.src_h}}" src="{{data.src}}"
+                        alt="{{data.alt}}" title="{{data.title}}" data-caption="{{data.caption}}" data-src="{{data.full_src}}" data-large_image="{{data.full_src}}"
+                        data-large_image_width="{{data.full_src_w}}" data-large_image_height="{{data.full_src_h}}"
+                        srcset="{{data.srcset}}" sizes="{{data.sizes}}" {{data.extra_params}}/>
+                    <# }else{ #>
+                    <img class="{{data.class}}" width="{{data.src_w}}" height="{{data.src_h}}" src="{{data.src}}"
+                        alt="{{data.alt}}" title="{{data.title}}" data-caption="{{data.caption}}" data-src="{{data.full_src}}" data-large_image="{{data.full_src}}"
+                        data-large_image_width="{{data.full_src_w}}" data-large_image_height="{{data.full_src_h}}"
+                        sizes="{{data.sizes}}" {{data.extra_params}}/>
+                    <# } #>
+                </div>
             </div>
-        </div>
+            <# } #>
         <# } #>
     </div>
 </script>

@@ -50,47 +50,25 @@ class Functions
         $options = wp_parse_args($options, $defaults);
 
         $image = self::get_gallery_image_props($attachment_id);
+        if( empty( $image['src'] ) ){
+            return '' ;
+        }
         $classes = apply_filters('rtwpvg_image_html_class', array(
             'rtwpvg-gallery-image',
         ), $attachment_id, $image);
-        $has_video = trim(get_post_meta($attachment_id, 'rtwpvg_video_link', true));
-        $type = wp_check_filetype($has_video);
-        if ($has_video) {
-            $classes[] = 'rtwpvg-gallery-video';
-        }
-
 
         $template = '<div class="rtwpvg-single-image-container"><img width="%d" height="%d" src="%s" class="%s" alt="%s" title="%s" data-caption="%s" data-src="%s" data-large_image="%s" data-large_image_width="%d" data-large_image_height="%d" srcset="%s" sizes="%s" %s /></div>';
-
+       
         $inner_html = sprintf($template, esc_attr($image['src_w']), esc_attr($image['src_h']), esc_url($image['src']), esc_attr($image['class']), esc_attr($image['alt']), esc_attr($image['title']), esc_attr($image['caption']), esc_url($image['full_src']), esc_url($image['full_src']), esc_attr($image['full_src_w']), esc_attr($image['full_src_h']), esc_attr($image['srcset']), esc_attr($image['sizes']), $image['extra_params']);
 
         $inner_html = apply_filters('rtwpvg_gallery_image_inner_html', $inner_html, $image, $template, $attachment_id, $options);
-
-
-        if (!$options['is_main_thumbnail'] && !empty($has_video)) {
-            $style = "width: 100%; height: 400px; margin: 0;padding: 0; background-color: #000";
-
-            if (!empty($type['type'])) {
-                $inner_html = sprintf('<video preload="auto" controls="" controlslist="nodownload" src="%s" style="%s"></video>',
-                    $has_video,
-                    $style
-                );
-            } else {
-                $inner_html = sprintf('<iframe class="rtwpvg-lightbox-iframe" src="%s" style="%s" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe>',
-                    Functions::get_simple_embed_url($has_video),
-                    $style
-                );
-            }
-        }
 
         // If require thumbnail
         if (!$options['is_main_thumbnail']) {
             $classes = apply_filters('rtwpvg_thumbnail_image_html_class', array(
                 'rtwpvg-thumbnail-image',
             ), $attachment_id, $image);
-            if ($has_video) {
-                $classes[] = 'rtwpvg-thumbnail-video';
-            }
+            
             $template = '<img width="%d" height="%d" src="%s" class="%s" alt="%s" title="%s" />';
             $inner_html = sprintf($template, esc_attr($image['gallery_thumbnail_src_w']), esc_attr($image['gallery_thumbnail_src_h']), esc_url($image['gallery_thumbnail_src']), esc_attr($image['gallery_thumbnail_class']), esc_attr($image['alt']), esc_attr($image['title']));
             $inner_html = apply_filters('rtwpvg_thumbnail_image_inner_html', $inner_html, $image, $template, $attachment_id, $options);
@@ -518,7 +496,6 @@ class Functions
         }
     }
 
-
     /**
      * Get gallery image IDs
      *
@@ -527,82 +504,18 @@ class Functions
      * @return array
      */
     public static function get_gallery_image_ids($product) {
-        return method_exists($product, 'get_gallery_image_ids') ? $product->get_gallery_image_ids() : $product->get_gallery_attachment_ids();
+        return method_exists($product, 'get_gallery_image_ids') ? $product->get_gallery_image_ids() : $product->get_gallery_attachment_ids(); // Fixed Deprecated
     }
 
     /**
-     * Helper: Get all image IDs for a specifc variation
+     * Get gallery image IDs
      *
-     * @param int $id
+     * @param $image_id Image id.
      *
-     * @return array
+     * @return boolen||string
      */
-    public function get_all_image_ids($id) {
-        $transient_name = $this->get_transient_name($id, "all-images");
-
-        if (false === ($image_ids = get_transient($transient_name))) {
-            $image_ids = array();
-            $product = self::get_product($id);
-            $product_image = $product->get_image_id();
-
-            // Add featured image.
-            if (!empty($product_image)) {
-                $image_ids['featured'] = $product_image;
-            }
-
-            // Add gallery images.
-            $image_ids = array_merge($image_ids, self::get_gallery_image_ids($product));
-
-            // Set placeholder or parent images if no images present.
-            if (empty($image_ids)) {
-                $parent_id = Iconic_WooThumbs_Product::get_parent_id($product);
-
-                if ($parent_id > 0) {
-                    $image_ids = $this->get_all_image_ids($parent_id);
-                } else {
-                    $image_ids['featured'] = 'placeholder';
-                }
-            }
-
-            set_transient($transient_name, $image_ids, 12 * HOUR_IN_SECONDS);
-        }
-
-        $image_ids = array_map(array($this, 'get_translated_media_id'), $image_ids);
-
-        return apply_filters('iconic_woothumbs_all_image_ids', $image_ids, $id);
+    public static function gallery_has_video( $image_id ) {
+        return apply_filters( 'rtwpvg_gallery_has_video', false , $image_id ); // Hooks overrite by others addons.
     }
-
-    /**
-     * Helper: Get all image sizes
-     *
-     * @param int $product_id
-     *
-     * @return array
-     */
-    public function get_all_image_sizes($product_id) {
-        $image_ids = $this->get_all_image_ids(absint($product_id));
-        $images = array();
-
-        if (!empty($image_ids)) {
-            foreach ($image_ids as $image_id):
-
-                $transient_name = $this->get_transient_name($image_id, "sizes");
-
-                if (false === ($image_data = get_transient($transient_name))) {
-                    $image_data = Iconic_WooThumbs_Images::get_attachment_props($image_id);
-                    $image_data = apply_filters('iconic_woothumbs_single_image_data', $image_data, $image_id, $product_id);
-
-                    set_transient($transient_name, $image_data, 12 * HOUR_IN_SECONDS);
-                }
-
-                if ($image_data) {
-                    $images[] = $image_data;
-                }
-
-            endforeach;
-        }
-
-        return apply_filters('iconic_woothumbs_all_images_data', $images, $product_id);
-    }
-
+    
 }

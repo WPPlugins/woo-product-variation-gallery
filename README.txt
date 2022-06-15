@@ -4,7 +4,7 @@ Tags: product variation gallery, woocommerce variation image gallery, additional
 Requires at least: 4.8
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 2.2.1.7
+Stable tag: 2.2.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -16,7 +16,7 @@ Variation Images Gallery for WooCommerce plugin allows to add UNLIMITED addition
 
 This additional variation images gallery plugin gives your customers an extra feature to showcase your products that gives visitors to multiple view of your products.  This will help to increase your sales.
 
-[Plugin Demo](https://radiustheme.com/demo/wordpress/wooplugins/product/woocommerce-variation-images-gallery/) | [Documentation](https://www.radiustheme.com/how-to-use-woocommerce-variation-images-gallery/) | [Support](https://www.radiustheme.com/ticket-support/) | [Get Pro](https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/?utm_source=WordPress&utm_medium=gallery&utm_campaign=pro_click)
+[Plugin Demo](https://radiustheme.com/demo/wordpress/wooplugins/product/woocommerce-variation-images-gallery/) | [Documentation](https://www.radiustheme.com/how-to-use-woocommerce-variation-images-gallery/) | [Get Pro](https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/?utm_source=WordPress&utm_medium=gallery&utm_campaign=pro_click)
 
 [youtube https://www.youtube.com/watch?v=PS9myy5AYHE]
 
@@ -105,6 +105,9 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+
+= 2.2.2 (June 15, 2022) =
+* Fixed: Video issue for plugin main gallery.
 
 = 2.2.1.7 (Apr 12, 2022) =
 * Fixed: Duplicate gallery image.

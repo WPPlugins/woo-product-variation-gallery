@@ -210,7 +210,7 @@
 }
 .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized) {
   position: relative;
-  display: grid;
+  display: grid !important;
   grid-gap: var(--rtwpvg-thumbnail-gap);
 }
 .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-columns-2 {

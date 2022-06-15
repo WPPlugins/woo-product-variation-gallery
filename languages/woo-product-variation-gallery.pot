@@ -17,11 +17,11 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../app/Controllers/Hooks.php:177
+#: ../app/Controllers/Hooks.php:151
 msgid "Variation Image Gallery"
 msgstr ""
 
-#: ../app/Controllers/Hooks.php:201
+#: ../app/Controllers/Hooks.php:178
 msgid "Add Gallery Images"
 msgstr ""
 

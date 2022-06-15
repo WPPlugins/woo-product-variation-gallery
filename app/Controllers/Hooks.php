@@ -31,11 +31,7 @@ class Hooks
         add_action('wp_ajax_nopriv_rtwpvg_get_default_gallery_images', array($this, 'get_default_gallery_images'));
 
         add_filter('rtwpvg_inline_style', array($this, 'rtwpvg_add_inline_style'), 9);  
-
-        add_action('wp_ajax_save-attachment-compat', array($this, 'save_compat_video_field_via_ajax'), 0, 1);
-        add_action('edit_attachment', array($this, 'save_compat_video_field'), 1);
         add_action('woocommerce_update_product', [$this, 'delete_cache_data'], 10, 1);
-
         add_action('rtwpvg_product_badge', [__CLASS__, 'add_yith_badge']);
     }
 
@@ -63,30 +59,8 @@ class Hooks
         Functions::delete_transients($product_id);
     }
 
-    function save_compat_video_field_via_ajax() {
-        $post_id = $_POST['id'];
-        if (isset($_POST['attachments'][$post_id]['rtwpvg_video_link'])) {
-            $link = $_POST['attachments'][$post_id]['rtwpvg_video_link'];
-            update_post_meta($post_id, 'rtwpvg_video_link', $link);
 
-            clean_post_cache($post_id);
-        }
-    }
-
-    /**
-     * Update media custom field from edit media page (non ajax).
-     *
-     * @param $post_id
-     */
-
-    function save_compat_video_field($post_id) {
-        if (isset($_POST['attachments'][$post_id]['rtwpvg_video_link'])) {
-            $video = $_POST['attachments'][$post_id]['rtwpvg_video_link'];
-            update_post_meta($post_id, 'rtwpvg_video_link', $video);
-        }
-
-        return;
-    }   
+  
 
     public function body_class($classes) {
         array_push($classes, 'rtwpvg');
@@ -182,7 +156,10 @@ class Hooks
                         $gallery_images = array_values( array_unique( $gallery_images ) );
                         foreach ($gallery_images as $image_id):
                             $image = wp_get_attachment_image_src($image_id);
-                            $video = get_post_meta($image_id, 'rtwpvg_video_link', true);
+                            $video = Functions::gallery_has_video( $image_id );
+                            if( empty( $image[0] ) ){
+                                continue ;
+                            }
                             ?>
                             <li class="image<?php echo $video ? ' video' : null; ?>">
                                 <input type="hidden" name="rtwpvg[<?php echo esc_attr($variation_id) ?>][]"

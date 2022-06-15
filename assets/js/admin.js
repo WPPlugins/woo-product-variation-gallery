@@ -256,6 +256,9 @@
   $('#variable_product_options').on('woocommerce_variations_added', function () {
     imageUploader();
     sortable();
+  });
+  $('#woocommerce-product-images .add_product_images').on('click', 'a', function (event) {
+    $(document).on('click', '.rtwpvg-media-video-popup', addMediaVideo);
   }); //techlabpro23
 
   $(function () {
