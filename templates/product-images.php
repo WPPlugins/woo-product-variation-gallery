@@ -120,7 +120,11 @@ $attachment_ids = (array)apply_filters('rtwpvg_attachment_ids', $attachment_ids,
                 <?php if (has_post_thumbnail() && rtwpvg()->get_option('lightbox')): ?>
                     <a href="#"
                        class="rtwpvg-trigger rtwpvg-trigger-position-<?php echo rtwpvg()->get_option('zoom_position'); ?><?php echo rtwpvg()->get_option('lightbox_image_click') ? ' rtwpvg-image-trigger' : '' ?>">
-                        <span class="dashicons dashicons-search"></span>
+                         <span class="dashicons dashicons-search">
+                            <span class="screen-reader-text">
+                                <?php echo esc_html( 'Zoom' );?>
+                            </span>
+                        </span>
                     </a>
                 <?php endif; ?>
 

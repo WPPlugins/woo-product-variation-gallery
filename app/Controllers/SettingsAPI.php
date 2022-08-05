@@ -209,7 +209,7 @@ class SettingsAPI {
                              style="<?php echo ! $is_active ? 'display: none' : '' ?>">
                             <div class="section-heading">
                                 <h2><?php echo esc_html( $section['title'] ); ?></h2>
-								<?php echo $this->get_field_description( $section ) ?>
+								<?php echo $this->get_field_description( $section ); ?>
                             </div>
                             <div class="rtwpvg-setting-fields-wrapper"><?php $this->do_settings_fields( $section['fields'] ); ?></div>
                         </div>

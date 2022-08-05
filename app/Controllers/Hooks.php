@@ -3,6 +3,7 @@
 namespace Rtwpvg\Controllers;
 
 use Rtwpvg\Helpers\Functions;
+use WPML\FP\Functor\ConstFunctor;
 
 class Hooks
 {
@@ -33,8 +34,25 @@ class Hooks
         add_filter('rtwpvg_inline_style', array($this, 'rtwpvg_add_inline_style'), 9);  
         add_action('woocommerce_update_product', [$this, 'delete_cache_data'], 10, 1);
         add_action('rtwpvg_product_badge', [__CLASS__, 'add_yith_badge']);
-    }
+        // rtwpvg_disable_enqueue_scripts
+        add_filter('rtwpvg_disable_enqueue_scripts', array($this, 'rtwpvg_disable_enqueue_scripts'), 10 );  
 
+    }
+    /**
+     * Boolean Return.
+     *
+     * @param boolean $bool boolean.
+     * @return bool
+     */
+    public static function rtwpvg_disable_enqueue_scripts( $bool ) {        
+        if ( is_admin() ) {
+            return $bool;
+        }
+        if ( is_singular( 'product' ) ) {
+            return $bool;
+        }
+        return true;
+    }
     /**
      * @param \WC_Product $product
      */
@@ -160,22 +178,23 @@ class Hooks
                             if( empty( $image[0] ) ){
                                 continue ;
                             }
+                            $add_video_class = $video ? ' video' : '';
                             ?>
-                            <li class="image<?php echo $video ? ' video' : null; ?>">
-                                <input type="hidden" name="rtwpvg[<?php echo esc_attr($variation_id) ?>][]"
-                                       value="<?php echo $image_id ?>">
-                                <img src="<?php echo esc_url($image[0]) ?>">
-                                <a href="#" class="delete rtwpvg-remove-image"><span
-                                            class="dashicons dashicons-dismiss"></span></a>
+                            <li class="image<?php echo esc_html( $add_video_class ); ?>">
+                                <input type="hidden" name="rtwpvg[<?php echo esc_attr($variation_id); ?>][]" value="<?php echo absint( $image_id ); ?>">
+                                <img src="<?php echo esc_url($image[0]); ?>">
+                                <a href="#" class="delete rtwpvg-remove-image">
+                                    <span  class="dashicons dashicons-dismiss"></span>
+                                </a>
                             </li>
                         <?php endforeach;
                     } ?>
                 </ul>
             </div>
             <p class="rtwpvg-add-image-wrapper hide-if-no-js">
-                <a href="#" data-product_variation_loop="<?php echo absint($loop) ?>"
-                   data-product_variation_id="<?php echo esc_attr($variation_id) ?>"
-                   class="button rtwpvg-add-image"><?php esc_html_e('Add Gallery Images', 'woo-product-variation-gallery') ?></a>
+                <a href="#" data-product_variation_loop="<?php echo absint($loop); ?>"
+                   data-product_variation_id="<?php echo esc_attr($variation_id); ?>"
+                   class="button rtwpvg-add-image"><?php esc_html_e('Add Gallery Images', 'woo-product-variation-gallery'); ?></a>
             </p>
         </div>
         <?php

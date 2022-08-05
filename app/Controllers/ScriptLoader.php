@@ -126,19 +126,19 @@ class ScriptLoader
         ?>
         <style type="text/css">
             :root {
-                --rtwpvg-thumbnail-gap: <?php echo $gallery_thumbnails_gap; ?>px;
-                --rtwpvg-gallery-margin-bottom: <?php echo $gallery_margin; ?>px;
+                --rtwpvg-thumbnail-gap: <?php echo absint( $gallery_thumbnails_gap ); ?>px;
+                --rtwpvg-gallery-margin-bottom: <?php echo absint( $gallery_margin ); ?>px;
             } 
             /* Large Screen / Default Width */
             .rtwpvg-images {
-                max-width: <?php echo $gallery_width; ?>%;
+                max-width: <?php echo absint( $gallery_width ); ?>%;
             } 
             
             /* MD, Desktops */
             <?php if( $gallery_md_width > 0 ): ?>
             @media only screen and (max-width: 992px) {
                 .rtwpvg-images {
-                    width: <?php echo $gallery_md_width; ?>px;
+                    width: <?php echo absint( $gallery_md_width ); ?>px;
                     max-width: 100% !important;
                 }
             }
@@ -149,7 +149,7 @@ class ScriptLoader
             <?php if( $gallery_sm_width > 0 ): ?>
             @media only screen and (max-width: 768px) {
                 .rtwpvg-images {
-                    width: <?php echo $gallery_sm_width ?>px;
+                    width: <?php echo absint( $gallery_sm_width ); ?>px;
                     max-width: 100% !important;
                 }
             }
@@ -160,7 +160,7 @@ class ScriptLoader
             <?php if( $gallery_xsm_width > 0 ): ?>
             @media only screen and (max-width: 480px) {
                 .rtwpvg-images {
-                    width: <?php echo $gallery_xsm_width ?>px;
+                    width: <?php echo absint( $gallery_xsm_width ); ?>px;
                     max-width: 100% !important;
                 }
             } 

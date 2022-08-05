@@ -43,11 +43,11 @@ class Offer {
 					<img alt="<?php echo esc_attr($plugin_name); ?>"
 						src="<?php echo rtwpvg()->get_assets_uri('images/icon-128x128.gif'); ?>" width="74px"
 						height="74px" style="grid-row: 1 / 4; align-self: center;justify-self: center"/>
-					<h3 style="margin:0;"><?php echo sprintf('%s Black Friday Deal!!', $plugin_name); ?></h3>
+					<h3 style="margin:0;"><?php echo sprintf('%s Black Friday Deal!!', esc_html( $plugin_name ) ); ?></h3>
 
 					<p style="margin:0 0 2px;">
 						<?php echo esc_html__("Don't miss out on our biggest sale of the year! Get your.", 'review-schema'); ?>
-						<b><?php echo $plugin_name; ?> plan</b> with <b>UP TO 50% OFF</b>! Limited time offer expires on December 5.
+						<b><?php echo esc_html( $plugin_name ); ?> plan</b> with <b>UP TO 50% OFF</b>! Limited time offer expires on December 5.
 					</p>
 
 					<p style="margin:0;">
