@@ -250,7 +250,14 @@ class Options
                         'type' => 'switch',
                         'title' => esc_html__('Enable to delete all data', 'woo-product-variation-gallery'),
                         'desc' => esc_html__('Enable / Disable Allow to delete all data for WooCommerce Product variation Gallery plugin during delete this plugin', 'woo-product-variation-gallery')
-                    )
+                    ),
+                    array(
+                        'id'      => 'load_scripts',
+                        'type'    => 'checkbox',
+                        'title'   => esc_html__('Load Scripts', 'woo-product-variation-gallery'),
+                        'desc'    => __('Load Scripts to all over the site. [if checked then it will load the scripts to all over the site]', 'woo-product-variation-gallery'),
+                        'default' => false
+                    ),
                 ))
             ), 
             'premium_plugins' => array(

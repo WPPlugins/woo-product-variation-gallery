@@ -2,9 +2,9 @@
 Contributors: techlabpro1
 Tags: product variation gallery, woocommerce variation image gallery, additional variation image gallery, product variation image gallery, product variation image, variation images gallery
 Requires at least: 4.8
-Tested up to: 6.0
-Requires PHP: 5.6
-Stable tag: 2.2.3
+Tested up to: 6.1
+Requires PHP: 7.4
+Stable tag: 2.2.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -105,6 +105,9 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+
+= 2.2.4 ( November 22, 2022 ) =
+* Fixed: Css issue fixed.
 
 = 2.2.3 ( August 15, 2022 ) =
 * Fixed: Sanitization.

@@ -26,7 +26,7 @@ $product_type = $product->get_type();
 $post_thumbnail_id = $product->get_image_id();
 
 $attachment_ids = $product->get_gallery_image_ids();
-$has_post_thumbnail = has_post_thumbnail();
+$has_post_thumbnail = $product->get_image_id() ?? true; //has_post_thumbnail(); Shop builder support
 
 if ('variable' === $product_type && $default_variation_id > 0) {
 
@@ -117,14 +117,21 @@ $attachment_ids = (array)apply_filters('rtwpvg_attachment_ids', $attachment_ids,
 
             <div class="rtwpvg-slider-wrapper">
                 <?php do_action('rtwpvg_product_badge', $product); ?>
-                <?php if (has_post_thumbnail() && rtwpvg()->get_option('lightbox')): ?>
+                <?php 
+                
+                if ( $has_post_thumbnail && rtwpvg()->get_option('lightbox')): ?>
                     <a href="#"
                        class="rtwpvg-trigger rtwpvg-trigger-position-<?php echo rtwpvg()->get_option('zoom_position'); ?><?php echo rtwpvg()->get_option('lightbox_image_click') ? ' rtwpvg-image-trigger' : '' ?>">
-                         <span class="dashicons dashicons-search">
-                            <span class="screen-reader-text">
-                                <?php echo esc_html( 'Zoom' );?>
+                        <?php ob_start(); ?>
+                            <span class="dashicons dashicons-search">
+                                <span class="screen-reader-text">
+                                    <?php echo esc_html( 'Zoom' );?>
+                                </span>
                             </span>
-                        </span>
+                        <?php
+                        $icon_html = ob_get_clean();
+                        echo apply_filters( 'rtwpvg_trigger_icon', $icon_html );
+                        ?>
                     </a>
                 <?php endif; ?>
 

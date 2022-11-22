@@ -8,10 +8,10 @@ class Offer {
 			'admin_init',
 			function () {
 				$current = time();
-				if (mktime(0, 0, 0, 11, 22, 2021) <= $current && $current <= mktime(0, 0, 0, 12, 6, 2021)) {
-					if (get_option('rtwpvg_bf_2021') != '1') {
-						if (! isset($GLOBALS['rtwpvg_bf_2021_notice'])) {
-							$GLOBALS['rtwpvg_bf_2021_notice'] = 'rtwpvg_bf_2021';
+				if (mktime(0, 0, 0, 11, 17, 2022) <= $current && $current <= mktime(0, 0, 0, 12, 02, 2022)) {
+					if (get_option('rtwpvg_bf_2022') != '1') {
+						if (! isset($GLOBALS['rtwpvg_bf_2022_notice'])) {
+							$GLOBALS['rtwpvg_bf_2022_notice'] = 'rtwpvg_bf_2022';
 							self::notice();
 						}
 					}
@@ -38,7 +38,7 @@ class Offer {
 			function () {
 				$plugin_name   = 'Variation Images Gallery for WooCommerce Pro';
 				$download_link = 'https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/'; ?>
-				<div class="notice notice-info is-dismissible" data-rtwpvgdismissable="rtwpvg_bf_2021"
+				<div class="notice notice-info is-dismissible" data-rtwpvgdismissable="rtwpvg_bf_2022"
 					style="display:grid;grid-template-columns: 100px auto;padding-top: 25px; padding-bottom: 22px;">
 					<img alt="<?php echo esc_attr($plugin_name); ?>"
 						src="<?php echo rtwpvg()->get_assets_uri('images/icon-128x128.gif'); ?>" width="74px"
@@ -47,7 +47,7 @@ class Offer {
 
 					<p style="margin:0 0 2px;">
 						<?php echo esc_html__("Don't miss out on our biggest sale of the year! Get your.", 'review-schema'); ?>
-						<b><?php echo esc_html( $plugin_name ); ?> plan</b> with <b>UP TO 50% OFF</b>! Limited time offer expires on December 5.
+						<b><?php echo esc_html( $plugin_name ); ?> plan</b> with <b>UP TO 50% OFF</b>! Limited time offer expires on December 2.
 					</p>
 
 					<p style="margin:0;">
@@ -89,7 +89,7 @@ class Offer {
 			function () {
 				check_ajax_referer('rtwpvg-dismissible-notice', 'nonce');
 
-				update_option('rtwpvg_bf_2021', '1');
+				update_option('rtwpvg_bf_2022', '1');
 				wp_die();
 			}
 		);
