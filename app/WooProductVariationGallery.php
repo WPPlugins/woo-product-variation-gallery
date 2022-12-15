@@ -8,6 +8,7 @@ use Rtwpvg\Controllers\SettingsAPI;
 use Rtwpvg\Controllers\ScriptLoader;
 use Rtwpvg\Controllers\ThemeSupport;
 use Rtwpvg\Controllers\Notifications;
+use Rtwpvg\Controllers\Review;
 
 defined('ABSPATH') or die('Keep Quit');
 
@@ -44,6 +45,8 @@ if (! class_exists('WooProductVariationGallery')):
 			$this->load_plugin_textdomain();
 			new Notifications();
 			new Offer();
+			new Review();
+			
 			if ($this->is_valid_php_version() && $this->is_wc_active()) {
 				add_action('init', [$this, 'settings_api'], 6);
 				new ScriptLoader();
