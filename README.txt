@@ -4,7 +4,7 @@ Tags: product variation gallery, woocommerce variation image gallery, additional
 Requires at least: 4.8
 Tested up to: 6.1
 Requires PHP: 7.4
-Stable tag: 2.2.5
+Stable tag: 2.2.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -105,6 +105,10 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+
+= 2.2.6 (  Not Updated ) =
+* Fixed: Shopkeeper/woostify theme support.
+
 
 = 2.2.5 ( December 15, 2022 ) =
 * Fixed: Security Issue Fixed.

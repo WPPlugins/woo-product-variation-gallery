@@ -162,7 +162,7 @@ $attachment_ids = (array)apply_filters('rtwpvg_attachment_ids', $attachment_ids,
                     ?>
                 </div>
             </div> <!-- .Slider-wrapper -->
-
+            <?php if( apply_filters('rtwpvg_show_product_thumbnail_slider' , true )){ ?>
             <div class="rtwpvg-thumbnail-wrapper">
                 <div class="rtwpvg-thumbnail-slider rtwpvg-thumbnail-columns-<?php echo esc_attr($columns) ?>"
                      data-slick='<?php echo htmlspecialchars(wp_json_encode($thumbnail_slider_js_options)); // WPCS: XSS ok. ?>'>
@@ -177,6 +177,7 @@ $attachment_ids = (array)apply_filters('rtwpvg_attachment_ids', $attachment_ids,
                     ?>
                 </div>
             </div> <!-- .Thumb-wrapper -->
+            <?php } ?>
         </div> <!-- .container -->
     </div> <!-- .rtwpvg-wrapper -->
 </div>

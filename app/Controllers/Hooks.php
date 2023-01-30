@@ -25,12 +25,12 @@ class Hooks {
 		add_action(
 			'woocommerce_before_single_product_summary',
 			[
-				$this,
+				__CLASS__,
 				'woocommerce_show_product_images',
 			],
 			22
 		);
-		add_filter( 'wc_get_template', [ $this, 'gallery_template_override' ], 30, 2 );
+		 add_filter( 'wc_get_template', [ $this, 'gallery_template_override' ], 30, 2 );
 
 		add_action( 'wp_ajax_rtwpvg_get_default_gallery_images', [ $this, 'get_default_gallery_images' ] );
 		add_action( 'wp_ajax_nopriv_rtwpvg_get_default_gallery_images', [ $this, 'get_default_gallery_images' ] );
@@ -121,7 +121,7 @@ class Hooks {
 		return $styles;
 	}
 
-	public function woocommerce_show_product_images() {
+	public static function woocommerce_show_product_images() {
 		Functions::get_template( 'product-images' );
 	}
 

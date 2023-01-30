@@ -2,6 +2,7 @@
 
 namespace Rtwpvg\Controllers;
 
+
 class ThemeSupport
 {
     /**
@@ -13,6 +14,15 @@ class ThemeSupport
         
         // Flatsome Theme Custom Layout Support
         add_filter( 'wc_get_template_part', array($this, 'rtwpvg_gallery_template_part_override'), 30, 2 );
+
+        add_action( 'after_setup_theme', [ $this, 'after_setup_theme' ] );
+    }
+
+    function after_setup_theme() {
+        if ( function_exists( 'woostify_is_woocommerce_activated' ) ) {
+            remove_action('woocommerce_before_single_product_summary', 'woostify_single_product_gallery_image_slide', 30);
+            remove_action('woocommerce_before_single_product_summary', 'woostify_single_product_gallery_thumb_slide', 40);
+        }
     }
 
     function add_theme_support() {
@@ -20,6 +30,11 @@ class ThemeSupport
         if (apply_filters('rtwpvg_add_electro_theme_support', true)) {
             remove_action('woocommerce_before_single_product_summary', 'electro_show_product_images', 20);
         }
+
+        if ( function_exists('shopkeeper_theme_setup' )) {
+             remove_action( 'woocommerce_before_single_product_summary', [  Hooks::class, 'woocommerce_show_product_images', ], 22);
+        }
+
     } 
 	 
     function rtwpvg_gallery_template_part_override( $template, $template_name ) {
