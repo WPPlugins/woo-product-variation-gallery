@@ -125,13 +125,13 @@ class Review {
 			?>
 			<div class="notice rtrs-review-notice rtrs-review-notice--extended"> 
 				<div class="rtrs-review-notice_content">
-					<h3>Enjoying Review Schema?</h3>
-					<p>Thank you for choosing Review Schema. If you have found our plugin useful and makes you smile, please consider giving us a 5-star rating on WordPress.org. It will help us to grow.</p>
+					<h3>Enjoying Variation Images Gallery?</h3>
+					<p>Thank you for choosing Variation Images Gallery. If you have found our plugin useful and makes you smile, please consider giving us a 5-star rating on WordPress.org. It will help us to grow.</p>
 					<div class="rtrs-review-notice_actions">
-						<a href="<?php echo esc_url( $reviewurl ); ?>" class="rtrs-review-button rtrs-review-button--cta" target="_blank"><span>⭐ Yes, You Deserve It!</span></a>
-						<a href="<?php echo esc_url( $rated ); ?>" class="rtrs-review-button rtrs-review-button--cta rtrs-review-button--outline"><span>😀 Already Rated!</span></a>
-						<a href="<?php echo esc_url( $remind_me ); ?>" class="rtrs-review-button rtrs-review-button--cta rtrs-review-button--outline"><span>🔔 Remind Me Later</span></a>
-						<a href="<?php echo esc_url( $dont_disturb ); ?>" class="rtrs-review-button rtrs-review-button--cta rtrs-review-button--error rtrs-review-button--outline"><span>😐 No Thanks</span></a>
+						<a href="<?php echo esc_url( $reviewurl ); ?>" class="rtrs-review-button rtrs-review-button--cta" target="_blank"><span>? Yes, You Deserve It!</span></a>
+						<a href="<?php echo esc_url( $rated ); ?>" class="rtrs-review-button rtrs-review-button--cta rtrs-review-button--outline"><span>?? Already Rated!</span></a>
+						<a href="<?php echo esc_url( $remind_me ); ?>" class="rtrs-review-button rtrs-review-button--cta rtrs-review-button--outline"><span>?? Remind Me Later</span></a>
+						<a href="<?php echo esc_url( $dont_disturb ); ?>" class="rtrs-review-button rtrs-review-button--cta rtrs-review-button--error rtrs-review-button--outline"><span>?? No Thanks</span></a>
 					</div>
 				</div> 
 			</div>

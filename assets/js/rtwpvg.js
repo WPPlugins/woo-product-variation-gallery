@@ -505,5 +505,9 @@ function _typeof(obj) { "@babel/helpers - typeof"; return _typeof = "function" =
 
   $(document).on('qv_loader_stop', function () {
     $('.rtwpvg-wrapper:not(.rtwpvg-product-type-variable)').rtWpVGallery();
+  }); // Support Shopbuilder Quick View
+
+  $(document).on('rtsbQv.success', function () {
+    $('.rtwpvg-wrapper').rtWpVGallery();
   });
 })(jQuery);

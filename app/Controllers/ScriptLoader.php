@@ -132,14 +132,14 @@ class ScriptLoader
             /* Large Screen / Default Width */
             .rtwpvg-images {
                 max-width: <?php echo absint( $gallery_width ); ?>%;
+                width: 100%;
             } 
             
             /* MD, Desktops */
             <?php if( $gallery_md_width > 0 ): ?>
             @media only screen and (max-width: 992px) {
                 .rtwpvg-images {
-                    width: <?php echo absint( $gallery_md_width ); ?>px;
-                    max-width: 100% !important;
+                    max-width: <?php echo absint( $gallery_md_width ); ?>%;
                 }
             }
 
@@ -149,8 +149,7 @@ class ScriptLoader
             <?php if( $gallery_sm_width > 0 ): ?>
             @media only screen and (max-width: 768px) {
                 .rtwpvg-images {
-                    width: <?php echo absint( $gallery_sm_width ); ?>px;
-                    max-width: 100% !important;
+                    max-width: <?php echo absint( $gallery_sm_width ); ?>%;
                 }
             }
 
@@ -160,8 +159,7 @@ class ScriptLoader
             <?php if( $gallery_xsm_width > 0 ): ?>
             @media only screen and (max-width: 480px) {
                 .rtwpvg-images {
-                    width: <?php echo absint( $gallery_xsm_width ); ?>px;
-                    max-width: 100% !important;
+                    max-width: <?php echo absint( $gallery_xsm_width ); ?>%;
                 }
             } 
             <?php endif; ?>
