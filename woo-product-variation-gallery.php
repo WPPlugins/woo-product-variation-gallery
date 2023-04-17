@@ -4,13 +4,13 @@
  * Plugin Name:         Variation Images Gallery for WooCommerce
  * Plugin URI:          https://radiustheme.com
  * Description:         Variation Images Gallery for WooCommerce plugin allows to add UNLIMITED additional images for each variation of product.
- * Version:             2.2.7
+ * Version:             2.2.8
  * Author:              RadiusTheme
  * Author URI:          https://radiustheme.com
  * Requires at least:   4.8
- * Tested up to:        6.1
+ * Tested up to:        6.2
  * WC requires at least:3.2
- * WC tested up to:     6.3.1
+ * WC tested up to:     7.6.0
  * Domain Path:         /languages
  * Text Domain:         woo-product-variation-gallery.
  */
@@ -23,7 +23,7 @@ if (!defined('RTWPVG_PLUGIN_FILE')) {
 
 // Define RTWPVG_VERSION.
 if (!defined('RTWPVG_VERSION')) {
-  define('RTWPVG_VERSION', '2.2.7');
+  define('RTWPVG_VERSION', '2.2.8');
 }
 
 if (!class_exists('WooProductVariationGallery')) {

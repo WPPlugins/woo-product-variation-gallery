@@ -149,7 +149,7 @@ class ScriptLoader
             <?php if( $gallery_sm_width > 0 ): ?>
             @media only screen and (max-width: 768px) {
                 .rtwpvg-images {
-                    max-width: <?php echo absint( $gallery_sm_width ); ?>%;
+                    max-width: <?php echo absint( $gallery_sm_width ); ?>% !important;
                 }
             }
 
@@ -159,7 +159,7 @@ class ScriptLoader
             <?php if( $gallery_xsm_width > 0 ): ?>
             @media only screen and (max-width: 480px) {
                 .rtwpvg-images {
-                    max-width: <?php echo absint( $gallery_xsm_width ); ?>%;
+                    max-width: <?php echo absint( $gallery_xsm_width ); ?>% !important;
                 }
             } 
             <?php endif; ?>
@@ -194,3 +194,4 @@ class ScriptLoader
     }
 
 }
+

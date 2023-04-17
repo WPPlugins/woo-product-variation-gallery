@@ -69,7 +69,7 @@ class Options
                         'min' => 0,
                         'max' => 1000,
                         'step' => 1,
-                        'suffix' => 'px'
+                        'suffix' => '%'
                     ),
                     array(
                         'title' => esc_html__('Gallery Width (Extra Small Device)', 'woo-product-variation-gallery'),
@@ -308,3 +308,6 @@ class Options
     }
 
 }
+
+
+
