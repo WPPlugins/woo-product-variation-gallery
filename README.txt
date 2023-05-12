@@ -4,7 +4,7 @@ Tags: product variation gallery, woocommerce variation image gallery, additional
 Requires at least: 4.8
 Tested up to: 6.2
 Requires PHP: 7.4
-Stable tag: 2.2.8
+Stable tag: 2.3.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -105,6 +105,11 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+
+= 2.3.0 ( May 12, 2023 ) =
+* Fixed: Double Gallery fix.
+* Fixed: Make Compatible with WC latest version .
+* Added: Responsive Gallery Settings
 
 = 2.2.8 (  April 17, 2023 ) =
 * Fixed: Divi double gallery issue fixed

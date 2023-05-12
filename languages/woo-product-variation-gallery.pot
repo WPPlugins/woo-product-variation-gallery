@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-04-17 04:18+0000\n"
+"POT-Creation-Date: 2023-05-12 10:28+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -14,11 +14,11 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../app/Controllers/Hooks.php:182
+#: ../app/Controllers/Hooks.php:160
 msgid "Variation Image Gallery"
 msgstr ""
 
-#: ../app/Controllers/Hooks.php:212
+#: ../app/Controllers/Hooks.php:190
 msgid "Add Gallery Images"
 msgstr ""
 
@@ -50,47 +50,47 @@ msgstr ""
 msgid "Please open a support ticket."
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:82
+#: ../app/Controllers/ScriptLoader.php:85
 msgid "Clear"
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:83
+#: ../app/Controllers/ScriptLoader.php:86
 msgid "Default"
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:84
+#: ../app/Controllers/ScriptLoader.php:87
 msgid "Select Color"
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:85
+#: ../app/Controllers/ScriptLoader.php:88
 msgid "Clear color"
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:86
+#: ../app/Controllers/ScriptLoader.php:89
 msgid "Select default color"
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:87
+#: ../app/Controllers/ScriptLoader.php:90
 msgid "Color value"
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:103
+#: ../app/Controllers/ScriptLoader.php:106
 msgid "Choose Image"
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:104
+#: ../app/Controllers/ScriptLoader.php:107
 msgid "Choose Video"
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:105
+#: ../app/Controllers/ScriptLoader.php:108
 msgid "Add Images"
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:106
+#: ../app/Controllers/ScriptLoader.php:109
 msgid "Add Video"
 msgstr ""
 
-#: ../app/Controllers/ScriptLoader.php:107
+#: ../app/Controllers/ScriptLoader.php:110
 msgid "Are you sure to delete?"
 msgstr ""
 
@@ -174,242 +174,250 @@ msgstr ""
 msgid "Product Thumbnails Item Image"
 msgstr ""
 
-#: ../app/Helpers/Options.php:20
-msgid "Product Thumbnails Item Image. Default value is: %d. Limit: 2-8."
+#: ../app/Helpers/Options.php:20, ../app/Helpers/Options.php:31, ../app/Helpers/Options.php:42
+msgid "Product Thumbnails Item Image. Default value is: %d. Limit: 2-8. The field required for slider."
 msgstr ""
 
 #: ../app/Helpers/Options.php:27
-msgid "Thumbnails Gap"
+msgid "Thumbnails Items per row / slider view (Medium Device)"
 msgstr ""
 
 #: ../app/Helpers/Options.php:30
+msgid "Product Thumbnails Item Image For (Medium Device)"
+msgstr ""
+
+#: ../app/Helpers/Options.php:38
+msgid "Thumbnails Items per row / slider view (Small Device)"
+msgstr ""
+
+#: ../app/Helpers/Options.php:41
+msgid "Product Thumbnails Item Image For (Small Device)"
+msgstr ""
+
+#: ../app/Helpers/Options.php:49
+msgid "Thumbnails Gap"
+msgstr ""
+
+#: ../app/Helpers/Options.php:52
 msgid "Product Thumbnails Gap In Pixel"
 msgstr ""
 
-#: ../app/Helpers/Options.php:31
+#: ../app/Helpers/Options.php:53
 msgid "Product Thumbnails Gap In Pixel. Default value is: %d. Limit: 0-20."
 msgstr ""
 
-#: ../app/Helpers/Options.php:39
+#: ../app/Helpers/Options.php:61
 msgid "Gallery Width (Large Device)"
 msgstr ""
 
-#: ../app/Helpers/Options.php:42
+#: ../app/Helpers/Options.php:64
 msgid "Slider gallery width in % for large devices."
 msgstr ""
 
-#: ../app/Helpers/Options.php:43
+#: ../app/Helpers/Options.php:65
 msgid "Slider Gallery Width in %%. Default value is: %d. Limit: 10-100."
 msgstr ""
 
-#: ../app/Helpers/Options.php:51
+#: ../app/Helpers/Options.php:73
 msgid "Gallery Width (Medium Device)"
 msgstr ""
 
-#: ../app/Helpers/Options.php:54
+#: ../app/Helpers/Options.php:76
 msgid "Slider gallery width in px for medium devices, small desktop"
 msgstr ""
 
-#: ../app/Helpers/Options.php:55
+#: ../app/Helpers/Options.php:77
 msgid "Slider gallery width in pixel for medium devices, small desktop. Default value is: 0. Limit: 0-1000. Media query (max-width : 992px)"
 msgstr ""
 
-#: ../app/Helpers/Options.php:63
+#: ../app/Helpers/Options.php:85
 msgid "Gallery Width (Small Device)"
 msgstr ""
 
-#: ../app/Helpers/Options.php:66
+#: ../app/Helpers/Options.php:88
 msgid "Slider gallery width in px for small devices, tablets"
 msgstr ""
 
-#: ../app/Helpers/Options.php:67
+#: ../app/Helpers/Options.php:89
 msgid "Slider gallery width in pixel for medium devices, small desktop. Default value is: 720. Limit: 0-1000. Media query (max-width : 768px)"
 msgstr ""
 
-#: ../app/Helpers/Options.php:75
+#: ../app/Helpers/Options.php:97
 msgid "Gallery Width (Extra Small Device)"
 msgstr ""
 
-#: ../app/Helpers/Options.php:78
+#: ../app/Helpers/Options.php:100
 msgid "Slider gallery width in px for extra small devices, phones"
 msgstr ""
 
-#: ../app/Helpers/Options.php:79
+#: ../app/Helpers/Options.php:101
 msgid "Slider gallery width in pixel for extra small devices, phones. Default value is: 320. Limit: 0-1000. Media query (max-width : 480px)"
 msgstr ""
 
-#: ../app/Helpers/Options.php:87
+#: ../app/Helpers/Options.php:109
 msgid "Gallery Bottom Gap"
 msgstr ""
 
-#: ../app/Helpers/Options.php:90
+#: ../app/Helpers/Options.php:112
 msgid "Slider gallery bottom margin in pixel"
 msgstr ""
 
-#: ../app/Helpers/Options.php:91
+#: ../app/Helpers/Options.php:113
 msgid "Slider gallery bottom margin in pixel. Default value is: %d. Limit: 10-100."
 msgstr ""
 
-#: ../app/Helpers/Options.php:99
+#: ../app/Helpers/Options.php:121
 msgid "Reset Variation Gallery"
 msgstr ""
 
-#: ../app/Helpers/Options.php:102
+#: ../app/Helpers/Options.php:124
 msgid "Always Reset Gallery After Variation Select"
 msgstr ""
 
-#: ../app/Helpers/Options.php:109
+#: ../app/Helpers/Options.php:131
 msgid "Advanced"
 msgstr ""
 
-#: ../app/Helpers/Options.php:110
+#: ../app/Helpers/Options.php:132
 msgid "Advanced change some visual styles"
 msgstr ""
 
-#: ../app/Helpers/Options.php:113
+#: ../app/Helpers/Options.php:135
 msgid "Zoom Gallery image"
 msgstr ""
 
-#: ../app/Helpers/Options.php:119
+#: ../app/Helpers/Options.php:141
 msgid "LightBox"
 msgstr ""
 
-#: ../app/Helpers/Options.php:125
+#: ../app/Helpers/Options.php:147
 msgid "LightBox on image click"
 msgstr ""
 
-#: ../app/Helpers/Options.php:130
+#: ../app/Helpers/Options.php:152
+msgid "Thumbnail Style"
+msgstr ""
+
+#: ../app/Helpers/Options.php:158
+msgid "Position Bottom"
+msgstr ""
+
+#: ../app/Helpers/Options.php:162
 msgid "Slider Navigation (Arrow)"
 msgstr ""
 
-#: ../app/Helpers/Options.php:137
+#: ../app/Helpers/Options.php:169
 msgid "Slider Adaptive Height"
 msgstr ""
 
-#: ../app/Helpers/Options.php:143
+#: ../app/Helpers/Options.php:175
 msgid "Featured Image Remove"
 msgstr ""
 
-#: ../app/Helpers/Options.php:146
+#: ../app/Helpers/Options.php:178
 msgid "Featured image and thumbnail remove from slider when choose swathes"
 msgstr ""
 
-#: ../app/Helpers/Options.php:150
+#: ../app/Helpers/Options.php:184
 msgid "Thumbnail Slider"
 msgstr ""
 
-#: ../app/Helpers/Options.php:157
-msgid "Thumbnail Position"
-msgstr ""
-
-#: ../app/Helpers/Options.php:163
-msgid "Bottom"
-msgstr ""
-
-#: ../app/Helpers/Options.php:164
-msgid "Left"
-msgstr ""
-
-#: ../app/Helpers/Options.php:165
-msgid "Right"
-msgstr ""
-
-#: ../app/Helpers/Options.php:169
+#: ../app/Helpers/Options.php:191
 msgid "Preloader"
 msgstr ""
 
-#: ../app/Helpers/Options.php:178
+#: ../app/Helpers/Options.php:200
 msgid "Here you can change by default preloader image"
 msgstr ""
 
-#: ../app/Helpers/Options.php:181
+#: ../app/Helpers/Options.php:203
 msgid "Preload Style"
 msgstr ""
 
-#: ../app/Helpers/Options.php:186
+#: ../app/Helpers/Options.php:208
 msgid "Blur"
 msgstr ""
 
-#: ../app/Helpers/Options.php:187
+#: ../app/Helpers/Options.php:209
 msgid "Fade"
 msgstr ""
 
-#: ../app/Helpers/Options.php:188
+#: ../app/Helpers/Options.php:210
 msgid "Gray"
 msgstr ""
 
-#: ../app/Helpers/Options.php:192
+#: ../app/Helpers/Options.php:214
 msgid "Zoom Button Position"
 msgstr ""
 
-#: ../app/Helpers/Options.php:197
+#: ../app/Helpers/Options.php:219
 msgid "Top right"
 msgstr ""
 
-#: ../app/Helpers/Options.php:198
+#: ../app/Helpers/Options.php:220
 msgid "Top left"
 msgstr ""
 
-#: ../app/Helpers/Options.php:199
+#: ../app/Helpers/Options.php:221
 msgid "Bottom right"
 msgstr ""
 
-#: ../app/Helpers/Options.php:200
+#: ../app/Helpers/Options.php:222
 msgid "Bottom left"
 msgstr ""
 
-#: ../app/Helpers/Options.php:207
+#: ../app/Helpers/Options.php:229
 msgid "Style"
 msgstr ""
 
-#: ../app/Helpers/Options.php:208
+#: ../app/Helpers/Options.php:230
 msgid "Style change some visual styles"
 msgstr ""
 
-#: ../app/Helpers/Options.php:215
+#: ../app/Helpers/Options.php:237
 msgid "Arrow background"
 msgstr ""
 
-#: ../app/Helpers/Options.php:223
+#: ../app/Helpers/Options.php:245
 msgid "Arrow background hover"
 msgstr ""
 
-#: ../app/Helpers/Options.php:231
+#: ../app/Helpers/Options.php:253
 msgid "Arrow text color"
 msgstr ""
 
-#: ../app/Helpers/Options.php:237
+#: ../app/Helpers/Options.php:259
 msgid "Arrow text hover color"
 msgstr ""
 
-#: ../app/Helpers/Options.php:244
+#: ../app/Helpers/Options.php:266
 msgid "Tools"
 msgstr ""
 
-#: ../app/Helpers/Options.php:245
+#: ../app/Helpers/Options.php:267
 msgid "Tools define some system tasks"
 msgstr ""
 
-#: ../app/Helpers/Options.php:251
+#: ../app/Helpers/Options.php:273
 msgid "Enable to delete all data"
 msgstr ""
 
-#: ../app/Helpers/Options.php:252
+#: ../app/Helpers/Options.php:274
 msgid "Enable / Disable Allow to delete all data for WooCommerce Product variation Gallery plugin during delete this plugin"
 msgstr ""
 
-#: ../app/Helpers/Options.php:257
+#: ../app/Helpers/Options.php:279
 msgid "Load Scripts"
 msgstr ""
 
-#: ../app/Helpers/Options.php:258
+#: ../app/Helpers/Options.php:280
 msgid "Load Scripts to all over the site. [if checked then it will load the scripts to all over the site]"
 msgstr ""
 
-#: ../app/Helpers/Options.php:265
+#: ../app/Helpers/Options.php:287
 msgid "Related Plugins"
 msgstr ""
 
-#: ../app/Helpers/Options.php:266
+#: ../app/Helpers/Options.php:288
 msgid "You can try our premium plugins"
 msgstr ""

@@ -16,6 +16,8 @@ use Rtwpvg\Helpers\Functions;
 defined('ABSPATH') || exit;
 
 $columns = absint(apply_filters('rtwpvg_thumbnails_columns', rtwpvg()->get_option('thumbnails_columns')));
+$columns_sm = absint(apply_filters('rtwpvg_sm_thumbnails_columns', rtwpvg()->get_option('thumbnails_columns_sm')));
+$columns_xs = absint(apply_filters('rtwpvg_xs_thumbnails_columns', rtwpvg()->get_option('thumbnails_columns_xs')));
 
 global $product;
 
@@ -77,16 +79,26 @@ $thumbnail_slider_js_options = apply_filters('rtwpvg_thumbnail_slider_js_options
     "prevArrow" => '<i class="rtwpvg-thumbnail-prev-arrow dashicons dashicons-arrow-left-alt2"></i>',
     "nextArrow" => '<i class="rtwpvg-thumbnail-next-arrow dashicons dashicons-arrow-right-alt2"></i>',
     "responsive" => array(
+	    array(
+		    "breakpoint" => 992,
+		    "settings" => array(
+			    'slidesToShow' => $columns_sm,
+			    'slidesToScroll' => $columns_sm,
+		    )
+	    ),
         array(
             "breakpoint" => 768,
             "settings" => array(
-                "vertical" => false
+                'slidesToShow' => $columns_sm,
+                'slidesToScroll' => $columns_sm,
             )
         ),
         array(
             "breakpoint" => 480,
             "settings" => array(
-                "vertical" => false
+                "vertical" => false,
+                'slidesToShow' => $columns_xs,
+                'slidesToScroll' => $columns_xs,
             )
         )
     ),
@@ -111,7 +123,7 @@ $attachment_ids = (array)apply_filters('rtwpvg_attachment_ids', $attachment_ids,
 <div style="<?php echo esc_attr(Functions::generate_inline_style($inline_style)) ?>"
      class="<?php echo esc_attr(implode(' ', array_map('sanitize_html_class', array_unique($wrapper_classes)))); ?>">
 
-    <div class="<?php echo rtwpvg()->get_option('preloader') ? 'loading-rtwpvg' : ''; ?> rtwpvg-wrapper rtwpvg-thumbnail-position-<?php echo esc_attr($thumbnail_position) ?> rtwpvg-product-type-<?php echo esc_attr($product_type) ?>">
+    <div class="<?php echo rtwpvg()->get_option('preloader') ? 'loading-rtwpvg' : ''; ?> rtwpvg-wrapper rtwpvg-thumbnail-position-<?php echo esc_attr($thumbnail_position) ?> rtwpvg-product-type-<?php echo esc_attr($product_type) ?>" data-thumbnail_position='<?php echo esc_attr($thumbnail_position) ?>'>
 
         <div class="rtwpvg-container rtwpvg-preload-style-<?php echo trim(rtwpvg()->get_option('preload_style')) ?>">
 
@@ -164,8 +176,8 @@ $attachment_ids = (array)apply_filters('rtwpvg_attachment_ids', $attachment_ids,
             </div> <!-- .Slider-wrapper -->
             <?php if( apply_filters('rtwpvg_show_product_thumbnail_slider' , true )){ ?>
             <div class="rtwpvg-thumbnail-wrapper">
-                <div class="rtwpvg-thumbnail-slider rtwpvg-thumbnail-columns-<?php echo esc_attr($columns) ?>"
-                     data-slick='<?php echo htmlspecialchars(wp_json_encode($thumbnail_slider_js_options)); // WPCS: XSS ok. ?>'>
+                <div class="rtwpvg-thumbnail-slider rtwpvg-thumbnail-columns-<?php echo esc_attr($columns) ?> rtwpvg-thumbnail-sm-columns-<?php echo esc_attr($columns_sm) ?> rtwpvg-thumbnail-xs-columns-<?php echo esc_attr($columns_xs) ?>"
+                     data-slick='<?php echo htmlspecialchars(wp_json_encode($thumbnail_slider_js_options)); // WPCS: XSS ok. ?>' >
                     <?php
                     if ($has_gallery_thumbnail):
                         echo Functions::get_gallery_image_html($post_thumbnail_id, array('is_main_thumbnail' => false));

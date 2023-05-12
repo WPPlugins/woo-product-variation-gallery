@@ -247,6 +247,21 @@
         variationChanged(this);
       }
     });
+  } //Thumbnail Style
+
+
+  function settingsThumbnailPosition() {
+    var thumbnail_position = $('#thumbnail_position-field').val(); // console.log( thumbnail_position );
+
+    if ('grid' == thumbnail_position) {
+      $('#thumbnail_slide-wrapper').hide();
+      $('#slider_arrow-wrapper').hide();
+      $('#slider_adaptive_height-wrapper').hide();
+    } else {
+      $('#thumbnail_slide-wrapper').show();
+      $('#slider_arrow-wrapper').show();
+      $('#slider_adaptive_height-wrapper').show();
+    }
   }
 
   $('#woocommerce-product-data').on('woocommerce_variations_loaded', function () {
@@ -346,6 +361,12 @@
           $(this).parent().remove();
         }
       }
+    }); //Thumbnail Style
+
+    settingsThumbnailPosition();
+    $('#thumbnail_position-field').on('change', function (e) {
+      e.preventDefault();
+      settingsThumbnailPosition();
     });
   }); //end tachlabpro23
 })(jQuery);

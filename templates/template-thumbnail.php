@@ -6,6 +6,7 @@
  */
 
 defined('ABSPATH') || exit;
+
 ?>
 <script type="text/html" id="tmpl-rtwpvg-thumbnail-template">
     <# hasVideo = (  data.rtwpvg_video_link ) ? 'rtwpvg-thumbnail-video' : '' #>

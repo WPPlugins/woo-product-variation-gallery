@@ -36,14 +36,6 @@ class ThemeSupport
             remove_action('woocommerce_before_single_product_summary', 'electro_show_product_images', 20);
         }
 
-        if ( 
-            function_exists('shopkeeper_theme_setup' ) 
-            ||
-            function_exists('et_setup_theme' ) // Mybe need remove if client fatch issue for divi
-        ) {
-             remove_action( 'woocommerce_before_single_product_summary', [  Hooks::class, 'woocommerce_show_product_images', ], 22);
-        }
-
     } 
 	 
     function rtwpvg_gallery_template_part_override( $template, $template_name ) {

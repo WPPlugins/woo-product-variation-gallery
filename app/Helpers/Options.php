@@ -15,13 +15,35 @@ class Options
                     array(
                         'title' => esc_html__('Thumbnails Items per row / slider view', 'woo-product-variation-gallery'),
                         'type' => 'number',
-                        'default' => absint(apply_filters('rtwpvg_thumbnails_columns', 4)),
+                        'default' => absint( apply_filters('rtwpvg_thumbnails_columns', 4) ),
                         'desc_tip' => esc_html__('Product Thumbnails Item Image', 'woo-product-variation-gallery'),
-                        'desc' => sprintf(esc_html__('Product Thumbnails Item Image. Default value is: %d. Limit: 2-8.', 'woo-product-variation-gallery'), absint(apply_filters('rtwpvg_thumbnails_columns', 4))),
+                        'desc' => sprintf(esc_html__('Product Thumbnails Item Image. Default value is: %d. Limit: 2-8. The field required for slider.', 'woo-product-variation-gallery'), absint(apply_filters('rtwpvg_thumbnails_columns', 4))),
                         'id' => 'thumbnails_columns',
                         'min' => 2,
                         'max' => 8,
                         'step' => 1,
+                    ),
+                    array(
+	                    'title' => esc_html__('Thumbnails Items per row / slider view (Medium Device)', 'woo-product-variation-gallery'),
+	                    'type' => 'number',
+	                    'default' => absint(apply_filters('rtwpvg_md_thumbnails_columns', 2)),
+	                    'desc_tip' => esc_html__('Product Thumbnails Item Image For (Medium Device)', 'woo-product-variation-gallery'),
+	                    'desc' => sprintf(esc_html__('Product Thumbnails Item Image. Default value is: %d. Limit: 2-8. The field required for slider.', 'woo-product-variation-gallery'), absint(apply_filters('rtwpvg_thumbnails_columns', 4))),
+	                    'id' => 'thumbnails_columns_sm',
+	                    'min' => 2,
+	                    'max' => 8,
+	                    'step' => 1,
+                    ),
+                    array(
+	                    'title' => esc_html__('Thumbnails Items per row / slider view (Small Device)', 'woo-product-variation-gallery'),
+	                    'type' => 'number',
+	                    'default' => absint(apply_filters('rtwpvg_sm_thumbnails_columns', 2)),
+	                    'desc_tip' => esc_html__('Product Thumbnails Item Image For (Small Device)', 'woo-product-variation-gallery'),
+	                    'desc' => sprintf(esc_html__('Product Thumbnails Item Image. Default value is: %d. Limit: 2-8. The field required for slider.', 'woo-product-variation-gallery'), absint(apply_filters('rtwpvg_thumbnails_columns', 4))),
+	                    'id' => 'thumbnails_columns_xs',
+	                    'min' => 2,
+	                    'max' => 8,
+	                    'step' => 1,
                     ),
                     array(
                         'title' => esc_html__('Thumbnails Gap', 'woo-product-variation-gallery'),
@@ -81,7 +103,7 @@ class Options
                         'min' => 0,
                         'max' => 1000,
                         'step' => 1,
-                        'suffix' => 'px'
+                        'suffix' => '%'
                     ),
                     array(
                         'title' => esc_html__('Gallery Bottom Gap', 'woo-product-variation-gallery'),
@@ -127,6 +149,16 @@ class Options
                         'id' => 'lightbox_image_click'
                     ),
                     array(
+	                    'title' => esc_html__('Thumbnail Style', 'woo-product-variation-gallery'),
+	                    'id' => 'thumbnail_position',
+	                    'is_pro' => true,
+	                    'type' => 'select',
+	                    'default' => 'bottom',
+	                    'options' => apply_filters( 'rtwpvg_thumbnail_style', array(
+		                    'bottom' => esc_html__('Position Bottom', 'woo-product-variation-gallery'),
+	                    ) ),
+                    ),
+                    array(
                         'title' => esc_html__('Slider Navigation (Arrow)', 'woo-product-variation-gallery'),
                         'type' => 'switch',
                         'default' => true,
@@ -146,24 +178,14 @@ class Options
                         'desc'    => esc_html__('Featured image and thumbnail remove from slider when choose swathes', 'woo-product-variation-gallery'), 
                         'id' => 'remove_featured_thumbnail'
                     ),
+
+
                     array(
-                        'title' => esc_html__('Thumbnail Slider', 'woo-product-variation-gallery'),
-                        'type' => 'switch',
-                        'default' => true,
-                        'id' => 'thumbnail_slide',
-                        'is_pro' => true
-                    ),
-                    array(
-                        'title' => esc_html__('Thumbnail Position', 'woo-product-variation-gallery'),
-                        'id' => 'thumbnail_position',
-                        'is_pro' => true,
-                        'type' => 'select',
-                        'default' => 'bottom',
-                        'options' => array(
-                            'bottom' => esc_html__('Bottom', 'woo-product-variation-gallery'),
-                            'left' => esc_html__('Left', 'woo-product-variation-gallery'),
-                            'right' => esc_html__('Right', 'woo-product-variation-gallery'),
-                        )
+	                    'title' => esc_html__('Thumbnail Slider', 'woo-product-variation-gallery'),
+	                    'type' => 'switch',
+	                    'default' => true,
+	                    'id' => 'thumbnail_slide',
+	                    'is_pro' => true
                     ),
                     array(
                         'title' => esc_html__('Preloader', 'woo-product-variation-gallery'),

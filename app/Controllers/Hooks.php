@@ -11,8 +11,6 @@ class Hooks {
 	public function __construct() {
 		add_action( 'admin_init', [ $this, 'after_plugin_active' ] );
 
-		add_action( 'init', [ $this, 'remove_wc_default_template' ], 200 );
-
 		add_filter( 'body_class', [ $this, 'body_class' ] );
 		add_filter( 'post_class', [ $this, 'product_loop_post_class' ], 25, 3 );
 
@@ -22,15 +20,8 @@ class Hooks {
 		add_action( 'woocommerce_product_after_variable_attributes', [ $this, 'gallery_admin_html' ], 10, 3 );
 
 		add_filter( 'woocommerce_available_variation', [ $this, 'available_variation_gallery' ], 90, 3 );
-		add_action(
-			'woocommerce_before_single_product_summary',
-			[
-				__CLASS__,
-				'woocommerce_show_product_images',
-			],
-			22
-		);
-		 add_filter( 'wc_get_template', [ $this, 'gallery_template_override' ], 30, 2 );
+
+		add_filter( 'wc_get_template', [ $this, 'gallery_template_override' ], 30, 2 );
 
 		add_action( 'wp_ajax_rtwpvg_get_default_gallery_images', [ $this, 'get_default_gallery_images' ] );
 		add_action( 'wp_ajax_nopriv_rtwpvg_get_default_gallery_images', [ $this, 'get_default_gallery_images' ] );
@@ -121,10 +112,6 @@ class Hooks {
 		return $styles;
 	}
 
-	public static function woocommerce_show_product_images() {
-		Functions::get_template( 'product-images' );
-	}
-
 	function gallery_template_override( $template, $template_name ) {
 
 		$old_template = $template;
@@ -143,21 +130,12 @@ class Hooks {
 			$template = rtwpvg()->locate_template( 'product-thumbnails' );
 		}
 
-		return apply_filters( 'rtwpvg_gallery_template_override_location', $template, $template_name, $old_template );
+        return apply_filters( 'rtwpvg_gallery_template_override_location', $template, $template_name, $old_template );
 	}
 
 	public function enable_theme_support() {
 		add_theme_support( 'wc-product-gallery-zoom' );
 		add_theme_support( 'wc-product-gallery-lightbox' );
-	}
-
-	public function remove_wc_default_template() {
-		if ( apply_filters( 'rtwpvg_remove_wc_default_template', true ) ) {
-			remove_action( 'woocommerce_before_single_product_summary', 'woocommerce_show_product_images', 10 );
-			remove_action( 'woocommerce_before_single_product_summary', 'woocommerce_show_product_images', 20 );
-			remove_action( 'woocommerce_product_thumbnails', 'woocommerce_show_product_thumbnails', 20 );
-			remove_action( 'woocommerce_before_single_product_summary_product_images', 'woocommerce_show_product_thumbnails', 20 );
-		}
 	}
 
 	public function save_variation_gallery( $variation_id, $loop ) {

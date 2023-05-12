@@ -1,4 +1,9 @@
 /* global wp, woocommerce_admin_meta_boxes_variations, woocommerce_admin, accounting */
+
+/*
+    The file is 100% same. Just copy the latest file. and Pest below. Don't Hesited to do that
+    https://plugins.trac.wordpress.org/browser/woocommerce/tags/7.7.0/assets/js/admin/meta-boxes-product-variation.js?desc=1
+*/
 jQuery(function ($) {
   'use strict';
   /**
@@ -10,10 +15,50 @@ jQuery(function ($) {
      * Initialize variations actions
      */
     init: function init() {
-      $('#variable_product_options').on('change', 'input.variable_is_downloadable', this.variable_is_downloadable).on('change', 'input.variable_is_virtual', this.variable_is_virtual).on('change', 'input.variable_manage_stock', this.variable_manage_stock).on('click', 'button.notice-dismiss', this.notice_dismiss).on('click', 'h3 .sort', this.set_menu_order).on('reload', this.reload);
-      $('input.variable_is_downloadable, input.variable_is_virtual, input.variable_manage_stock').change();
+      $('#variable_product_options').on('change', 'input.variable_is_downloadable', this.variable_is_downloadable).on('change', 'input.variable_is_virtual', this.variable_is_virtual).on('change', 'input.variable_manage_stock', this.variable_manage_stock).on('click', 'button.notice-dismiss', this.notice_dismiss).on('click', 'h3 .sort', this.set_menu_order).on('click', 'button.add_price_for_variations', this.open_modal_to_set_variations_price).on('reload', this.reload).on('click', 'button.create-variations', this.create_variations);
+      $('input.variable_is_downloadable, input.variable_is_virtual, input.variable_manage_stock').trigger('change');
       $('#woocommerce-product-data').on('woocommerce_variations_loaded', this.variations_loaded);
-      $(document.body).on('woocommerce_variations_added', this.variation_added);
+      $(document.body).on('woocommerce_variations_added', this.variation_added).on('keyup', '.wc_input_variations_price', this.maybe_enable_button_to_add_price_to_variations);
+    },
+    create_variations: function create_variations(event) {
+      if ($(this).hasClass('disabled')) {
+        event.preventDefault();
+        return;
+      }
+
+      var new_attribute_data = $('.woocommerce_variation_new_attribute_data');
+      $('#variable_product_options').block({
+        message: null,
+        overlayCSS: {
+          background: '#fff',
+          opacity: 0.6
+        }
+      });
+      var original_data = new_attribute_data.find('input, select, textarea');
+      var data = {
+        post_id: woocommerce_admin_meta_boxes.post_id,
+        product_type: $('#product-type').val(),
+        data: original_data.serialize(),
+        action: 'woocommerce_add_attributes_and_variations',
+        security: woocommerce_admin_meta_boxes.add_attributes_and_variations
+      };
+      $.post(woocommerce_admin_meta_boxes.ajax_url, data, function (response) {
+        if (response.error) {
+          // Error.
+          window.alert(response.error);
+          $('#variable_product_options').unblock();
+        } else if (response) {
+          // Reload variations and attributes panel.
+          var this_page_url = window.location.toString();
+          this_page_url = this_page_url.replace('post-new.php?', 'post.php?post=' + woocommerce_admin_meta_boxes.post_id + '&action=edit&');
+          $.get(this_page_url, function (response) {
+            $('#variable_product_options').unblock();
+            $('#variable_product_options_inner').replaceWith($(response).find('#variable_product_options_inner'));
+            $('#variable_product_options').trigger('reload');
+            $('#product_attributes > .product_attributes').replaceWith($(response).find('#product_attributes > .product_attributes'));
+          });
+        }
+      });
     },
 
     /**
@@ -23,7 +68,7 @@ jQuery(function ($) {
      * @param {Int} qty
      */
     reload: function reload() {
-      wc_meta_boxes_product_variations_ajax.load_variations(1);
+      wc_meta_boxes_product_variations_ajax.load_variations(1).then(wc_meta_boxes_product_variations_ajax.show_hide_variation_empty_state);
       wc_meta_boxes_product_variations_pagenav.set_paginav(0);
     },
 
@@ -46,6 +91,19 @@ jQuery(function ($) {
 
       if ($(this).is(':checked')) {
         $(this).closest('.woocommerce_variation').find('.hide_if_variation_virtual').hide();
+      }
+    },
+
+    /**
+     * Maybe enable the button to add a price for every variation
+     */
+    maybe_enable_button_to_add_price_to_variations: function maybe_enable_button_to_add_price_to_variations() {
+      var variation_price = parseInt($('.wc_input_variations_price').val(), 10);
+
+      if (isNaN(variation_price)) {
+        $('.add_variations_price_button').prop('disabled', true);
+      } else {
+        $('.add_variations_price_button').prop('disabled', false);
       }
     },
 
@@ -86,7 +144,7 @@ jQuery(function ($) {
 
       if (!needsUpdate) {
         // Show/hide downloadable, virtual and stock fields
-        $('input.variable_is_downloadable, input.variable_is_virtual, input.variable_manage_stock', wrapper).change(); // Open sale schedule fields when have some sale price date
+        $('input.variable_is_downloadable, input.variable_is_virtual, input.variable_manage_stock', wrapper).trigger('change'); // Open sale schedule fields when have some sale price date
 
         $('.woocommerce_variation', wrapper).each(function (index, el) {
           var $el = $(el),
@@ -94,7 +152,7 @@ jQuery(function ($) {
               date_to = $('.sale_price_dates_to', $el).val();
 
           if ('' !== date_from || '' !== date_to) {
-            $('a.sale_schedule', $el).click();
+            $('a.sale_schedule', $el).trigger('click');
           }
         }); // Remove variation-needs-update classes
 
@@ -106,11 +164,11 @@ jQuery(function ($) {
 
       $('#tiptip_holder').removeAttr('style');
       $('#tiptip_arrow').removeAttr('style');
-      $('.woocommerce_variations .tips, .woocommerce_variations .help_tip, .woocommerce_variations .woocommerce-help-tip', wrapper).tipTip({
-        'attribute': 'data-tip',
-        'fadeIn': 50,
-        'fadeOut': 50,
-        'delay': 200
+      $('.woocommerce_variations .tips, ' + '.woocommerce_variations .help_tip, ' + '.woocommerce_variations .woocommerce-help-tip, ' + '.toolbar-variations-defaults .woocommerce-help-tip', wrapper).tipTip({
+        attribute: 'data-tip',
+        fadeIn: 50,
+        fadeOut: 50,
+        delay: 200
       }); // Datepicker fields
 
       $('.sale_price_dates_fields', wrapper).find('input').datepicker({
@@ -123,7 +181,7 @@ jQuery(function ($) {
               dates = $(this).closest('.sale_price_dates_fields').find('input'),
               date = $(this).datepicker('getDate');
           dates.not(this).datepicker('option', option, date);
-          $(this).change();
+          $(this).trigger('change');
         }
       }); // Allow sorting
 
@@ -156,16 +214,46 @@ jQuery(function ($) {
     },
 
     /**
+     * Sets a price for every variation
+     */
+    set_variations_price: function set_variations_price() {
+      var variation_price = $('.wc_input_variations_price').val();
+      var product_type = $('select#product-type').val();
+      var input_type = 'variable-subscription' === product_type ? 'variable_subscription_sign_up_fee' : 'variable_regular_price';
+      var input = $(".wc_input_price[name^=".concat(input_type, "]")); // We don't want to override prices already set
+
+      input.each(function (index, el) {
+        if ('0' === $(el).val() || '' === $(el).val()) {
+          $(el).val(variation_price).trigger('change');
+        }
+      });
+      wc_meta_boxes_product_variations_ajax.save_variations();
+    },
+
+    /**
+     * Opens the modal to set a price for every variation
+     */
+    open_modal_to_set_variations_price: function open_modal_to_set_variations_price() {
+      $(this).WCBackboneModal({
+        template: 'wc-modal-set-price-variations'
+      });
+      $('.add_variations_price_button').on('click', wc_meta_boxes_product_variations_actions.set_variations_price);
+    },
+
+    /**
      * Lets the user manually input menu order to move items around pages
      */
     set_menu_order: function set_menu_order(event) {
       event.preventDefault();
       var $menu_order = $(this).closest('.woocommerce_variation').find('.variation_menu_order');
+      var variation_id = $(this).closest('.woocommerce_variation').find('.variable_post_id').val();
       var value = window.prompt(woocommerce_admin_meta_boxes_variations.i18n_enter_menu_order, $menu_order.val());
 
       if (value != null) {
         // Set value, save changes and reload view
-        $menu_order.val(parseInt(value, 10)).change();
+        $menu_order.val(parseInt(value, 10)).trigger('change');
+        $(this).closest('.woocommerce_variation').append('<input type="hidden" name="new_variation_menu_order_id" value="' + encodeURIComponent(variation_id) + '" />');
+        $(this).closest('.woocommerce_variation').append('<input type="hidden" name="new_variation_menu_order_value" value="' + encodeURIComponent(parseInt(value, 10)) + '" />');
         wc_meta_boxes_product_variations_ajax.save_variations();
       }
     },
@@ -178,7 +266,7 @@ jQuery(function ($) {
           current_page = parseInt(wrapper.attr('data-page'), 10),
           offset = parseInt((current_page - 1) * woocommerce_admin_meta_boxes_variations.variations_per_page, 10);
       $('.woocommerce_variations .woocommerce_variation').each(function (index, el) {
-        $('.variation_menu_order', el).val(parseInt($(el).index('.woocommerce_variations .woocommerce_variation'), 10) + 1 + offset).change();
+        $('.variation_menu_order', el).val(parseInt($(el).index('.woocommerce_variations .woocommerce_variation'), 10) + 1 + offset).trigger('change');
       });
     }
   };
@@ -237,7 +325,7 @@ jQuery(function ($) {
       event.preventDefault();
 
       if ($button.is('.remove')) {
-        $('.upload_image_id', wc_meta_boxes_product_variations_media.setting_variation_image).val('').change();
+        $('.upload_image_id', wc_meta_boxes_product_variations_media.setting_variation_image).val('').trigger('change');
         wc_meta_boxes_product_variations_media.setting_variation_image.find('img').eq(0).attr('src', woocommerce_admin_meta_boxes_variations.woocommerce_placeholder_img_src);
         wc_meta_boxes_product_variations_media.setting_variation_image.find('.upload_image_button').removeClass('remove');
       } else {
@@ -266,7 +354,7 @@ jQuery(function ($) {
         wc_meta_boxes_product_variations_media.variable_image_frame.on('select', function () {
           var attachment = wc_meta_boxes_product_variations_media.variable_image_frame.state().get('selection').first().toJSON(),
               url = attachment.sizes && attachment.sizes.thumbnail ? attachment.sizes.thumbnail.url : attachment.url;
-          $('.upload_image_id', wc_meta_boxes_product_variations_media.setting_variation_image).val(attachment.id).change();
+          $('.upload_image_id', wc_meta_boxes_product_variations_media.setting_variation_image).val(attachment.id).trigger('change');
           wc_meta_boxes_product_variations_media.setting_variation_image.find('.upload_image_button').addClass('remove');
           wc_meta_boxes_product_variations_media.setting_variation_image.find('img').eq(0).attr('src', url);
           wp.media.model.settings.post.id = wc_meta_boxes_product_variations_media.wp_media_post_id;
@@ -294,13 +382,15 @@ jQuery(function ($) {
     init: function init() {
       $('li.variations_tab a').on('click', this.initial_load);
       $('#variable_product_options').on('click', 'button.save-variation-changes', this.save_variations).on('click', 'button.cancel-variation-changes', this.cancel_variations).on('click', '.remove_variation', this.remove_variation).on('click', '.downloadable_files a.delete', this.input_changed);
-      $(document.body).on('change', '#variable_product_options .woocommerce_variations :input', this.input_changed).on('change', '.variations-defaults select', this.defaults_changed);
+      $(document.body).on('change input', '#variable_product_options .woocommerce_variations :input', this.input_changed).on('change', '.variations-defaults select', this.defaults_changed);
       var postForm = $('form#post');
       postForm.on('submit', this.save_on_submit);
-      $('input:submit', postForm).bind('click keypress', function () {
+      $('input:submit', postForm).on('click keypress', function () {
         postForm.data('callerid', this.id);
       });
-      $('.wc-metaboxes-wrapper').on('click', 'a.do_variation_action', this.do_variation_action);
+      $('.wc-metaboxes-wrapper').on('change', '#field_to_edit', this.do_variation_action);
+      $('.wc-metaboxes-wrapper').on('click', 'button.generate_variations', this.generate_variations);
+      $('.wc-metaboxes-wrapper').on('click', 'button.add_variation_manually', this.add_variation_manually);
     },
 
     /**
@@ -361,26 +451,37 @@ jQuery(function ($) {
      * @param {Int} per_page (default: 10)
      */
     load_variations: function load_variations(page, per_page) {
-      page = page || 1;
-      per_page = per_page || woocommerce_admin_meta_boxes_variations.variations_per_page;
-      var wrapper = $('#variable_product_options').find('.woocommerce_variations');
-      wc_meta_boxes_product_variations_ajax.block();
-      $.ajax({
-        url: woocommerce_admin_meta_boxes_variations.ajax_url,
-        data: {
-          action: 'woocommerce_load_variations',
-          security: woocommerce_admin_meta_boxes_variations.load_variations_nonce,
-          product_id: woocommerce_admin_meta_boxes_variations.post_id,
-          attributes: wrapper.data('attributes'),
-          page: page,
-          per_page: per_page
-        },
-        type: 'POST',
-        success: function success(response) {
-          wrapper.empty().append(response).attr('data-page', page);
-          $('#woocommerce-product-data').trigger('woocommerce_variations_loaded');
-          wc_meta_boxes_product_variations_ajax.unblock();
-        }
+      return new Promise(function (resolve, reject) {
+        page = page || 1;
+        per_page = per_page || woocommerce_admin_meta_boxes_variations.variations_per_page;
+        var wrapper = $('#variable_product_options').find('.woocommerce_variations');
+        wc_meta_boxes_product_variations_ajax.block();
+        $.ajax({
+          url: woocommerce_admin_meta_boxes_variations.ajax_url,
+          data: {
+            action: 'woocommerce_load_variations',
+            security: woocommerce_admin_meta_boxes_variations.load_variations_nonce,
+            product_id: woocommerce_admin_meta_boxes_variations.post_id,
+            attributes: wrapper.data('attributes'),
+            page: page,
+            per_page: per_page
+          },
+          type: 'POST',
+          success: function success(response) {
+            wrapper.empty().append(response).attr('data-page', page);
+            $('#woocommerce-product-data').trigger('woocommerce_variations_loaded');
+            wc_meta_boxes_product_variations_ajax.unblock();
+            resolve(response);
+          },
+          error: function error(jqXHR, textStatus, errorThrown) {
+            wc_meta_boxes_product_variations_ajax.unblock();
+            reject({
+              jqXHR: jqXHR,
+              textStatus: textStatus,
+              errorThrown: errorThrown
+            });
+          }
+        });
       });
     },
 
@@ -482,9 +583,9 @@ jQuery(function ($) {
           callerid = postForm.data('callerid');
 
       if ('publish' === callerid) {
-        postForm.append('<input type="hidden" name="publish" value="1" />').submit();
+        postForm.append('<input type="hidden" name="publish" value="1" />').trigger('submit');
       } else {
-        postForm.append('<input type="hidden" name="save-post" value="1" />').submit();
+        postForm.append('<input type="hidden" name="save-post" value="1" />').trigger('submit');
       }
     },
 
@@ -521,8 +622,9 @@ jQuery(function ($) {
         variation.addClass('variation-needs-update');
         $('.woocommerce-notice-invalid-variation').remove();
         $('#variable_product_options').find('.woocommerce_variations').prepend(variation);
-        $('button.cancel-variation-changes, button.save-variation-changes').removeAttr('disabled');
+        $('button.cancel-variation-changes, button.save-variation-changes').prop('disabled', false);
         $('#variable_product_options').trigger('woocommerce_variations_added', 1);
+        wc_meta_boxes_product_variations_ajax.show_hide_variation_empty_state();
         wc_meta_boxes_product_variations_ajax.unblock();
       });
       return false;
@@ -566,6 +668,10 @@ jQuery(function ($) {
         } else {
           wc_meta_boxes_product_variations_ajax.unblock();
         }
+
+        window.wcTracks.recordEvent('product_variations_buttons', {
+          action: 'remove_variation'
+        });
       }
 
       return false;
@@ -597,12 +703,17 @@ jQuery(function ($) {
             window.alert(woocommerce_admin_meta_boxes_variations.i18n_no_variations_added);
           }
 
+          wc_meta_boxes_product_variations_ajax.show_hide_variation_empty_state();
+
           if (count > 0) {
             wc_meta_boxes_product_variations_pagenav.go_to_page(1, count);
             $('#variable_product_options').trigger('woocommerce_variations_added', count);
           } else {
             wc_meta_boxes_product_variations_ajax.unblock();
           }
+        });
+        window.wcTracks.recordEvent('product_variations_buttons', {
+          action: 'generate_variations'
         });
       }
 
@@ -612,9 +723,14 @@ jQuery(function ($) {
     /**
      * Add new class when have changes in some input
      */
-    input_changed: function input_changed() {
+    input_changed: function input_changed(event) {
       $(this).closest('.woocommerce_variation').addClass('variation-needs-update');
-      $('button.cancel-variation-changes, button.save-variation-changes').removeAttr('disabled');
+      $('button.cancel-variation-changes, button.save-variation-changes').prop('disabled', false); // Do not trigger 'woocommerce_variations_input_changed' for 'input' events for backwards compat.
+
+      if ('input' === event.type && $(this).is(':text')) {
+        return;
+      }
+
       $('#variable_product_options').trigger('woocommerce_variations_input_changed');
     },
 
@@ -623,7 +739,7 @@ jQuery(function ($) {
      */
     defaults_changed: function defaults_changed() {
       $(this).closest('#variable_product_options').find('.woocommerce_variation:first').addClass('variation-needs-update');
-      $('button.cancel-variation-changes, button.save-variation-changes').removeAttr('disabled');
+      $('button.cancel-variation-changes, button.save-variation-changes').prop('disabled', false);
       $('#variable_product_options').trigger('woocommerce_variations_defaults_changed');
     },
 
@@ -631,20 +747,12 @@ jQuery(function ($) {
      * Actions
      */
     do_variation_action: function do_variation_action() {
-      var do_variation_action = $('select.variation_actions').val(),
+      var do_variation_action = $(this).val(),
           data = {},
           changes = 0,
           value;
 
       switch (do_variation_action) {
-        case 'add_variation':
-          wc_meta_boxes_product_variations_ajax.add_variation();
-          return;
-
-        case 'link_all_variations':
-          wc_meta_boxes_product_variations_ajax.link_all_variations();
-          return;
-
         case 'delete_all':
           if (window.confirm(woocommerce_admin_meta_boxes_variations.i18n_delete_all_variations)) {
             if (window.confirm(woocommerce_admin_meta_boxes_variations.i18n_last_warning)) {
@@ -676,6 +784,7 @@ jQuery(function ($) {
         case 'variable_regular_price':
         case 'variable_sale_price':
         case 'variable_stock':
+        case 'variable_low_stock_amount':
         case 'variable_weight':
         case 'variable_length':
         case 'variable_width':
@@ -713,6 +822,11 @@ jQuery(function ($) {
         default:
           $('select.variation_actions').trigger(do_variation_action);
           data = $('select.variation_actions').triggerHandler(do_variation_action + '_ajax_data', data);
+
+          if (null === data) {
+            return;
+          }
+
           break;
       }
 
@@ -738,6 +852,35 @@ jQuery(function ($) {
           wc_meta_boxes_product_variations_pagenav.go_to_page(1, changes);
         }
       });
+    },
+
+    /**
+     * Show/hide variation empty state
+     */
+    show_hide_variation_empty_state: function show_hide_variation_empty_state() {
+      var wrapper = $('#variable_product_options').find('.woocommerce_variations');
+
+      if (parseInt(wrapper.attr('data-total')) > 0) {
+        $('.add-variation-container').addClass('hidden');
+        $('#field_to_edit').removeClass('hidden');
+      } else {
+        $('.add-variation-container').removeClass('hidden');
+        $('#field_to_edit').addClass('hidden');
+      }
+    },
+
+    /**
+     * Generate variations
+     */
+    generate_variations: function generate_variations() {
+      wc_meta_boxes_product_variations_ajax.link_all_variations();
+    },
+
+    /**
+     * Add variation
+     */
+    add_variation_manually: function add_variation_manually() {
+      wc_meta_boxes_product_variations_ajax.add_variation();
     }
   };
   /**
@@ -788,7 +931,7 @@ jQuery(function ($) {
 
         if (page_nav.is(':hidden')) {
           $('option, optgroup', '.variation_actions').show();
-          $('.variation_actions').val('add_variation');
+          $('.variation_actions').val('bulk_actions');
           $('#variable_product_options').find('.toolbar').show();
           page_nav.show();
           $('.pagination-links', page_nav).hide();
@@ -879,7 +1022,7 @@ jQuery(function ($) {
      * Set page
      */
     set_page: function set_page(page) {
-      $('.variations-pagenav .page-selector').val(page).first().change();
+      $('.variations-pagenav .page-selector').val(page).first().trigger('change');
     },
 
     /**
@@ -904,7 +1047,7 @@ jQuery(function ($) {
       $('.variations-pagenav .page-selector').val(selected);
       wc_meta_boxes_product_variations_ajax.check_for_changes();
       wc_meta_boxes_product_variations_pagenav.change_classes(selected, parseInt(wrapper.attr('data-total_pages'), 10));
-      wc_meta_boxes_product_variations_ajax.load_variations(selected);
+      wc_meta_boxes_product_variations_ajax.load_variations(selected).then(wc_meta_boxes_product_variations_ajax.show_hide_variation_empty_state());
     },
 
     /**

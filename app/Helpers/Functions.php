@@ -77,12 +77,12 @@ class Functions
         return '<div class="' . esc_attr(implode(' ', array_unique($classes))) . '"><div>' . $inner_html . '</div></div>';
     }
 
-
+	/*
     public static function locate_template($name) {
         // Look within passed path within the theme - this is priority.
-        $template = array(
-            trailingslashit(rtwpvg()->dirname()) . "$name.php"
-        );
+        $template = apply_filters( 'rtwpvg_add_locate_template', array(
+	        trailingslashit(rtwpvg()->dirname()) . "$name.php"
+        ) );
 
         if (!$template_file = locate_template($template)) {
             $template_file = rtwpvg()->get_template_file_path($name);
@@ -90,15 +90,16 @@ class Functions
 
         return apply_filters('rtwpvg_locate_template', $template_file, $name);
     }
-
+	*/
     static function get_template($fileName, $args = null) {
 
         if (!empty($args) && is_array($args)) {
             extract($args); // @codingStandardsIgnoreLine
         }
 
-        $located = self::locate_template($fileName);
+      // $located = self::locate_template($fileName);
 
+	    $located = rtwpvg()->locate_template( $fileName );
 
         if (!file_exists($located)) {
             /* translators: %s template */

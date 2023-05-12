@@ -164,19 +164,19 @@ if (! class_exists('WooProductVariationGallery')):
 			return trailingslashit(RTWPVG_PLUGIN_URI . 'assets/images') . $file;
 		}
 
-		public function get_template_file_path($file) {
+		public function get_template_file_path($file, $path = null) {
 			$file = ltrim($file, '/');
-
-			return trailingslashit(RTWPVG_PLUGIN_PATH . 'templates') . $file . '.php';
+			$path = $path ? $path : RTWPVG_PLUGIN_PATH;
+			return trailingslashit($path . 'templates') . $file . '.php';
 		}
 
 		public function locate_template($name) {
-			// Look within passed path within the theme - this is priority.
-			$template = [
+
+			$template = apply_filters( 'rtwpvg_add_locate_template', [
 				"woo-product-variation-gallery/$name.php",
 				"woo-product-variation-gallery-pro/$name.php",
-			];
-
+			]);
+			//error_log( print_r( $template , true ) . "\n\n" , 3, __DIR__ . '/log.txt' );
 			if (! $template_file = locate_template($template)) {
 				$template_file = $this->get_template_file_path($name);
 			}

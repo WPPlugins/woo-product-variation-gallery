@@ -7,6 +7,7 @@
 defined('ABSPATH') || exit;
 ?>
 <script type="text/html" id="tmpl-rtwpvg-slider-template">
+
     <# hasVideo = (  data.rtwpvg_video_link ) ? 'rtwpvg-gallery-video' : '' #>
     <# thumbnailSrc = (  data.rtwpvg_video_link ) ? data.video_thumbnail_src : data.gallery_thumbnail_src #>
     <# videoHeight = ( data.rtwpvg_video_width ) ? data.rtwpvg_video_width : 'auto' #>
