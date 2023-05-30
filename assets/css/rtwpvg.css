@@ -150,10 +150,6 @@
 .rtwpvg-wrapper .rtwpvg-slider::after {
   clear: both;
 }
-.rtwpvg-grid-layout .rtwpvg-slider.slick-initialized .slick-track,
-.rtwpvg-wrapper .rtwpvg-slider.slick-initialized .slick-track {
-  display: flex;
-}
 .rtwpvg-grid-layout .rtwpvg-slider.slick-initialized .slick-track .slick-slide,
 .rtwpvg-wrapper .rtwpvg-slider.slick-initialized .slick-track .slick-slide {
   height: inherit !important;

@@ -2,6 +2,7 @@
 
 namespace Rtwpvg\Controllers;
 
+use Rtwpvg\Helpers\Functions;
 
 class ThemeSupport
 {
@@ -22,6 +23,7 @@ class ThemeSupport
         if ( function_exists( 'woostify_is_woocommerce_activated' ) ) {
             remove_action('woocommerce_before_single_product_summary', 'woostify_single_product_gallery_image_slide', 30);
             remove_action('woocommerce_before_single_product_summary', 'woostify_single_product_gallery_thumb_slide', 40);
+            add_action( 'woocommerce_before_single_product_summary', [ __CLASS__, 'woocommerce_show_product_images'], 22 );
         }
 		// Astra Pro Addons Theme Support
         if ( defined('ASTRA_EXT_FILE') ) {
@@ -30,13 +32,32 @@ class ThemeSupport
 
     }
 
+	public static function woocommerce_show_product_images() {
+		Functions::get_template( 'product-images' );
+	}
+
+
     function add_theme_support() {
+        // if ( function_exists( 'woostify_is_woocommerce_activated' ) ) {
+        //     self::remove_wc_default_template();
+        // }
         // Electro Theme remove extra gallery
         if (apply_filters('rtwpvg_add_electro_theme_support', true)) {
             remove_action('woocommerce_before_single_product_summary', 'electro_show_product_images', 20);
         }
 
     } 
+
+    /*
+    public static function remove_wc_default_template() {
+		if ( apply_filters( 'rtwpvg_remove_wc_default_template', true ) ) {
+			remove_action( 'woocommerce_before_single_product_summary', 'woocommerce_show_product_images', 10 );
+			remove_action( 'woocommerce_before_single_product_summary', 'woocommerce_show_product_images', 20 );
+			remove_action( 'woocommerce_product_thumbnails', 'woocommerce_show_product_thumbnails', 20 );
+			remove_action( 'woocommerce_before_single_product_summary_product_images', 'woocommerce_show_product_thumbnails', 20 );
+		}
+	}
+    */
 	 
     function rtwpvg_gallery_template_part_override( $template, $template_name ) {
         

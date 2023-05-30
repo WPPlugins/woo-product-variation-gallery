@@ -136,6 +136,7 @@ class ScriptLoader
             .rtwpvg-images {
                 max-width: <?php echo absint( $gallery_width ); ?>%;
                 width: 100%;
+                float: none;
             } 
             
             /* MD, Desktops */
