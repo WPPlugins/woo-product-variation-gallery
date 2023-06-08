@@ -48,7 +48,7 @@ class ScriptLoader
             'enable_zoom' => rtwpvg()->get_option('zoom'),
             'enable_lightbox' => rtwpvg()->get_option('lightbox'),
             'lightbox_image_click' => rtwpvg()->get_option('lightbox_image_click'),
-            'enable_thumbnail_slide' => false,
+            'enable_thumbnail_slide' => rtwpvg()->active_pro() && rtwpvg()->get_option( 'thumbnail_slide' ) ? true : false, // Mobile Crash Issue fixed
             'thumbnails_columns' => $gallery_thumbnails_columns,
             'is_vertical' => in_array($thumbnail_position, array('left', 'right')) ? true : false,
             'thumbnail_position' => $thumbnail_position,
