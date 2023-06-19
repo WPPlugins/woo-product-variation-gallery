@@ -19,6 +19,9 @@ $columns = absint(apply_filters('rtwpvg_thumbnails_columns', rtwpvg()->get_optio
 $columns_sm = absint(apply_filters('rtwpvg_sm_thumbnails_columns', rtwpvg()->get_option('thumbnails_columns_sm')));
 $columns_xs = absint(apply_filters('rtwpvg_xs_thumbnails_columns', rtwpvg()->get_option('thumbnails_columns_xs')));
 
+$columns_sm = $columns_sm ? $columns_sm : 4;
+$columns_xs = $columns_xs ? $columns_xs : 3;
+
 global $product;
 
 $product_id = $product->get_id();

@@ -26,7 +26,7 @@ class Options
                     array(
 	                    'title' => esc_html__('Thumbnails Items per row / slider view (Medium Device)', 'woo-product-variation-gallery'),
 	                    'type' => 'number',
-	                    'default' => absint(apply_filters('rtwpvg_md_thumbnails_columns', 2)),
+	                    'default' => absint(apply_filters('rtwpvg_md_thumbnails_columns', 4)),
 	                    'desc_tip' => esc_html__('Product Thumbnails Item Image For (Medium Device)', 'woo-product-variation-gallery'),
 	                    'desc' => sprintf(esc_html__('Product Thumbnails Item Image. Default value is: %d. Limit: 2-8. The field required for slider.', 'woo-product-variation-gallery'), absint(apply_filters('rtwpvg_thumbnails_columns', 4))),
 	                    'id' => 'thumbnails_columns_sm',
@@ -37,7 +37,7 @@ class Options
                     array(
 	                    'title' => esc_html__('Thumbnails Items per row / slider view (Small Device)', 'woo-product-variation-gallery'),
 	                    'type' => 'number',
-	                    'default' => absint(apply_filters('rtwpvg_sm_thumbnails_columns', 2)),
+	                    'default' => absint(apply_filters('rtwpvg_sm_thumbnails_columns', 3)),
 	                    'desc_tip' => esc_html__('Product Thumbnails Item Image For (Small Device)', 'woo-product-variation-gallery'),
 	                    'desc' => sprintf(esc_html__('Product Thumbnails Item Image. Default value is: %d. Limit: 2-8. The field required for slider.', 'woo-product-variation-gallery'), absint(apply_filters('rtwpvg_thumbnails_columns', 4))),
 	                    'id' => 'thumbnails_columns_xs',
@@ -84,24 +84,24 @@ class Options
                     array(
                         'title' => esc_html__('Gallery Width (Small Device)', 'woo-product-variation-gallery'),
                         'type' => 'number',
-                        'default' => absint(apply_filters('rtwpvg_gallery_sm_width', 720)),
+                        'default' => absint(apply_filters('rtwpvg_gallery_sm_width', 100)),
                         'desc_tip' => esc_html__('Slider gallery width in px for small devices, tablets', 'woo-product-variation-gallery'),
                         'desc' => 'For small devices, tablets.<br>' . esc_html__('Slider gallery width in pixel for medium devices, small desktop. Default value is: 720. Limit: 0-1000. Media query (max-width : 768px)', 'woo-product-variation-gallery'),
                         'id' => 'gallery_sm_width',
                         'min' => 0,
-                        'max' => 1000,
+                        'max' => 100,
                         'step' => 1,
                         'suffix' => '%'
                     ),
                     array(
                         'title' => esc_html__('Gallery Width (Extra Small Device)', 'woo-product-variation-gallery'),
                         'type' => 'number',
-                        'default' => absint(apply_filters('rtwpvg_gallery_xsm_width', 320)),
+                        'default' => absint(apply_filters('rtwpvg_gallery_xsm_width', 100)),
                         'desc_tip' => esc_html__('Slider gallery width in px for extra small devices, phones', 'woo-product-variation-gallery'),
                         'desc' => 'For extra small devices, mobile.<br>' . esc_html__('Slider gallery width in pixel for extra small devices, phones. Default value is: 320. Limit: 0-1000. Media query (max-width : 480px)', 'woo-product-variation-gallery'),
                         'id' => 'gallery_xsm_width',
                         'min' => 0,
-                        'max' => 1000,
+                        'max' => 100,
                         'step' => 1,
                         'suffix' => '%'
                     ),

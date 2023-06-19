@@ -190,6 +190,13 @@ if (! class_exists('WooProductVariationGallery')):
 			return false;
 
 		}
+
+		public function active_theme() {
+			$my_theme = wp_get_theme();
+			return $my_theme->get( 'TextDomain' );
+		}
+
+
 	}
 
 	/**

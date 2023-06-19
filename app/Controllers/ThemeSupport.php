@@ -12,19 +12,37 @@ class ThemeSupport
      */
     public function __construct() {
         add_action('init', array($this, 'add_theme_support'), 200); 
-        
         // Flatsome Theme Custom Layout Support
         add_filter( 'wc_get_template_part', array($this, 'rtwpvg_gallery_template_part_override'), 30, 2 );
 
         add_action( 'after_setup_theme', [ $this, 'after_setup_theme' ] );
+
     }
 
     function after_setup_theme() {
+        $single_product_summary = [
+            'woostify',
+            // 'blocksy'
+        ];
         if ( function_exists( 'woostify_is_woocommerce_activated' ) ) {
             remove_action('woocommerce_before_single_product_summary', 'woostify_single_product_gallery_image_slide', 30);
             remove_action('woocommerce_before_single_product_summary', 'woostify_single_product_gallery_thumb_slide', 40);
-            add_action( 'woocommerce_before_single_product_summary', [ __CLASS__, 'woocommerce_show_product_images'], 22 );
         }
+
+        if ( in_array( rtwpvg()->active_theme(), $single_product_summary ) ) {
+            add_action( 'woocommerce_before_single_product_summary', [ $this, 'woocommerce_show_product_images'], 22 );
+        }
+        if( 'blocksy' === rtwpvg()->active_theme() ){
+            //woocommerce_before_template_part
+            add_filter( 'woocommerce_single_product_image_thumbnail_html', function(){
+                ob_start();
+                $this->woocommerce_show_product_images();
+                return ob_get_clean();
+            }, 20 );
+        }
+
+        // TODO:: woocommerce_single_product_image_thumbnail_html  Maybe We can soleve permant solution by this hooks.
+        
 		// Astra Pro Addons Theme Support
         if ( defined('ASTRA_EXT_FILE') ) {
             add_filter( 'astra_addon_override_single_product_layout', '__return_false' );
@@ -32,7 +50,7 @@ class ThemeSupport
 
     }
 
-	public static function woocommerce_show_product_images() {
+	public function woocommerce_show_product_images() {
 		Functions::get_template( 'product-images' );
 	}
 
