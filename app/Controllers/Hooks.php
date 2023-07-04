@@ -31,8 +31,25 @@ class Hooks {
 		add_action( 'rtwpvg_product_badge', [ __CLASS__, 'add_yith_badge' ] );
 		// rtwpvg_disable_enqueue_scripts
 		add_filter( 'rtwpvg_disable_enqueue_scripts', [ $this, 'disable_enqueue_scripts' ], 10 );
-
+        // Old Version Compatibility
+        if( defined('RTWPVGP_VERSION') && version_compare(RTWPVGP_VERSION, '2.2.2', '<=') ){
+		    add_filter( 'rtwpvg_thumbnail_style', [ $this, 'rtwpvg_thumbnail_style' ], 15 );
+        }
 	}
+
+	/**
+     * Old Version Compatibility
+     *
+	 * @param $style
+	 *
+	 * @return mixed
+	 */
+	public static function rtwpvg_thumbnail_style( $style ) {
+		$style['left']  = esc_html__( 'Position Left', 'woo-product-variation-gallery' );
+		$style['right'] = esc_html__( 'Position Right', 'woo-product-variation-gallery' );
+        return $style;
+	}
+
 	/**
 	 * Boolean Return.
 	 *

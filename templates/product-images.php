@@ -16,11 +16,8 @@ use Rtwpvg\Helpers\Functions;
 defined('ABSPATH') || exit;
 
 $columns = absint(apply_filters('rtwpvg_thumbnails_columns', rtwpvg()->get_option('thumbnails_columns')));
-$columns_sm = absint(apply_filters('rtwpvg_sm_thumbnails_columns', rtwpvg()->get_option('thumbnails_columns_sm')));
-$columns_xs = absint(apply_filters('rtwpvg_xs_thumbnails_columns', rtwpvg()->get_option('thumbnails_columns_xs')));
-
-$columns_sm = $columns_sm ? $columns_sm : 4;
-$columns_xs = $columns_xs ? $columns_xs : 3;
+$columns_sm = absint(apply_filters('rtwpvg_sm_thumbnails_columns', rtwpvg()->get_option('thumbnails_columns_sm'))) ?? 4;
+$columns_xs = absint(apply_filters('rtwpvg_xs_thumbnails_columns', rtwpvg()->get_option('thumbnails_columns_xs'))) ?? 3;
 
 global $product;
 
@@ -50,11 +47,12 @@ if ('variable' === $product_type && $default_variation_id > 0) {
 $has_gallery_thumbnail = ($has_post_thumbnail && (count($attachment_ids) > 0));
 
 $only_has_post_thumbnail = ($has_post_thumbnail && (count($attachment_ids) === 0));
-if ($post_thumbnail_id) {
-    $default_sizes = wp_get_attachment_image_src($post_thumbnail_id, 'woocommerce_single');
-    $default_height = $default_sizes[2];
-    $default_width = $default_sizes[1];
-}
+
+//if ($post_thumbnail_id) {
+//    $default_sizes = wp_get_attachment_image_src($post_thumbnail_id, 'woocommerce_single');
+//    $default_height_ = $default_sizes[2] ?? null;
+//    $default_width_ = $default_sizes[1] ?? null;
+//}
 
 $gallery_slider_js_options = apply_filters('rtwpvg_slider_js_options', array(
     'slidesToShow' => 1,

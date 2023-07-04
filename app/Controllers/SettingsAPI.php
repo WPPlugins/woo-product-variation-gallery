@@ -78,7 +78,6 @@ class SettingsAPI {
 		$this->update_licencing_status();
 	}
 
-
 	private function update_licencing_status() {
 
 		$license_key    = trim( $this->get_option( 'license_key' ) );
@@ -301,7 +300,7 @@ class SettingsAPI {
 	}
 
 	private function last_tab_input() {
-		printf( '<input type="hidden" id="_last_active_tab" name="%s[_last_active_tab]" value="%s">', $this->setting_id, $this->get_last_active_tab() );
+		printf('<input type="hidden" id="_last_active_tab" name="%s[_last_active_tab]" value="%s">', esc_attr($this->setting_id), esc_attr($this->get_last_active_tab()));
 	}
 
 	public function field_callback( $field ) {

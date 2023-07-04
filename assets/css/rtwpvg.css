@@ -496,6 +496,13 @@
   margin-right: var(--rtwpvg-thumbnail-gap);
 }
 
+.rtwpvg-video-full-height .slick-track {
+  display: flex;
+}
+.rtwpvg-video-full-height .slick-track .rtwpvg-gallery-video > div {
+  height: 100%;
+}
+
 .rtwpvg-grid-wrapper .rtwpvg-grid-layout {
   display: flex;
   flex-wrap: wrap;
