@@ -378,7 +378,7 @@ class Functions
             $props['url'] = wp_get_attachment_url($attachment_id);
 
             // Alt text.
-            $alt_text = array(trim(wp_strip_all_tags(get_post_meta($attachment_id, '_wp_attachment_image_alt', true))), $props['caption'], wp_strip_all_tags($attachment->post_title));
+            $alt_text = array( trim( wp_strip_all_tags(get_post_meta($attachment_id, '_wp_attachment_image_alt', true)) ?? '' ), $props['caption'], wp_strip_all_tags($attachment->post_title));
 
             if ($product_id) {
                 $product = wc_get_product($product_id);

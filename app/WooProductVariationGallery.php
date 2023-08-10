@@ -12,7 +12,7 @@ use Rtwpvg\Controllers\Review;
 
 defined('ABSPATH') or die('Keep Quit');
 
-require_once __DIR__ . './../vendor/autoload.php';
+require_once RTWPVG_PLUGIN_PATH . 'vendor/autoload.php';
 
 if (! class_exists('WooProductVariationGallery')):
 	final class WooProductVariationGallery {
@@ -35,7 +35,6 @@ if (! class_exists('WooProductVariationGallery')):
 		}
 
 		public function define_constants() {
-			$this->define('RTWPVG_PLUGIN_PATH', plugin_dir_path(RTWPVG_PLUGIN_FILE));
 			$this->define('RTWPVG_PLUGIN_URI', plugin_dir_url(RTWPVG_PLUGIN_FILE));
 			$this->define('RTWPVG_PLUGIN_DIRNAME', dirname(plugin_basename(RTWPVG_PLUGIN_FILE))); // plugin-slug
 			$this->define('RTWPVG_PLUGIN_BASENAME', plugin_basename(RTWPVG_PLUGIN_FILE)); // plugin-slug/plugin-slug.php

@@ -126,7 +126,7 @@ $attachment_ids = (array)apply_filters('rtwpvg_attachment_ids', $attachment_ids,
 
     <div class="<?php echo rtwpvg()->get_option('preloader') ? 'loading-rtwpvg' : ''; ?> rtwpvg-wrapper rtwpvg-thumbnail-position-<?php echo esc_attr($thumbnail_position) ?> rtwpvg-product-type-<?php echo esc_attr($product_type) ?>" data-thumbnail_position='<?php echo esc_attr($thumbnail_position) ?>'>
 
-        <div class="rtwpvg-container rtwpvg-preload-style-<?php echo trim(rtwpvg()->get_option('preload_style')) ?>">
+        <div class="rtwpvg-container rtwpvg-preload-style-<?php echo trim( rtwpvg()->get_option('preload_style') ?? '' ) ?>">
 
             <div class="rtwpvg-slider-wrapper">
                 <?php do_action('rtwpvg_product_badge', $product); ?>

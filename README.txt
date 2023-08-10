@@ -2,9 +2,9 @@
 Contributors: techlabpro1
 Tags: product variation gallery, woocommerce variation image gallery, additional variation image gallery, product variation image gallery, product variation image, variation images gallery
 Requires at least: 4.8
-Tested up to: 6.2
+Tested up to: 6.3
 Requires PHP: 7.4
-Stable tag: 2.3.4
+Stable tag: 2.3.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -105,6 +105,10 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+
+= 2.3.5 ( August xx, 2023 ) =
+* Fixed: PHP 8.2 issue
+* Fixed: Image Zoom with slick slider
 
 = 2.3.4 ( July 04, 2023 ) =
 * Fixed: Vulnerability XSS in Variation

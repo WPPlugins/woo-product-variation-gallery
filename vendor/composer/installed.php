@@ -1,24 +1,23 @@
-<?php return array (
-  'root' => 
-  array (
-    'pretty_version' => 'dev-main',
-    'version' => 'dev-main',
-    'aliases' => 
-    array (
+<?php return array(
+    'root' => array(
+        'name' => 'mahbubur/woo-product-variation-gallery',
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => 'db569d77aa8009234ab8c0045d4dee1120a59e56',
+        'type' => 'library',
+        'install_path' => __DIR__ . '/../../',
+        'aliases' => array(),
+        'dev' => true,
     ),
-    'reference' => 'db61ccefec507734375e6ec2a7d51fec9249bc5e',
-    'name' => 'mahbubur/woo-product-variation-gallery',
-  ),
-  'versions' => 
-  array (
-    'mahbubur/woo-product-variation-gallery' => 
-    array (
-      'pretty_version' => 'dev-main',
-      'version' => 'dev-main',
-      'aliases' => 
-      array (
-      ),
-      'reference' => 'db61ccefec507734375e6ec2a7d51fec9249bc5e',
+    'versions' => array(
+        'mahbubur/woo-product-variation-gallery' => array(
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => 'db569d77aa8009234ab8c0045d4dee1120a59e56',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../../',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
     ),
-  ),
 );

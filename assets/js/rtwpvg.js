@@ -31,21 +31,20 @@
 
     this.loadDefaultGalleryImages = function () {
       if (this._is_variation_product && !this._default_gallery_images.length) {
-        var _that = this;
-
+        var that = this;
         wp.ajax.send('rtwpvg_get_default_gallery_images', {
           data: {
             product_id: this._product_id
           },
           success: function success(data) {
-            _that._default_gallery_images = data;
+            that._default_gallery_images = data;
 
-            _that._item.trigger('rtwpvg_default_gallery_image_loaded');
+            that._item.trigger('rtwpvg_default_gallery_image_loaded');
           },
           error: function error(e) {
-            _that._default_gallery_images = [];
+            that._default_gallery_images = [];
 
-            _that._item.trigger('rtwpvg_default_gallery_image_loaded');
+            that._item.trigger('rtwpvg_default_gallery_image_loaded');
           }
         });
       }
@@ -216,6 +215,7 @@
         return;
       }
 
+      var that = this;
       var galleryWidth = parseInt(this._target.width()),
           zoomEnabled = false,
           zoomTarget;
@@ -249,8 +249,32 @@
         }
 
         zoomTarget.trigger('zoom.destroy');
-        zoomTarget.zoom(zoom_options);
+        zoomTarget.zoom(zoom_options); // Reset the zoom of the current image
+        //const currentImage = this._slider.slick("getSlick").$slides.eq(currentSlide);
+
+        var mouseReenter = true; // First Time mouseleave/mouseenter functionality Enable
+
+        $(zoomTarget).on('mousemove', function (event) {
+          // Trigger mouse leave event on the current image
+          if (mouseReenter && that.isMouseOnElement(zoomTarget, event)) {
+            zoomTarget.trigger('mouseleave');
+            console.log('First time mouseleave');
+            setTimeout(function () {
+              zoomTarget.trigger('mouseenter');
+              mouseReenter = false;
+              console.log('First time mouseenter');
+            }, 1);
+          }
+        });
       }
+    }; // Function to check if the mouse is on the specified element
+
+
+    this.isMouseOnElement = function (element, event) {
+      var rect = element[0].getBoundingClientRect();
+      var mouseX = event.clientX;
+      var mouseY = event.clientY;
+      return mouseX >= rect.left && mouseX <= rect.right && mouseY >= rect.top && mouseY <= rect.bottom;
     };
 
     this.loadPhotoSwipe = function () {
@@ -525,8 +549,8 @@
 
       if (this.is_variation_product) {
         if (this._slider.length) {
-          that.loadSlider();
-          that.callZoom();
+          this.loadSlider();
+          this.callZoom();
         }
 
         this.loadPhotoSwipe();

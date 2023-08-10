@@ -13,7 +13,7 @@ defined('ABSPATH') || exit;
     <# videoHeight = ( data.rtwpvg_video_width ) ? data.rtwpvg_video_width : 'auto' #>
     <# videoWidth = ( data.rtwpvg_video_height ) ? data.rtwpvg_video_height : '100%' #>
 
-    <div class="rtwpvg-gallery-image {{hasVideo}}">
+    <div class="rtwpvg-gallery-image {{hasVideo}} rtwpvg-gallery-image-{{data.image_id}}">
         <# if(data.rtwpvg_video_link ) { #>
         <# if(data.rtwpvg_video_embed_type == 'video') { #>
         <div class="rtwpvg-single-video-container">

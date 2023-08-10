@@ -80,7 +80,7 @@ class SettingsAPI {
 
 	private function update_licencing_status() {
 
-		$license_key    = trim( $this->get_option( 'license_key' ) );
+		$license_key    = trim( $this->get_option( 'license_key' ) ?? '' );
 		$license_status = $this->get_option( 'license_status' );
 		$status         = ( ! empty( $license_status ) && $license_status === 'valid' ) ? true : false;
 		if ( $license_key && ! $status ) {
@@ -92,10 +92,17 @@ class SettingsAPI {
 			);
 			$response   = wp_remote_post( Licensing::$store_url,
 				array( 'timeout' => 15, 'sslverify' => false, 'body' => $api_params ) );
-			if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
-				$err     = $response->get_error_message();
-				$message = ( is_wp_error( $response ) && ! empty( $err ) ) ? $err : __( 'An error occurred, please try again.', 'woo-product-variation-gallery' );
-			} else {
+				if ( is_array($response) || 200 !== wp_remote_retrieve_response_code($response)) {
+
+					if ( is_wp_error( $response ) ) {
+						$err = $response->get_error_message();
+					} else {
+						$err = __('An error occurred, please try again.', 'woo-product-variation-gallery');
+					}
+	
+				   $message = !empty($err) ? $err : __('An error occurred, please try again.', 'woo-product-variation-gallery');
+	
+				} else {
 				$license_data = json_decode( wp_remote_retrieve_body( $response ) );
 				if ( false === $license_data->success ) {
 					switch ( $license_data->error ) {
@@ -435,7 +442,7 @@ class SettingsAPI {
 		if ( isset( $args['desc'] ) && ! empty( $args['desc'] ) ) {
 			$desc = sprintf( '<p class="description">%s%s</p>',
 				$args['id'] == 'license_key' ? sprintf( '<span class="license-status">%s</span>',
-					trim( $this->get_option( $args['id'] ) ) ? sprintf(
+					trim( $this->get_option( $args['id'] ) ?? '' ) ? sprintf(
 						'<span class="rt-licensing-btn button-secondary %s">%s</span>',
 						$this->get_option( 'license_status' ) == "valid" ? "danger license_deactivate" : "button-primary license_activate",
 						$this->get_option( 'license_status' ) == "valid" ? esc_html__( "Deactivate License", "woo-product-variation-gallery" ) : esc_html__( "Activate License", "woo-product-variation-gallery" )
@@ -546,7 +553,7 @@ class SettingsAPI {
                         </button>
                     </div>", 
                     $name, 
-                    esc_html__( 'Upload Image', 'woo-product-variation-swatches' ));
+                    esc_html__( 'Upload Image', 'woo-product-variation-gallery' ));
         $h .= "</div>";
 
 		$h .= $this->get_field_description( $args );
@@ -584,9 +591,9 @@ class SettingsAPI {
 	}
 
 	private function get_last_active_tab() {
-		$last_tab = trim( $this->get_option( '_last_active_tab' ) );
+		$last_tab = trim( $this->get_option( '_last_active_tab' ) ?? '' );
 		if ( isset( $_GET['tab'] ) && ! empty( $_GET['tab'] ) && $this->setting_id == $_GET['tab'] && isset( $_GET['section'] ) && ! empty( $_GET['section'] ) ) {
-			$last_tab = trim( $_GET['section'] );
+			$last_tab = trim( $_GET['section'] ?? '' );
 		}
 		$default_tab = 'general';
 		foreach ( $this->sections as $tabs ) {
@@ -662,9 +669,9 @@ class SettingsAPI {
         $html .= '<div class="rtvg-document-box rtvg-alert rtvg-pro-alert">
                 <div class="rtvg-box-icon"><i class="dashicons dashicons-lock"></i></div>
                 <div class="rtvg-box-content">
-                    <h3 class="rtvg-box-title">' . esc_html__( 'Pro field alert!', 'woo-product-variation-swatches' ) . '</h3>
-                    <p><span></span>' . esc_html__( 'Sorry! this is a pro field. To use this field, you need to use pro plugin.', 'woo-product-variation-swatches' ) . '</p>
-                    <a href="https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/?utm_source=WordPress&utm_medium=gallery&utm_campaign=pro_click" target="_blank" class="rt-admin-btn">' . esc_html__("Upgrade to pro", "woo-product-variation-swatches") . '</a>
+                    <h3 class="rtvg-box-title">' . esc_html__( 'Pro field alert!', 'woo-product-variation-gallery' ) . '</h3>
+                    <p><span></span>' . esc_html__( 'Sorry! this is a pro field. To use this field, you need to use pro plugin.', 'woo-product-variation-gallery' ) . '</p>
+                    <a href="https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/?utm_source=WordPress&utm_medium=gallery&utm_campaign=pro_click" target="_blank" class="rt-admin-btn">' . esc_html__("Upgrade to pro", "woo-product-variation-gallery") . '</a>
                     <a href="#" target="_blank" class="rtvg-alert-close rtvg-pro-alert-close">x</a>
                 </div>
             </div>';  
