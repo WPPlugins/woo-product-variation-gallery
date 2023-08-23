@@ -4,7 +4,7 @@ Tags: product variation gallery, woocommerce variation image gallery, additional
 Requires at least: 4.8
 Tested up to: 6.3
 Requires PHP: 7.4
-Stable tag: 2.3.5
+Stable tag: 2.3.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -106,7 +106,10 @@ Yes, it is.
 
 == Changelog ==
 
-= 2.3.5 ( August xx, 2023 ) =
+= 2.3.6 ( August 23, 2023 ) =
+* Fixed: HPOS Declare compatibility
+
+= 2.3.5 ( August 10, 2023 ) =
 * Fixed: PHP 8.2 issue
 * Fixed: Image Zoom with slick slider
 
