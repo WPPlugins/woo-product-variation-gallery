@@ -3,6 +3,7 @@
 namespace Rtwpvg\Controllers;
 
 use Rtwpvg\Helpers\Functions;
+use Rtwpvgp\Helpers\Functions as Fns;
 use WPML\FP\Functor\ConstFunctor;
 
 class Hooks {
@@ -35,8 +36,75 @@ class Hooks {
         if( defined('RTWPVGP_VERSION') && version_compare(RTWPVGP_VERSION, '2.2.2', '<=') ){
 		    add_filter( 'rtwpvg_thumbnail_style', [ $this, 'rtwpvg_thumbnail_style' ], 15 );
         }
+
+		add_filter( 'woocommerce_gallery_thumbnail_size', [ __CLASS__, 'rtwpvg_gallery_thumbnail_size' ], 15 );
+
+        if( ! defined( 'RTWPVGP_VERSION' ) || ( defined( 'RTWPVGP_VERSION' ) && version_compare(RTWPVGP_VERSION, '2.3.6', '>=') ) ){
+		    add_filter( 'woocommerce_product_export_meta_value', [ __CLASS__, 'product_export_meta_value' ], 15, 4 );
+		    add_filter( 'woocommerce_product_import_process_item_data', [ __CLASS__, 'product_import_process_item_data' ], 15 );
+        }
+
 	}
 
+	/**
+	 * Export Image
+	 * @param $meta_value
+	 * @param $meta
+	 * @param $product
+	 * @param $row
+	 *
+	 * @return mixed|string
+	 */
+	public static function product_export_meta_value( $meta_value, $meta, $product, $row) {
+		if( 'rtwpvg_images' !== $meta->key || ! ( is_array( $meta_value ) && count( $meta_value ) ) ){
+			return $meta_value;
+		}
+		$images = [];
+		foreach ( $meta_value as $image_id ) {
+			$images[] = wp_get_attachment_image_url( $image_id, 'full' );
+		}
+		return implode( ',', $images );
+	}
+
+	/**
+	 * @param $meta_value
+	 * @param $meta
+	 * @param $product
+	 * @param $row
+	 *
+	 * @return mixed|string
+	 */
+	public static function product_import_process_item_data( $data ) {
+
+		if( empty( $data['meta_data'] ) || ! is_array( $data['meta_data'] ) || ! count( $data['meta_data'] ) ){
+			return $data;
+		}
+		foreach ( $data['meta_data'] as $key => $meta ) {
+			if( 'rtwpvg_images' !== $meta['key'] ){
+				continue;
+			}
+			if( empty( $meta['value'] ) ){
+				unset($data['meta_data'][$key]);
+				continue;
+			}
+			$images_url = explode( ',', $meta['value'] );
+			$images_id = [];
+			foreach ( $images_url as $url ) {
+				$images_id[] = Functions::get_attachment_id_from_url( $url, $data['id'] );
+			}
+			unset( $data['meta_data'][$key]['value'] );
+			$data['meta_data'][$key]['value'] = $images_id;
+		}
+		return $data;
+	}
+
+	/**
+	 * 
+	 */
+	public static function rtwpvg_gallery_thumbnail_size( $size ) {
+		$thumbnail_size = rtwpvg()->get_option( 'gallery_thumbnail_size' );
+		return $thumbnail_size ? $thumbnail_size : $size; // thumbnail, full, 'medium'
+	}
 	/**
      * Old Version Compatibility
      *

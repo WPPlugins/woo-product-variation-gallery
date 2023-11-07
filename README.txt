@@ -4,7 +4,7 @@ Tags: product variation gallery, woocommerce variation image gallery, additional
 Requires at least: 4.8
 Tested up to: 6.3
 Requires PHP: 7.4
-Stable tag: 2.3.6
+Stable tag: 2.3.7
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -105,6 +105,10 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+
+= 2.3.7 ( November 07, 2023 ) =
+* Added: Gallery Image size option
+* Support: Export Import Support
 
 = 2.3.6 ( August 23, 2023 ) =
 * Fixed: HPOS Declare compatibility

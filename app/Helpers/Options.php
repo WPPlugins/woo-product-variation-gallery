@@ -158,6 +158,14 @@ class Options
 		                    'bottom' => esc_html__('Position Bottom', 'woo-product-variation-gallery'),
 	                    ) ),
                     ),
+					//TODO:: Need Implementations
+                    array(
+	                    'title' => esc_html__('Gallery Thumbnail Size', 'woo-product-variation-gallery'),
+	                    'id' => 'gallery_thumbnail_size',
+	                    'type' => 'select',
+	                    'default' => 'bottom',
+	                    'options' => Functions::only_registered_image_size(),
+                    ),
                     array(
                         'title' => esc_html__('Slider Navigation (Arrow)', 'woo-product-variation-gallery'),
                         'type' => 'switch',

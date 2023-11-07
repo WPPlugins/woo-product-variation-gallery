@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-08-23 12:03+0000\n"
+"POT-Creation-Date: 2023-11-06 11:51+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -14,19 +14,19 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../app/Controllers/Hooks.php:48
+#: ../app/Controllers/Hooks.php:116
 msgid "Position Left"
 msgstr ""
 
-#: ../app/Controllers/Hooks.php:49
+#: ../app/Controllers/Hooks.php:117
 msgid "Position Right"
 msgstr ""
 
-#: ../app/Controllers/Hooks.php:177
+#: ../app/Controllers/Hooks.php:245
 msgid "Variation Image Gallery"
 msgstr ""
 
-#: ../app/Controllers/Hooks.php:207
+#: ../app/Controllers/Hooks.php:275
 msgid "Add Gallery Images"
 msgstr ""
 
@@ -56,6 +56,10 @@ msgstr ""
 
 #: ../app/Controllers/Notifications.php:57
 msgid "Please open a support ticket."
+msgstr ""
+
+#: ../app/Controllers/Offer.php:57
+msgid "Don't miss out on our biggest sale of the year! Get your."
 msgstr ""
 
 #: ../app/Controllers/ScriptLoader.php:88
@@ -326,122 +330,126 @@ msgstr ""
 msgid "Position Bottom"
 msgstr ""
 
-#: ../app/Helpers/Options.php:162
+#: ../app/Helpers/Options.php:163
+msgid "Gallery Thumbnail Size"
+msgstr ""
+
+#: ../app/Helpers/Options.php:170
 msgid "Slider Navigation (Arrow)"
 msgstr ""
 
-#: ../app/Helpers/Options.php:169
+#: ../app/Helpers/Options.php:177
 msgid "Slider Adaptive Height"
 msgstr ""
 
-#: ../app/Helpers/Options.php:175
+#: ../app/Helpers/Options.php:183
 msgid "Featured Image Remove"
 msgstr ""
 
-#: ../app/Helpers/Options.php:178
+#: ../app/Helpers/Options.php:186
 msgid "Featured image and thumbnail remove from slider when choose swathes"
 msgstr ""
 
-#: ../app/Helpers/Options.php:184
+#: ../app/Helpers/Options.php:192
 msgid "Thumbnail Slider"
 msgstr ""
 
-#: ../app/Helpers/Options.php:191
+#: ../app/Helpers/Options.php:199
 msgid "Preloader"
 msgstr ""
 
-#: ../app/Helpers/Options.php:200
+#: ../app/Helpers/Options.php:208
 msgid "Here you can change by default preloader image"
 msgstr ""
 
-#: ../app/Helpers/Options.php:203
+#: ../app/Helpers/Options.php:211
 msgid "Preload Style"
 msgstr ""
 
-#: ../app/Helpers/Options.php:208
+#: ../app/Helpers/Options.php:216
 msgid "Blur"
 msgstr ""
 
-#: ../app/Helpers/Options.php:209
+#: ../app/Helpers/Options.php:217
 msgid "Fade"
 msgstr ""
 
-#: ../app/Helpers/Options.php:210
+#: ../app/Helpers/Options.php:218
 msgid "Gray"
 msgstr ""
 
-#: ../app/Helpers/Options.php:214
+#: ../app/Helpers/Options.php:222
 msgid "Zoom Button Position"
 msgstr ""
 
-#: ../app/Helpers/Options.php:219
+#: ../app/Helpers/Options.php:227
 msgid "Top right"
 msgstr ""
 
-#: ../app/Helpers/Options.php:220
+#: ../app/Helpers/Options.php:228
 msgid "Top left"
 msgstr ""
 
-#: ../app/Helpers/Options.php:221
+#: ../app/Helpers/Options.php:229
 msgid "Bottom right"
 msgstr ""
 
-#: ../app/Helpers/Options.php:222
+#: ../app/Helpers/Options.php:230
 msgid "Bottom left"
 msgstr ""
 
-#: ../app/Helpers/Options.php:229
+#: ../app/Helpers/Options.php:237
 msgid "Style"
 msgstr ""
 
-#: ../app/Helpers/Options.php:230
+#: ../app/Helpers/Options.php:238
 msgid "Style change some visual styles"
 msgstr ""
 
-#: ../app/Helpers/Options.php:237
+#: ../app/Helpers/Options.php:245
 msgid "Arrow background"
 msgstr ""
 
-#: ../app/Helpers/Options.php:245
+#: ../app/Helpers/Options.php:253
 msgid "Arrow background hover"
 msgstr ""
 
-#: ../app/Helpers/Options.php:253
+#: ../app/Helpers/Options.php:261
 msgid "Arrow text color"
 msgstr ""
 
-#: ../app/Helpers/Options.php:259
+#: ../app/Helpers/Options.php:267
 msgid "Arrow text hover color"
 msgstr ""
 
-#: ../app/Helpers/Options.php:266
+#: ../app/Helpers/Options.php:274
 msgid "Tools"
 msgstr ""
 
-#: ../app/Helpers/Options.php:267
+#: ../app/Helpers/Options.php:275
 msgid "Tools define some system tasks"
 msgstr ""
 
-#: ../app/Helpers/Options.php:273
+#: ../app/Helpers/Options.php:281
 msgid "Enable to delete all data"
 msgstr ""
 
-#: ../app/Helpers/Options.php:274
+#: ../app/Helpers/Options.php:282
 msgid "Enable / Disable Allow to delete all data for WooCommerce Product variation Gallery plugin during delete this plugin"
 msgstr ""
 
-#: ../app/Helpers/Options.php:279
+#: ../app/Helpers/Options.php:287
 msgid "Load Scripts"
 msgstr ""
 
-#: ../app/Helpers/Options.php:280
+#: ../app/Helpers/Options.php:288
 msgid "Load Scripts to all over the site. [if checked then it will load the scripts to all over the site]"
 msgstr ""
 
-#: ../app/Helpers/Options.php:287
+#: ../app/Helpers/Options.php:295
 msgid "Related Plugins"
 msgstr ""
 
-#: ../app/Helpers/Options.php:288
+#: ../app/Helpers/Options.php:296
 msgid "You can try our premium plugins"
 msgstr ""

@@ -37,7 +37,9 @@ class Review {
      * @return void
      */
 	public static function rtwpvg_check_installation_time() {
-        
+		if ( isset($GLOBALS['woobundle_release_notice']) ) {
+			return;
+		}
 		// Added Lines Start
 		$nobug = get_option( 'rtwpvg_spare_me', '0' );
 

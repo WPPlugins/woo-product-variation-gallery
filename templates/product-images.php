@@ -28,7 +28,7 @@ $product_type = $product->get_type();
 $post_thumbnail_id = $product->get_image_id();
 
 $attachment_ids = $product->get_gallery_image_ids();
-$has_post_thumbnail = $product->get_image_id() ?? true; //has_post_thumbnail(); Shop builder support
+$has_post_thumbnail = $product->get_image_id() ?? false; //has_post_thumbnail(); Shop builder support
 
 if ('variable' === $product_type && $default_variation_id > 0) {
 
@@ -44,7 +44,7 @@ if ('variable' === $product_type && $default_variation_id > 0) {
         array_shift($attachment_ids);
     }
 }
-$has_gallery_thumbnail = ($has_post_thumbnail && (count($attachment_ids) > 0));
+$has_gallery_thumbnail = ($has_post_thumbnail && ( count( $attachment_ids ) > 0 ));
 
 $only_has_post_thumbnail = ($has_post_thumbnail && (count($attachment_ids) === 0));
 
@@ -128,7 +128,7 @@ $attachment_ids = (array)apply_filters('rtwpvg_attachment_ids', $attachment_ids,
 
         <div class="rtwpvg-container rtwpvg-preload-style-<?php echo trim( rtwpvg()->get_option('preload_style') ?? '' ) ?>">
 
-            <div class="rtwpvg-slider-wrapper">
+            <div class="rtwpvg-slider-wrapper ">
                 <?php do_action('rtwpvg_product_badge', $product); ?>
                 <?php 
                 
@@ -175,12 +175,13 @@ $attachment_ids = (array)apply_filters('rtwpvg_attachment_ids', $attachment_ids,
                     ?>
                 </div>
             </div> <!-- .Slider-wrapper -->
+            
             <?php if( apply_filters('rtwpvg_show_product_thumbnail_slider' , true )){ ?>
             <div class="rtwpvg-thumbnail-wrapper">
                 <div class="rtwpvg-thumbnail-slider rtwpvg-thumbnail-columns-<?php echo esc_attr($columns) ?> rtwpvg-thumbnail-sm-columns-<?php echo esc_attr($columns_sm) ?> rtwpvg-thumbnail-xs-columns-<?php echo esc_attr($columns_xs) ?>"
                      data-slick='<?php echo htmlspecialchars(wp_json_encode($thumbnail_slider_js_options)); // WPCS: XSS ok. ?>' >
                     <?php
-                    if ($has_gallery_thumbnail):
+                     if ($has_gallery_thumbnail):
                         echo Functions::get_gallery_image_html($post_thumbnail_id, array('is_main_thumbnail' => false));
                         // error_log( print_r( $attachment_ids , true ), 3, __DIR__ . '/log.txt' );
                         foreach ($attachment_ids as $key => $attachment_id) :
