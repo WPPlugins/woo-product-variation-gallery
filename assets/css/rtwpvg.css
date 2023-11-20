@@ -9,7 +9,6 @@
   position: relative;
   margin-bottom: var(--rtwpvg-gallery-margin-bottom);
 }
-
 .rtwpvg-images .rtwpvg-grid-layout,
 .rtwpvg-images .rtwpvg-wrapper {
   position: relative;
@@ -22,6 +21,8 @@
   visibility: visible;
   transition: opacity 0.25s ease-in-out;
   filter: none;
+  display: flex;
+  gap: var(--rtwpvg-thumbnail-gap);
 }
 .rtwpvg-images .rtwpvg-grid-layout.loading-rtwpvg::after,
 .rtwpvg-images .rtwpvg-wrapper.loading-rtwpvg::after {
@@ -417,10 +418,13 @@
   background: rgba(0, 0, 0, 0.5) url("../images/video-play.png") center center no-repeat;
   background-size: 50%;
 }
+.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout.rtwpvg-thumbnail-position-bottom .rtwpvg-container,
+.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper.rtwpvg-thumbnail-position-bottom .rtwpvg-container {
+  flex-direction: column;
+}
 .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout.rtwpvg-thumbnail-position-left .rtwpvg-container, .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout.rtwpvg-thumbnail-position-right .rtwpvg-container,
 .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper.rtwpvg-thumbnail-position-left .rtwpvg-container,
 .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper.rtwpvg-thumbnail-position-right .rtwpvg-container {
-  display: flex;
   justify-content: space-between;
 }
 .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout.rtwpvg-thumbnail-position-left .rtwpvg-slider-wrapper, .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout.rtwpvg-thumbnail-position-right .rtwpvg-slider-wrapper,
@@ -467,15 +471,6 @@
 .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper.rtwpvg-thumbnail-position-left .rtwpvg-container {
   flex-direction: row-reverse;
 }
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout.rtwpvg-thumbnail-position-left .rtwpvg-slider-wrapper,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper.rtwpvg-thumbnail-position-left .rtwpvg-slider-wrapper {
-  margin-left: var(--rtwpvg-thumbnail-gap);
-}
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout.rtwpvg-thumbnail-position-right .rtwpvg-slider-wrapper,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper.rtwpvg-thumbnail-position-right .rtwpvg-slider-wrapper {
-  margin-right: var(--rtwpvg-thumbnail-gap);
-}
-
 .rtwpvg-video-full-height .slick-track .rtwpvg-gallery-video > div {
   height: 100%;
 }
@@ -604,9 +599,6 @@ a.rtwpvg-image-trigger + .rtwpvg-slider .rtwpvg-gallery-image {
   cursor: pointer;
 }
 
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-thumbnail-position-bottom .rtwpvg-slider-wrapper {
-  margin-bottom: var(--rtwpvg-thumbnail-gap);
-}
 .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-thumbnail-position-bottom .rtwpvg-thumbnail-slider.slick-initialized .rtwpvg-thumbnail-image {
   margin-left: calc(var(--rtwpvg-thumbnail-gap) / 2);
   margin-right: calc(var(--rtwpvg-thumbnail-gap) / 2);

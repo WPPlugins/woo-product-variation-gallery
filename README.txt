@@ -2,9 +2,9 @@
 Contributors: techlabpro1
 Tags: product variation gallery, woocommerce variation image gallery, additional variation image gallery, product variation image gallery, product variation image, variation images gallery
 Requires at least: 4.8
-Tested up to: 6.3
+Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 2.3.7
+Stable tag: 2.3.8
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -105,6 +105,9 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+
+= 2.3.8 ( November 20, 2023 ) =
+* Fixed: RTL issue
 
 = 2.3.7 ( November 07, 2023 ) =
 * Added: Gallery Image size option

@@ -53,6 +53,7 @@ $only_has_post_thumbnail = ($has_post_thumbnail && (count($attachment_ids) === 0
 //    $default_height_ = $default_sizes[2] ?? null;
 //    $default_width_ = $default_sizes[1] ?? null;
 //}
+$thumbnail_position = apply_filters('rtwpvg_thumbnail_position', 'bottom');
 
 $gallery_slider_js_options = apply_filters('rtwpvg_slider_js_options', array(
     'slidesToShow' => 1,
@@ -66,17 +67,17 @@ $gallery_slider_js_options = apply_filters('rtwpvg_slider_js_options', array(
     // 'lazyLoad'       => 'progressive',
     "rows" => 0
 ));
-$thumbnail_position = apply_filters('rtwpvg_thumbnail_position', 'bottom');
+
 $thumbnail_slider_js_options = apply_filters('rtwpvg_thumbnail_slider_js_options', array(
     'slidesToShow' => $columns,
     'slidesToScroll' => $columns,
     'focusOnSelect' => true,
     'arrows' => true,
-    'vertical' => in_array($thumbnail_position, array('left', 'right')) ? true : false,
+    'vertical' => in_array( $thumbnail_position, array('left', 'right') ) ? true : false,
     'asNavFor' => '.rtwpvg-slider',
-    'centerMode' => ($columns % 2 !== 0 ? true : false),
+    'centerMode' => ( $columns % 2 !== 0 ? true : false ),
     'infinite' => true,
-    'rtl' => is_rtl(),
+    'rtl' => ! in_array( $thumbnail_position, array( 'left', 'right' ) ) && is_rtl(), //Rtl is not working properly
     "prevArrow" => '<i class="rtwpvg-thumbnail-prev-arrow dashicons dashicons-arrow-left-alt2"></i>',
     "nextArrow" => '<i class="rtwpvg-thumbnail-next-arrow dashicons dashicons-arrow-right-alt2"></i>',
     "responsive" => array(

@@ -40,6 +40,9 @@ class Review {
 		if ( isset($GLOBALS['woobundle_release_notice']) ) {
 			return;
 		}
+		if ( isset($GLOBALS['woobundle_notice']) ) {
+			return;
+		}
 		// Added Lines Start
 		$nobug = get_option( 'rtwpvg_spare_me', '0' );
 

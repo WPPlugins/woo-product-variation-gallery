@@ -53,7 +53,7 @@ class Options
                         'desc' => sprintf(esc_html__('Product Thumbnails Gap In Pixel. Default value is: %d. Limit: 0-20.', 'woo-product-variation-gallery'), apply_filters('rtwpvg_thumbnails_gap', 0)),
                         'id' => 'thumbnails_gap',
                         'min' => 0,
-                        'max' => 20,
+                        'max' => 50,
                         'step' => 1,
                         'suffix' => 'px'
                     ),
