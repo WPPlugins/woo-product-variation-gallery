@@ -51,7 +51,9 @@ class ThemeSupport
     }
 
 	public function woocommerce_show_product_images() {
-		Functions::get_template( 'product-images' );
+		$using_swiper               = rtwpvg()->get_option( 'upgrade_slider_scripts' );
+		$template_prefix = $using_swiper ? 'swiper-' : null;
+		Functions::get_template( $template_prefix . 'product-images' );
 	}
 
 
@@ -78,7 +80,8 @@ class ThemeSupport
     */
 	 
     function rtwpvg_gallery_template_part_override( $template, $template_name ) {
-        
+	    $using_swiper               = rtwpvg()->get_option( 'upgrade_slider_scripts' );
+	    $template_prefix = $using_swiper ? 'swiper-' : null;
         $old_template = $template;
         
         // Disable gallery on specific product
@@ -86,9 +89,9 @@ class ThemeSupport
         if ( apply_filters( 'disable_woo_variation_gallery', false ) ) {
             return $old_template;
         } 
-        
+
         if ( $template_name == 'single-product/product-image' ) {
-            $template = rtwpvg()->locate_template('product-images');
+            $template = rtwpvg()->locate_template($template_prefix . 'product-images');
         }
         
         if ( $template_name == 'single-product/product-thumbnails' ) {

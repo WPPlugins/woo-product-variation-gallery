@@ -397,7 +397,7 @@ class SettingsAPI {
 			true,
 			$this->setting_id,
 			checked( $value, true, false ),
-			isset( $args['desc'] ) && $args['desc'] ? '<p class="description">' . esc_attr( $args['desc'] ) . '</p>' : null
+			isset( $args['desc'] ) && $args['desc'] ? '<p class="description">' . $args['desc'] . '</p>' : null
 		); 
 	}
 

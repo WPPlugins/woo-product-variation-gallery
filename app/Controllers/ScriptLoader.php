@@ -30,21 +30,32 @@ class ScriptLoader {
 		$gallery_md_width           = absint( apply_filters( 'rtwpvg_gallery_md_width', rtwpvg()->get_option( 'gallery_md_width' ) ) );
 		$gallery_sm_width           = absint( apply_filters( 'rtwpvg_gallery_sm_width', rtwpvg()->get_option( 'gallery_sm_width' ) ) );
 		$gallery_xsm_width          = absint( apply_filters( 'rtwpvg_gallery_xsm_width', rtwpvg()->get_option( 'gallery_xsm_width' ) ) );
-
+		$using_swiper               = rtwpvg()->get_option( 'upgrade_slider_scripts' );
 		$gallery_sm_width  = $gallery_sm_width < 100 ? $gallery_sm_width : 100;
 		$gallery_xsm_width = $gallery_xsm_width < 100 ? $gallery_xsm_width : 100;
 
 		$thumbnail_position = apply_filters( 'rtwpvg_thumbnail_position', 'bottom' );
 
-		wp_enqueue_script( 'rtwpvg-slider', esc_url( rtwpvg()->get_assets_uri( "/js/slick{$this->suffix}.js" ) ), array( 'jquery' ), '1.8.1', true );
 
-		wp_enqueue_style( 'rtwpvg-slider', esc_url( rtwpvg()->get_assets_uri( "/css/slick{$this->suffix}.css" ) ), array(), '1.8.1' );
+	    if( $using_swiper ){
+		    wp_enqueue_script( 'swiper', esc_url( rtwpvg()->get_assets_uri( "/js/swiper-bundle.min.js" ) ), array( 'jquery' ), '8.4.5', true );
+		    wp_enqueue_style( 'swiper', esc_url( rtwpvg()->get_assets_uri( "/css/swiper-bundle.min.css" ) ), array(), '8.4.5' );
+		    wp_enqueue_script( 'rtwpvg', esc_url( rtwpvg()->get_assets_uri( "/js/rtwpvg{$this->suffix}.js" ) ), array(
+			    'jquery',
+			    'wp-util',
+			    'imagesloaded',
+		    ), $this->version, true );
+	    } else {
+		    // legacy support
+            wp_enqueue_script( 'rtwpvg-slider', esc_url( rtwpvg()->get_assets_uri( "/js/slick{$this->suffix}.js" ) ), array( 'jquery' ), '1.8.1', true );
+            wp_enqueue_style( 'rtwpvg-slider', esc_url( rtwpvg()->get_assets_uri( "/css/slick{$this->suffix}.css" ) ), array(), '1.8.1' );
+		    wp_enqueue_script( 'rtwpvg', esc_url( rtwpvg()->get_assets_uri( "/js/slick-rtwpvg{$this->suffix}.js" ) ), array(
+			    'jquery',
+			    'wp-util',
+			    'imagesloaded',
+		    ), $this->version, true );
+        }
 
-		wp_enqueue_script( 'rtwpvg', esc_url( rtwpvg()->get_assets_uri( "/js/rtwpvg{$this->suffix}.js" ) ), array(
-			'jquery',
-			'wp-util',
-			'imagesloaded',
-		), $this->version, true );
 
 		wp_localize_script( 'rtwpvg', 'rtwpvg', apply_filters( 'rtwpvg_js_options', array(
 			'reset_on_variation_change' => rtwpvg()->get_option( 'reset_on_variation_change' ),
@@ -60,10 +71,15 @@ class ScriptLoader {
 			'gallery_md_width'          => $gallery_md_width,
 			'gallery_sm_width'          => $gallery_sm_width,
 			'gallery_xsm_width'         => $gallery_xsm_width,
+			'using_swiper'              => boolval( $using_swiper ),
 		) ) );
 
-		wp_enqueue_style( 'rtwpvg', esc_url( rtwpvg()->get_assets_uri( "/css/rtwpvg{$this->suffix}.css" ) ), array( 'dashicons' ), $this->version );
-
+		if( $using_swiper ) {
+			wp_enqueue_style( 'rtwpvg', esc_url( rtwpvg()->get_assets_uri( "/css/rtwpvg{$this->suffix}.css" ) ), array( 'dashicons' ), $this->version );
+		} else {
+			// legacy support
+			wp_enqueue_style( 'rtwpvg', esc_url( rtwpvg()->get_assets_uri( "/css/slick-rtwpvg{$this->suffix}.css" ) ), array( 'dashicons' ), $this->version );
+        }
 		$this->add_inline_style();
 
 	}
@@ -183,7 +199,7 @@ class ScriptLoader {
                     $img_url = $img_src;
                 }
             ?>
-            .rtwpvg-wrapper.loading-rtwpvg::after {
+            .rtwpvg-images .rtwpvg-wrapper.loading-rtwpvg::after {
                 background: url(<?php echo esc_url($img_url); ?>) no-repeat center center;
             }
 

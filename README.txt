@@ -4,7 +4,7 @@ Tags: product variation gallery, woocommerce variation image gallery, additional
 Requires at least: 4.8
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 2.3.8
+Stable tag: 2.3.9
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -105,6 +105,9 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+
+= 2.3.9 ( January 12, 2024 ) =
+* Added: Swiper Slider Added.
 
 = 2.3.8 ( November 20, 2023 ) =
 * Fixed: RTL issue

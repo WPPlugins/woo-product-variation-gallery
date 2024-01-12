@@ -282,6 +282,13 @@ class Options
                         'desc' => esc_html__('Enable / Disable Allow to delete all data for WooCommerce Product variation Gallery plugin during delete this plugin', 'woo-product-variation-gallery')
                     ),
                     array(
+	                    'id'      => 'upgrade_slider_scripts',
+	                    'type'    => 'switch',
+	                    'title'   => esc_html__('Upgrade Slider Scripts ', 'woo-product-variation-gallery') . '<span style="color:red">(New)</span>',
+	                    'desc'    => '<span style="color:red">' . __( 'Upgrade slider script from Slick Carousel to Swiper Slider. Uncheck if you don\'t want to upgrade slider library. Note: Slick will be phased out in the future.', 'woo-product-variation-gallery' ) . '</span>',
+	                    'default' => true
+                    ),
+                    array(
                         'id'      => 'load_scripts',
                         'type'    => 'checkbox',
                         'title'   => esc_html__('Load Scripts', 'woo-product-variation-gallery'),

@@ -198,7 +198,8 @@ class Hooks {
 	}
 
 	function gallery_template_override( $template, $template_name ) {
-
+		$using_swiper               = rtwpvg()->get_option( 'upgrade_slider_scripts' );
+		$template_prefix = $using_swiper ? 'swiper-' : null;
 		$old_template = $template;
 
 		// Disable gallery on specific product
@@ -208,7 +209,7 @@ class Hooks {
 		}
 
 		if ( $template_name == 'single-product/product-image.php' ) {
-			$template = rtwpvg()->locate_template( 'product-images' );
+			$template = rtwpvg()->locate_template( $template_prefix . 'product-images' );
 		}
 
 		if ( $template_name == 'single-product/product-thumbnails.php' ) {
