@@ -21,8 +21,8 @@ class Hooks {
 		add_action( 'woocommerce_product_after_variable_attributes', [ $this, 'gallery_admin_html' ], 10, 3 );
 
 		add_filter( 'woocommerce_available_variation', [ $this, 'available_variation_gallery' ], 90, 3 );
-
-		add_filter( 'wc_get_template', [ $this, 'gallery_template_override' ], 30, 2 );
+        // 60 For support Avanam.
+		add_filter( 'wc_get_template', [ $this, 'gallery_template_override' ], 60, 2 );
 
 		add_action( 'wp_ajax_rtwpvg_get_default_gallery_images', [ $this, 'get_default_gallery_images' ] );
 		add_action( 'wp_ajax_nopriv_rtwpvg_get_default_gallery_images', [ $this, 'get_default_gallery_images' ] );

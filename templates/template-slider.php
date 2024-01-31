@@ -33,7 +33,7 @@ defined('ABSPATH') || exit;
         <# } #>
         <# }else{ #>
             <# if( data.src ){ #>
-            <div>
+
                 <div class="rtwpvg-single-image-container">
                     <# if( data.srcset ){ #>
                     <img class="{{data.class}}" width="{{data.src_w}}" height="{{data.src_h}}" src="{{data.src}}"
@@ -47,7 +47,7 @@ defined('ABSPATH') || exit;
                         sizes="{{data.sizes}}" {{data.extra_params}}/>
                     <# } #>
                 </div>
-            </div>
+
             <# } #>
         <# } #>
     </div>

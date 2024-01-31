@@ -62,7 +62,7 @@ class Options
                         'type' => 'number',
                         'default' => absint(apply_filters('rtwpvg_gallery_width', 46)),
                         'desc_tip' => esc_html__('Slider gallery width in % for large devices.', 'woo-product-variation-gallery'),
-                        'desc' => 'For large devices.<br>' . sprintf(__('Slider Gallery Width in %%. Default value is: %d. Limit: 10-100.', 'woo-product-variation-gallery'), absint(apply_filters('rtwpvg_default_width', 30))),
+                        'desc' => 'For large devices.<br>' . sprintf(__('Slider Gallery Width in percentage. Default value is: %d. Limit: 10-100.', 'woo-product-variation-gallery'), absint(apply_filters('rtwpvg_default_width', 30))),
                         'id' => 'gallery_width',
                         'min' => 10,
                         'max' => 100,
@@ -73,20 +73,20 @@ class Options
                         'title' => esc_html__('Gallery Width (Medium Device)', 'woo-product-variation-gallery'),
                         'type' => 'number',
                         'default' => absint(apply_filters('rtwpvg_gallery_md_width', 0)),
-                        'desc_tip' => esc_html__('Slider gallery width in px for medium devices, small desktop', 'woo-product-variation-gallery'),
-                        'desc' => 'For medium devices.<br>' . esc_html__('Slider gallery width in pixel for medium devices, small desktop. Default value is: 0. Limit: 0-1000. Media query (max-width : 992px)', 'woo-product-variation-gallery'),
+                        'desc_tip' => esc_html__('Slider gallery width in % for medium devices, small desktop', 'woo-product-variation-gallery'),
+                        'desc' => 'For medium devices.<br>' . esc_html__('Slider gallery width in % for medium devices, small desktop. Default value is: 0. Limit: 0-100. Media query (max-width : 992px)', 'woo-product-variation-gallery'),
                         'id' => 'gallery_md_width',
                         'min' => 0,
-                        'max' => 1000,
+                        'max' => 100,
                         'step' => 1,
-                        'suffix' => 'px'
+                        'suffix' => '%'
                     ),
                     array(
                         'title' => esc_html__('Gallery Width (Small Device)', 'woo-product-variation-gallery'),
                         'type' => 'number',
                         'default' => absint(apply_filters('rtwpvg_gallery_sm_width', 100)),
-                        'desc_tip' => esc_html__('Slider gallery width in px for small devices, tablets', 'woo-product-variation-gallery'),
-                        'desc' => 'For small devices, tablets.<br>' . esc_html__('Slider gallery width in pixel for medium devices, small desktop. Default value is: 720. Limit: 0-1000. Media query (max-width : 768px)', 'woo-product-variation-gallery'),
+                        'desc_tip' => esc_html__('Slider gallery width in % for small devices, tablets', 'woo-product-variation-gallery'),
+                        'desc' => 'For small devices, tablets.<br>' . esc_html__('Slider gallery width in % for medium devices, small desktop. Default value is: 100. Limit: 0-100. Media query (max-width : 768px)', 'woo-product-variation-gallery'),
                         'id' => 'gallery_sm_width',
                         'min' => 0,
                         'max' => 100,
@@ -97,8 +97,8 @@ class Options
                         'title' => esc_html__('Gallery Width (Extra Small Device)', 'woo-product-variation-gallery'),
                         'type' => 'number',
                         'default' => absint(apply_filters('rtwpvg_gallery_xsm_width', 100)),
-                        'desc_tip' => esc_html__('Slider gallery width in px for extra small devices, phones', 'woo-product-variation-gallery'),
-                        'desc' => 'For extra small devices, mobile.<br>' . esc_html__('Slider gallery width in pixel for extra small devices, phones. Default value is: 320. Limit: 0-1000. Media query (max-width : 480px)', 'woo-product-variation-gallery'),
+                        'desc_tip' => esc_html__('Slider gallery width in % for extra small devices, phones', 'woo-product-variation-gallery'),
+                        'desc' => 'For extra small devices, mobile.<br>' . esc_html__('Slider gallery width in % for extra small devices, phones. Default value is: 100. Limit: 0-100. Media query (max-width : 480px)', 'woo-product-variation-gallery'),
                         'id' => 'gallery_xsm_width',
                         'min' => 0,
                         'max' => 100,
@@ -345,6 +345,4 @@ class Options
     }
 
 }
-
-
 

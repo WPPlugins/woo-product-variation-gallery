@@ -47,6 +47,7 @@ class Functions {
 	public static function get_gallery_image_html( $attachment_id, $options = array() ) {
 		$defaults     = array( 'is_main_thumbnail' => false, 'has_only_thumbnail' => false );
 		$using_swiper = rtwpvg()->get_option( 'upgrade_slider_scripts' );
+		$thumbnail_style = apply_filters('rtwpvg_thumbnail_position', 'bottom');
 		$options      = wp_parse_args( $options, $defaults );
 
 		$image = self::get_gallery_image_props( $attachment_id );
@@ -54,10 +55,11 @@ class Functions {
 			return '';
 		}
 		$classes = apply_filters( 'rtwpvg_image_html_class', array(
-			'rtwpvg-gallery-image'
+			'rtwpvg-gallery-image',
+			'rtwpvg-gallery-image-id-' . $attachment_id
 		), $attachment_id, $image );
 
-		if ( $using_swiper ) {
+		if ( $using_swiper && 'grid' !== $thumbnail_style ) {
 			$classes[] = 'swiper-slide';
 		}
 
@@ -82,7 +84,7 @@ class Functions {
 			$inner_html = apply_filters( 'rtwpvg_thumbnail_image_inner_html', $inner_html, $image, $template, $attachment_id, $options );
 		}
 
-		return '<div class="' . esc_attr( implode( ' ', array_unique( $classes ) ) ) . '"><div>' . $inner_html . '</div></div>';
+		return '<div class="' . esc_attr( implode( ' ', array_unique( $classes ) ) ) . '">' . $inner_html . '</div>';
 	}
 
 	/*

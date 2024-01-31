@@ -40,29 +40,33 @@
       this._item.addClass('loading-rtwpvg');
     };
     this.loadDefaultGalleryImages = function () {
+      var that = this;
       if (this._is_variation_product && !this._default_gallery_images.length) {
-        var that = this;
+        var _that = this;
         wp.ajax.send('rtwpvg_get_default_gallery_images', {
           data: {
             product_id: this._product_id
           },
           success: function success(data) {
-            that._default_gallery_images = data;
-            that._item.trigger('rtwpvg_default_gallery_image_loaded');
+            _that._default_gallery_images = data;
+            _that._item.trigger('rtwpvg_default_gallery_image_loaded');
           },
           error: function error(e) {
-            that._default_gallery_images = [];
-            that._item.trigger('rtwpvg_default_gallery_image_loaded');
+            _that._default_gallery_images = [];
+            _that._item.trigger('rtwpvg_default_gallery_image_loaded');
           }
         });
       }
+      setTimeout(function () {
+        that.loadZoom(that._slider.find('.swiper-wrapper'));
+      }, 150);
     };
     this.initSlider = function () {
       var that = this;
-      this.setThumbnailMaxHeight();
       if (!this.slider_enabled) {
         return;
       }
+      this.setThumbnailMaxHeight();
       this.swiperThumbnailSlider = null;
       if (rtwpvg.enable_thumbnail_slide) {
         var thumbSliderOptions = Object.assign({}, this.defaultOptions, this.thumbSliderOptionsValue || {});
@@ -77,8 +81,6 @@
           this.swiperThumbnailSlider = new Swiper(this.$thumbnail, thumbSliderOptions);
         }
       }
-
-      // console.log( this._slider, this._slider.length );
 
       // Main Slider.
       this.$mainSlider = this._slider;
@@ -101,7 +103,6 @@
         this.swiperSlider = new Swiper(this.$slider, mainSliderOptions);
       }
       if (!rtwpvg.enable_thumbnail_slide) {
-        //this.setThumbnailMaxHeight();
         this._thumbnail.addClass('loaded-thumbnail-no-slider');
         this._thumbnail.not('.swiper-initialized').find('.rtwpvg-thumbnail-image').each(function (i, item) {
           $(item).find('div, img').on('click', function (event) {
@@ -135,7 +136,7 @@
       if (this._slider.length > 0 && this.isSlide_vertical) {
         var maxHeight = 0;
         // Iterate through all images using the "img" selector
-        this._slider.find('.rtwpvg-gallery-image').find('img').each(function () {
+        this._slider.find('.rtwpvg-gallery-image').find('.rtwpvg-single-image-container img').each(function () {
           var currentHeight = $(this).height();
           // Check if the current image has a greater height
           if (currentHeight > maxHeight) {
@@ -150,7 +151,8 @@
         return;
       }
       var that = this;
-      var galleryWidth = parseInt(this._target.width()),
+      var galleryWidth,
+        // = parseInt(this._target.width())
         zoomEnabled = false,
         zoomTarget;
       if (this.is_grid_layout) {
@@ -158,8 +160,13 @@
       } else {
         zoomTarget = currentSlide.find('.rtwpvg-gallery-image');
       }
+
+      // console.log( zoomTarget )
+
       $(zoomTarget).each(function (index, element) {
-        var image = $(element).find('img');
+        galleryWidth = $(this).width(); // = parseInt(this._target.width())
+        var image = $(this).find('.rtwpvg-single-image-container img');
+        // console.log( 'galleryWidth ', element, 'image ', parseInt(image.data('large_image_width')) )
         if (parseInt(image.data('large_image_width')) > galleryWidth) {
           zoomEnabled = true;
           return false;
@@ -331,6 +338,9 @@
           this._thumbnail.parents('.rtwpvg-images').removeClass('rtwpvg-has-gallery-images');
           this._thumbnail.parents('.rtwpvg-images').addClass('rtwpvg-no-gallery-images');
         }
+        setTimeout(function () {
+          that.loadZoom(that._slider.find('.swiper-wrapper'));
+        }, 100);
       }
       if (this.is_grid_layout) {
         var grid_html = images.map(function (image) {
@@ -390,7 +400,6 @@
       }
       this._variation_form.on('show_variation.rtwpvg', function (event, variation) {
         that.addLoading();
-        // console.log( variation.variation_gallery_images )
         that.loadGallery(variation.variation_gallery_images);
         // that.loadSlider();
       });
@@ -398,7 +407,6 @@
 
     this.hasVideo = function () {
       var findThevideo = this._item.find('.rtwpvg-thumbnail-video');
-      // console.log( 'Has Video', findThevideo.length )
       if (findThevideo.length) {
         this._item.addClass('rtwpvg-video-full-height');
       } else {
