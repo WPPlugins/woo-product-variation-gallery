@@ -96,6 +96,9 @@
   bottom: 0.5em;
   left: 0.5em;
 }
+.rtwpvg-images .zoomImg {
+  background: #fff;
+}
 .rtwpvg-images .rtwpvg-thumbnail-wrapper {
   display: none;
 }

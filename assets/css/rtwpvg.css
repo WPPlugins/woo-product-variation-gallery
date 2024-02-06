@@ -36,6 +36,9 @@
   visibility: visible;
   filter: grayscale(1);
 }
+.rtwpvg-images .zoomImg {
+  background: #fff;
+}
 .rtwpvg-images .rtwpvg-wrapper {
   position: relative;
   z-index: 0;
@@ -515,6 +518,9 @@
 .rtwpvg-images.rtwpvg-no-gallery-images .rtwpvg-wrapper.rtwpvg-thumbnail-position-left .rtwpvg-slider-wrapper, .rtwpvg-images.rtwpvg-no-gallery-images .rtwpvg-wrapper.rtwpvg-thumbnail-position-right .rtwpvg-slider-wrapper {
   flex: 0 0 100%;
   max-width: 100%;
+}
+.rtwpvg-images .berocket_better_labels {
+  margin: 15px;
 }
 
 .rtwpvg-video-full-height .slick-track .rtwpvg-gallery-video > div {

@@ -4,7 +4,7 @@ Tags: product variation gallery, woocommerce variation image gallery, additional
 Requires at least: 4.8
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 2.3.10
+Stable tag: 2.3.11
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -105,6 +105,11 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+
+= 2.3.11 ( February 06, 2024 ) =
+* Fixed: Plugin Support
+* Fixed: Zoom Image Bg
+* Fixed: Text Domain Issue For Loco Translator
 
 = 2.3.10 ( January 31, 2024 ) =
 * Fixed: Swiper Image Height Issue

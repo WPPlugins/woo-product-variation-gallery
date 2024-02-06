@@ -12,12 +12,21 @@ class ThemeSupport
      */
     public function __construct() {
         add_action('init', array($this, 'add_theme_support'), 200); 
-        // Flatsome Theme Custom Layout Support
+        // Flatsome Theme Custom Layout Support.
         add_filter( 'wc_get_template_part', array($this, 'rtwpvg_gallery_template_part_override'), 30, 2 );
-
         add_action( 'after_setup_theme', [ $this, 'after_setup_theme' ] );
-
+	    add_action( 'rtwpvg_product_badge', [ $this, 'rtwpvg_product_badge' ] );
     }
+
+	/**
+	 * @param object $product Product.
+	 *
+	 * @return void
+	 */
+	public function rtwpvg_product_badge( $product ) {
+		// BeRocket - Advanced Product Labels for WooCommerce.
+		do_action( 'berocket_apl_set_label', true, $product );
+	}
 
     function after_setup_theme() {
         $single_product_summary = [
