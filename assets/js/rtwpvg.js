@@ -271,7 +271,6 @@
       //     photoSwipe.goTo(index);
       // }
     };
-
     this.getGalleryItems = function () {
       var items = [];
       var _slides = this._item.find('.rtwpvg-gallery-image');
@@ -404,7 +403,6 @@
         // that.loadSlider();
       });
     };
-
     this.hasVideo = function () {
       var findThevideo = this._item.find('.rtwpvg-thumbnail-video');
       if (findThevideo.length) {

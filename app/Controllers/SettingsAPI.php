@@ -92,17 +92,11 @@ class SettingsAPI {
 			);
 			$response   = wp_remote_post( Licensing::$store_url,
 				array( 'timeout' => 15, 'sslverify' => false, 'body' => $api_params ) );
-				if ( is_array($response) || 200 !== wp_remote_retrieve_response_code($response)) {
 
-					if ( is_wp_error( $response ) ) {
-						$err = $response->get_error_message();
-					} else {
-						$err = __('An error occurred, please try again.', 'woo-product-variation-gallery');
-					}
-	
-				   $message = !empty($err) ? $err : __('An error occurred, please try again.', 'woo-product-variation-gallery');
-	
-				} else {
+            if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
+                $err = $response->get_error_message();
+                $message = ( is_wp_error( $response ) && ! empty( $err ) ) ? $err : __( 'An error occurred, please try again.', 'woo-product-variation-gallery' );
+            } else {
 				$license_data = json_decode( wp_remote_retrieve_body( $response ) );
 				if ( false === $license_data->success ) {
 					switch ( $license_data->error ) {

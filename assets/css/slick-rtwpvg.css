@@ -310,69 +310,69 @@
 }
 @media only screen and (max-width: 992px) {
   .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-1,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-1 {
+  .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-1 {
     grid-template-columns: repeat(1, 1fr);
   }
   .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-2,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-2 {
+  .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-2 {
     grid-template-columns: repeat(2, 1fr);
   }
   .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-3,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-3 {
+  .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-3 {
     grid-template-columns: repeat(3, 1fr);
   }
   .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-4,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-4 {
+  .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-4 {
     grid-template-columns: repeat(4, 1fr);
   }
   .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-5,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-5 {
+  .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-5 {
     grid-template-columns: repeat(5, 1fr);
   }
   .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-6,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-6 {
+  .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-6 {
     grid-template-columns: repeat(6, 1fr);
   }
   .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-7,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-7 {
+  .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-7 {
     grid-template-columns: repeat(7, 1fr);
   }
   .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-8,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-8 {
+  .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-sm-columns-8 {
     grid-template-columns: repeat(8, 1fr);
   }
 }
 @media only screen and (max-width: 480px) {
   .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-1,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-1 {
+  .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-1 {
     grid-template-columns: repeat(1, 1fr);
   }
   .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-2,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-2 {
+  .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-2 {
     grid-template-columns: repeat(2, 1fr);
   }
   .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-3,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-3 {
+  .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-3 {
     grid-template-columns: repeat(3, 1fr);
   }
   .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-4,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-4 {
+  .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-4 {
     grid-template-columns: repeat(4, 1fr);
   }
   .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-5,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-5 {
+  .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-5 {
     grid-template-columns: repeat(5, 1fr);
   }
   .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-6,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-6 {
+  .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-6 {
     grid-template-columns: repeat(6, 1fr);
   }
   .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-7,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-7 {
+  .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-7 {
     grid-template-columns: repeat(7, 1fr);
   }
   .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-grid-layout .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-8,
-.rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-8 {
+  .rtwpvg-images.rtwpvg-has-product-thumbnail .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider:not(.slick-initialized).rtwpvg-thumbnail-xs-columns-8 {
     grid-template-columns: repeat(8, 1fr);
   }
 }
@@ -484,79 +484,79 @@
   gap: var(--rtwpvg-thumbnail-gap);
 }
 .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-columns-1 .rtwpvg-gallery-image {
-  max-width: calc(100%/1 - (var(--rtwpvg-thumbnail-gap) / 1) * (1 - 1));
+  max-width: calc(100% / 1 - var(--rtwpvg-thumbnail-gap) / 1 * (1 - 1));
 }
 .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-columns-2 .rtwpvg-gallery-image {
-  max-width: calc(100%/2 - (var(--rtwpvg-thumbnail-gap) / 2) * (2 - 1));
+  max-width: calc(100% / 2 - var(--rtwpvg-thumbnail-gap) / 2 * (2 - 1));
 }
 .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-columns-3 .rtwpvg-gallery-image {
-  max-width: calc(100%/3 - (var(--rtwpvg-thumbnail-gap) / 3) * (3 - 1));
+  max-width: calc(100% / 3 - var(--rtwpvg-thumbnail-gap) / 3 * (3 - 1));
 }
 .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-columns-4 .rtwpvg-gallery-image {
-  max-width: calc(100%/4 - (var(--rtwpvg-thumbnail-gap) / 4) * (4 - 1));
+  max-width: calc(100% / 4 - var(--rtwpvg-thumbnail-gap) / 4 * (4 - 1));
 }
 .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-columns-5 .rtwpvg-gallery-image {
-  max-width: calc(100%/5 - (var(--rtwpvg-thumbnail-gap) / 5) * (5 - 1));
+  max-width: calc(100% / 5 - var(--rtwpvg-thumbnail-gap) / 5 * (5 - 1));
 }
 .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-columns-6 .rtwpvg-gallery-image {
-  max-width: calc(100%/6 - (var(--rtwpvg-thumbnail-gap) / 6) * (6 - 1));
+  max-width: calc(100% / 6 - var(--rtwpvg-thumbnail-gap) / 6 * (6 - 1));
 }
 .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-columns-7 .rtwpvg-gallery-image {
-  max-width: calc(100%/7 - (var(--rtwpvg-thumbnail-gap) / 7) * (7 - 1));
+  max-width: calc(100% / 7 - var(--rtwpvg-thumbnail-gap) / 7 * (7 - 1));
 }
 .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-columns-8 .rtwpvg-gallery-image {
-  max-width: calc(100%/8 - (var(--rtwpvg-thumbnail-gap) / 8) * (8 - 1));
+  max-width: calc(100% / 8 - var(--rtwpvg-thumbnail-gap) / 8 * (8 - 1));
 }
 @media only screen and (max-width: 992px) {
   .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-sm-columns-1 .rtwpvg-gallery-image {
-    max-width: calc(100% / 1 - (var(--rtwpvg-thumbnail-gap) / 1) * (1 - 1));
+    max-width: calc(100% / 1 - var(--rtwpvg-thumbnail-gap) / 1 * (1 - 1));
   }
   .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-sm-columns-2 .rtwpvg-gallery-image {
-    max-width: calc(100% / 2 - (var(--rtwpvg-thumbnail-gap) / 2) * (2 - 1));
+    max-width: calc(100% / 2 - var(--rtwpvg-thumbnail-gap) / 2 * (2 - 1));
   }
   .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-sm-columns-3 .rtwpvg-gallery-image {
-    max-width: calc(100% / 3 - (var(--rtwpvg-thumbnail-gap) / 3) * (3 - 1));
+    max-width: calc(100% / 3 - var(--rtwpvg-thumbnail-gap) / 3 * (3 - 1));
   }
   .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-sm-columns-4 .rtwpvg-gallery-image {
-    max-width: calc(100% / 4 - (var(--rtwpvg-thumbnail-gap) / 4) * (4 - 1));
+    max-width: calc(100% / 4 - var(--rtwpvg-thumbnail-gap) / 4 * (4 - 1));
   }
   .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-sm-columns-5 .rtwpvg-gallery-image {
-    max-width: calc(100% / 5 - (var(--rtwpvg-thumbnail-gap) / 5) * (5 - 1));
+    max-width: calc(100% / 5 - var(--rtwpvg-thumbnail-gap) / 5 * (5 - 1));
   }
   .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-sm-columns-6 .rtwpvg-gallery-image {
-    max-width: calc(100% / 6 - (var(--rtwpvg-thumbnail-gap) / 6) * (6 - 1));
+    max-width: calc(100% / 6 - var(--rtwpvg-thumbnail-gap) / 6 * (6 - 1));
   }
   .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-sm-columns-7 .rtwpvg-gallery-image {
-    max-width: calc(100% / 7 - (var(--rtwpvg-thumbnail-gap) / 7) * (7 - 1));
+    max-width: calc(100% / 7 - var(--rtwpvg-thumbnail-gap) / 7 * (7 - 1));
   }
   .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-sm-columns-8 .rtwpvg-gallery-image {
-    max-width: calc(100% / 8 - (var(--rtwpvg-thumbnail-gap) / 8) * (8 - 1));
+    max-width: calc(100% / 8 - var(--rtwpvg-thumbnail-gap) / 8 * (8 - 1));
   }
 }
 @media only screen and (max-width: 480px) {
   .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-xs-columns-1 .rtwpvg-gallery-image {
-    max-width: calc(100%/1 - (var(--rtwpvg-thumbnail-gap) / 1) * (1 - 1));
+    max-width: calc(100% / 1 - var(--rtwpvg-thumbnail-gap) / 1 * (1 - 1));
   }
   .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-xs-columns-2 .rtwpvg-gallery-image {
-    max-width: calc(100%/2 - (var(--rtwpvg-thumbnail-gap) / 2) * (2 - 1));
+    max-width: calc(100% / 2 - var(--rtwpvg-thumbnail-gap) / 2 * (2 - 1));
   }
   .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-xs-columns-3 .rtwpvg-gallery-image {
-    max-width: calc(100%/3 - (var(--rtwpvg-thumbnail-gap) / 3) * (3 - 1));
+    max-width: calc(100% / 3 - var(--rtwpvg-thumbnail-gap) / 3 * (3 - 1));
   }
   .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-xs-columns-4 .rtwpvg-gallery-image {
-    max-width: calc(100%/4 - (var(--rtwpvg-thumbnail-gap) / 4) * (4 - 1));
+    max-width: calc(100% / 4 - var(--rtwpvg-thumbnail-gap) / 4 * (4 - 1));
   }
   .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-xs-columns-5 .rtwpvg-gallery-image {
-    max-width: calc(100%/5 - (var(--rtwpvg-thumbnail-gap) / 5) * (5 - 1));
+    max-width: calc(100% / 5 - var(--rtwpvg-thumbnail-gap) / 5 * (5 - 1));
   }
   .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-xs-columns-6 .rtwpvg-gallery-image {
-    max-width: calc(100%/6 - (var(--rtwpvg-thumbnail-gap) / 6) * (6 - 1));
+    max-width: calc(100% / 6 - var(--rtwpvg-thumbnail-gap) / 6 * (6 - 1));
   }
   .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-xs-columns-7 .rtwpvg-gallery-image {
-    max-width: calc(100%/7 - (var(--rtwpvg-thumbnail-gap) / 7) * (7 - 1));
+    max-width: calc(100% / 7 - var(--rtwpvg-thumbnail-gap) / 7 * (7 - 1));
   }
   .rtwpvg-grid-wrapper .rtwpvg-grid-layout.rtwpvg-xs-columns-8 .rtwpvg-gallery-image {
-    max-width: calc(100%/8 - (var(--rtwpvg-thumbnail-gap) / 8) * (8 - 1));
+    max-width: calc(100% / 8 - var(--rtwpvg-thumbnail-gap) / 8 * (8 - 1));
   }
 }
 
@@ -632,7 +632,7 @@ a.rtwpvg-image-trigger + .rtwpvg-slider .rtwpvg-gallery-image {
     left: 0;
   }
   .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider .rtwpvg-thumbnail-prev-arrow,
-.rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider .rtwpvg-thumbnail-next-arrow {
+  .rtwpvg-wrapper .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider .rtwpvg-thumbnail-next-arrow {
     opacity: 1;
     visibility: visible;
   }

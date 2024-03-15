@@ -287,7 +287,6 @@
       //     photoSwipe.goTo(index);
       // }
     };
-
     this.getGalleryItems = function () {
       var items = [];
       var _slides = this._item.find('.rtwpvg-gallery-image');
