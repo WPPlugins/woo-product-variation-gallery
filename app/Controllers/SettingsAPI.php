@@ -517,6 +517,12 @@ class SettingsAPI {
 		$step   = isset( $args['step'] ) && ! is_null( $args['step'] ) ? 'step="' . $args['step'] . '"' : '';
 		$suffix = isset( $args['suffix'] ) && ! is_null( $args['suffix'] ) ? ' <span>' . $args['suffix'] . '</span>' : '';
 		$attrs  = isset( $args['attrs'] ) ? $this->make_implode_html_attributes( $args['attrs'] ) : '';
+        if( ! empty( $args['min'] ) ){
+            $value = absint( $value ) < absint( $args['min'] ) ? absint( $args['min'] ) : absint( $value );
+        }
+        if( ! empty( $args['max'] ) ){
+            $value = absint( $value ) > absint( $args['max'] ) ? absint( $args['max'] ) : absint( $value );
+        }
 		$html   = sprintf( '<input %9$s type="number" class="%1$s-text" id="%2$s-field" name="%4$s[%2$s]" value="%3$s" %5$s %6$s %7$s /> %8$s', $size, $args['id'], $value, $this->setting_id, $min, $max, $step, $suffix, $attrs );
 		$html   .= $this->get_field_description( $args );
 		return $html;

@@ -27,9 +27,9 @@ class ScriptLoader {
 
 		$gallery_thumbnails_columns = absint( apply_filters( 'rtwpvg_thumbnails_columns', rtwpvg()->get_option( 'thumbnails_columns' ) ) );
 		$gallery_width              = absint( apply_filters( 'rtwpvg_gallery_width', rtwpvg()->get_option( 'gallery_width' ) ) );
-		$gallery_md_width           = absint( apply_filters( 'rtwpvg_gallery_md_width', rtwpvg()->get_option( 'gallery_md_width' ) ) );
-		$gallery_sm_width           = absint( apply_filters( 'rtwpvg_gallery_sm_width', rtwpvg()->get_option( 'gallery_sm_width' ) ) );
-		$gallery_xsm_width          = absint( apply_filters( 'rtwpvg_gallery_xsm_width', rtwpvg()->get_option( 'gallery_xsm_width' ) ) );
+		$gallery_md_width           = absint( apply_filters( 'rtwpvg_gallery_md_width', rtwpvg()->get_option( 'gallery_md_width', 4 ) ) );
+		$gallery_sm_width           = absint( apply_filters( 'rtwpvg_gallery_sm_width', rtwpvg()->get_option( 'gallery_sm_width', 4 ) ) );
+		$gallery_xsm_width          = absint( apply_filters( 'rtwpvg_gallery_xsm_width', rtwpvg()->get_option( 'gallery_xsm_width', 2 ) ) );
 		$using_swiper               = rtwpvg()->get_option( 'upgrade_slider_scripts' );
 		$gallery_sm_width  = $gallery_sm_width < 100 ? $gallery_sm_width : 100;
 		$gallery_xsm_width = $gallery_xsm_width < 100 ? $gallery_xsm_width : 100;

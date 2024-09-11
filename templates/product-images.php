@@ -5,7 +5,7 @@
  * @see        https://docs.woocommerce.com/document/template-structure/
  * @author     RadiusTheme
  * @package    WooCommerce/Templates
- * @version    8.5.2
+ * @version    20.0.0
  *
  * @var $product WC_Product
  */

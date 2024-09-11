@@ -1,10 +1,10 @@
 === Variation Images Gallery for WooCommerce ===
 Contributors: techlabpro1
-Tags: product variation gallery, woocommerce variation image gallery, additional variation image gallery, product variation image gallery, product variation image, variation images gallery
+Tags: product variation gallery, woocommerce variation image gallery, additional variation image gallery, product variation image gallery, product variation image
 Requires at least: 4.8
-Tested up to: 6.5
+Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 2.3.12
+Stable tag: 2.3.13
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -44,14 +44,31 @@ This plugin is easy to use and included detail settings there is no limit to use
 * Thumbnail position (Left/ Right/ Bottom)
 * Support Video at gallery
 
-[Pro Plugin Demo](https://radiustheme.com/demo/wordpress/woopluginspro/product/woocommerce-variation-images-gallery/) | [Pro Documentation](https://www.radiustheme.com/docs/variation-gallery/)  | [Get Pro](https://www.radiustheme.com/downloads/woocommerce-variation-images-gallery/?utm_source=WordPress&utm_medium=gallery&utm_campaign=pro_click)
+== Need Any Help? ==
+* For any bug, support or suggestion please submit your ticket [here](https://www.radiustheme.com/ticket-support/).
 
-For any bug or suggestion please create ticket (https://www.radiustheme.com/ticket-support/)
+== Liked RadiusTheme ==
+* Join our [Facebook Group](https://www.facebook.com/groups/radiustheme).
+* Learn from our tutorials on [YouTube Channel](https://www.youtube.com/@RadiusTheme).
+
+== 🔥 WHAT’S NEXT ==
+
+If you like The Post Grid Plugin, then consider checking out our other WordPress Plugins:
+
+* [ShopBuilder](https://wordpress.org/plugins/shopbuilder/) - Elementor WooCommerce Builder Addons with 84+ widgets and 10+ modules.
+
+* [Variation Swatches](https://wordpress.org/plugins/woo-product-variation-swatches/) - Woocommerce Variation Swatches plugin converts the product variation select fields into radio, images, colors, and labels.
+
+* [The Post Grid](https://wordpress.org/plugins/the-post-grid/) – Shortcode, Gutenberg Blocks and Elementor Addon for Post Grid.
+
+* [Classified Lisitng](https://wordpress.org/plugins/classified-listing/) – Best Classified ads and Directory WordPress Plugin.
+
+* [Food Menu](https://wordpress.org/plugins/tlp-food-menu/) – Restaurant Menu & Online Ordering using WooCommerce.
+
 
 == Frequently Asked Questions ==
 
 = Need Any Help? =
-
 
 = How to Use Variation Images Gallery for WooCommerce =
 
@@ -97,7 +114,6 @@ Yes, it is.
 * **WordPress version:** >= 5.5
 * **PHP version:** >= 7.4
 
-
 == Screenshots ==
 1. Variation Gallery
 2. Variation Gallery at product variation
@@ -105,6 +121,12 @@ Yes, it is.
 3. Advanced Settings
 
 == Changelog ==
+
+= 2.3.13 ( June 24, 2024 ) =
+* Fixed: Settings Page Not Saving Issue.
+* Fixed: Number Field Max Min Value Hardly Checking For Setting Page.
+* Fixed: Default Value Set For Null Value For Responsive.
+* Fixed: Remove Un-wanted Notice.
 
 = 2.3.12 ( March 15, 2024 ) =
 * Fixed: Save Settings
@@ -165,7 +187,6 @@ Yes, it is.
 
 = 2.2.6 (  January 30, 2023 ) =
 * Fixed: Shopkeeper/woostify theme support.
-
 
 = 2.2.5 ( December 15, 2022 ) =
 * Fixed: Security Issue Fixed.
