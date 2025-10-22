@@ -4,7 +4,7 @@ Tags: product variation gallery, woocommerce variation image gallery, additional
 Requires at least: 4.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.3.20
+Stable tag: 2.3.21
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -126,6 +126,10 @@ Yes, it is.
 9. Tools Settings
 
 == Changelog ==
+
+= 2.3.21 ( Oct 21, 2025 ) =
+* Improvement: User-friendly gallery settings added.
+* Fix: YouTube Short video compatibility with Pro version.
 
 = 2.3.20 ( Sep 16, 2025 ) =
 * Fixed: Gallery Change Effect And Preloader Issue Resolved
