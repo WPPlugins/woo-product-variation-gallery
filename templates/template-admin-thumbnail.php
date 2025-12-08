@@ -14,8 +14,8 @@ defined( 'ABSPATH' ) || exit;
 		<input type="hidden" name="rtwpvg[{{data.product_variation_id}}][]" value="{{data.id}}">
 		<img src="{{data.url}}">
 		<div class="rtwpvg-action-button">
-			<span  data-tip="Add Video" class="rtwpvg-media-video-popup dashicons dashicons-video-alt3" data-image-id="{{data.id}}" ></span>
-			<span data-tip="Edit Image" class="rtwpvg-gallery-edit dashicons dashicons-edit" data-image-id="{{data.id}}"></span>
+			<span  data-tip="Add Video" class="rtwpvg-media-video-popup dashicons dashicons-video-alt3" ></span>
+			<span data-tip="Edit Image" class="rtwpvg-gallery-edit dashicons dashicons-edit"></span>
 			<a data-tip="Remove" href="#" class="delete rtwpvg-remove-image">
 				<span class="dashicons dashicons-no"></span>
 			</a>

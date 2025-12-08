@@ -177,7 +177,7 @@
     }
   }
   function addMediaVideo(e) {
-    var _rtwpvg_admin, _rtwpvg_admin2;
+    var _rtwpvg_admin;
     e.preventDefault();
     e.stopPropagation();
     var imgList = $(e.currentTarget).parents('li.image');
@@ -185,8 +185,7 @@
     var imageId = imageIdField.val();
     if (!imageId) return;
     var attachment = wp.media.attachment(imageId);
-    var isPro = !!((_rtwpvg_admin = rtwpvg_admin) !== null && _rtwpvg_admin !== void 0 && _rtwpvg_admin.pro_version);
-    var proVersion = ((_rtwpvg_admin2 = rtwpvg_admin) === null || _rtwpvg_admin2 === void 0 ? void 0 : _rtwpvg_admin2.pro_version) || null;
+    var proVersion = ((_rtwpvg_admin = rtwpvg_admin) === null || _rtwpvg_admin === void 0 ? void 0 : _rtwpvg_admin.pro_version) || null;
     var minProVersion = '2.3.12';
     var hasProAndCompatible = proVersion && isVersionCompatible(proVersion, minProVersion);
     attachment.fetch().done(function () {
@@ -204,7 +203,7 @@
       });
       // Save button
       $('#save-edit').on('click', function () {
-        var _rtwpvg_admin3;
+        var _rtwpvg_admin2;
         var videoLinkField = $('body').find('#rtwpvg_video_link');
         var videoWidthField = $('body').find('#rtwpvg_video_width');
         var videoHeightField = $('body').find('#rtwpvg_video_height');
@@ -213,7 +212,7 @@
           alert('Required video fields are missing. Please reload the page.');
           return;
         }
-        if ((_rtwpvg_admin3 = rtwpvg_admin) !== null && _rtwpvg_admin3 !== void 0 && _rtwpvg_admin3.pro_version) {
+        if ((_rtwpvg_admin2 = rtwpvg_admin) !== null && _rtwpvg_admin2 !== void 0 && _rtwpvg_admin2.pro_version) {
           // Save via AJAX
           $.ajax({
             url: ajaxurl,
