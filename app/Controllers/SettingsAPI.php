@@ -289,7 +289,7 @@ class SettingsAPI {
 					<div class="item-content">
 						<p>Thank you for choosing Variation Gallery for WooCommerce. If you have found our plugin useful and makes you smile, please consider giving us a 5-star rating on WordPress.org. It will help us to grow.</p>
 						<a target="_blank"
-						   href="https://wordpress.org/support/plugin/woo-product-variation-gallery/reviews/#new-post"
+						   href="https://wordpress.org/support/plugin/woo-product-variation-gallery/reviews/"
 						   class="rt-admin-btn">Yes, You Deserve It</a>
 					</div>
 				</div>
