@@ -15,6 +15,8 @@ use Rtwpvg\Helpers\Functions;
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template-scope variables; included within Functions::get_template(), not truly global.
+
 global $product;
 
 $columns    = absint( apply_filters( 'rtwpvg_thumbnails_columns', rtwpvg()->get_option( 'thumbnails_columns' ) ) );
@@ -30,7 +32,7 @@ $default_variation_id = Functions::get_product_default_variation_id( $product, $
 $product_type         = $product->get_type();
 $post_thumbnail_id    = $product->get_image_id();
 
-$attachment_ids     = $product->get_gallery_image_ids();
+$attachment_ids     = Functions::filter_valid_attachment_ids( $product->get_gallery_image_ids() );
 $has_post_thumbnail = $product->get_image_id() ?? false; // has_post_thumbnail(); ShopBuilder support.
 
 if ( 'variable' === $product_type && $default_variation_id > 0 ) {
@@ -143,18 +145,14 @@ if ( in_array( $thumbnail_position, [ 'left', 'right' ] ) && $post_thumbnail_id 
 	}
 }
 
-$is_thumbnail_slide = rtwpvg()->get_option( 'thumbnail_slide' );
+$is_thumbnail_slide = (bool) rtwpvg()->get_option( 'thumbnail_slide' );
 $per_product_slide  = get_post_meta( $product_id, '_rtwpvg_thumbnail_slide', true );
 if ( ! empty( $per_product_slide ) ) {
 	$is_thumbnail_slide = 'yes' === $per_product_slide;
 }
 // For left/right positions, slider is always enabled.
-if ( in_array( $thumbnail_position, [ 'left', 'right' ] ) ) {
+if ( in_array( $thumbnail_position, [ 'left', 'right' ], true ) ) {
 	$is_thumbnail_slide = true;
-}
-// The thumbnail slider is a Pro feature; force it off when Pro is not active.
-if ( ! rtwpvg()->active_pro() ) {
-	$is_thumbnail_slide = false;
 }
 ?>
 

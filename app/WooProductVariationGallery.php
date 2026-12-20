@@ -8,8 +8,11 @@ use Rtwpvg\Controllers\ProductMeta;
 use Rtwpvg\Controllers\ProHooks;
 use Rtwpvg\Controllers\SettingsAPI;
 use Rtwpvg\Controllers\ScriptLoader;
+use Rtwpvg\Controllers\StoreApiAccess;
 use Rtwpvg\Controllers\ThemeSupport;
 use Rtwpvg\Controllers\Notifications;
+use Rtwpvg\Controllers\VariationGalleryMigration;
+use Rtwpvg\Controllers\DeactivationFeedback;
 
 defined( 'ABSPATH' ) or die( 'Keep Quit' );
 
@@ -40,12 +43,20 @@ if ( ! class_exists( 'WooProductVariationGallery' ) ) :
             // new Offer();
             new BlackFridayV2();
 
+			// Registered before the WooCommerce gate so the deactivation feedback
+			// modal is still available when WooCommerce is inactive.
+			if ( is_admin() ) {
+				DeactivationFeedback::init();
+			}
+
 			if ( $this->is_valid_php_version() && $this->is_wc_active() ) {
 				add_action( 'init', [ $this, 'settings_api' ], 6 );
 				new ScriptLoader();
 				new ProductMeta();
 				new Hooks();
+				new StoreApiAccess();
 				new ThemeSupport();
+				new VariationGalleryMigration();
 			}
 		}
 
